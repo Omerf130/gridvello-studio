@@ -1,0 +1,47 @@
+.page { padding: clamp(2rem, 4vw, 4rem) var(--page-gutter) 0; }
+.label, .number, .heroFoot { font: var(--type-caption)/1.4 var(--font-mono); letter-spacing: .035em; text-transform: uppercase; }
+.hero { padding-bottom: var(--space-5); border-bottom: 1px solid var(--color-ink); }
+.heroGrid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(15rem, .5fr); gap: clamp(2rem, 6vw, 7rem); align-items: end; margin-top: clamp(2rem, 4vw, 4rem); }
+.hero h1 { max-width: 12ch; margin: 0; font-size: clamp(3.25rem, 8.2vw, 8.5rem); line-height: .9; letter-spacing: -.075em; }
+.hero h1 em, .philosophy h2 em, .principlesHead h2 em, .closing h2 em { font-family: var(--font-editorial); font-weight: 400; letter-spacing: -.045em; }
+.hero h1 span { display: block; }
+.heroGrid > p { max-width: 23rem; margin: 0 0 .35rem; color: var(--color-text-secondary); font-size: var(--type-body); line-height: 1.55; }
+.heroFoot { display: flex; justify-content: space-between; gap: var(--space-4); margin-top: clamp(2rem, 4vw, 4rem); padding-top: var(--space-3); border-top: 1px solid var(--color-border); color: var(--color-muted); }
+.philosophy { display: grid; grid-template-columns: minmax(12rem, .65fr) minmax(0, 1.35fr); gap: clamp(2rem, 7vw, 8rem); padding: clamp(3rem, 7vw, 7rem) 0; border-bottom: 1px solid var(--color-border); }
+.philosophy h2 { max-width: 14ch; margin: 0 0 var(--space-5); font-size: clamp(2.5rem, 5vw, 5rem); line-height: .98; letter-spacing: -.06em; }
+.philosophy > div > p { max-width: 48rem; margin: 0; color: var(--color-text-secondary); font-size: var(--type-body); line-height: 1.7; }
+.principles { padding: clamp(3rem, 7vw, 7rem) 0; border-bottom: 1px solid var(--color-border); }
+.principlesHead { display: grid; grid-template-columns: minmax(12rem, .65fr) minmax(0, 1.35fr); gap: clamp(2rem, 7vw, 8rem); align-items: start; }
+.principlesHead h2 { max-width: 16ch; margin: 0; font-size: clamp(2rem, 4vw, 4rem); line-height: 1; letter-spacing: -.055em; }
+.principles ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; padding: 0; margin: clamp(2rem, 4vw, 4rem) 0 0; border-top: 1px solid var(--color-ink); }
+.principles li { min-width: 0; padding: var(--space-5) clamp(1rem, 2.5vw, 2.5rem) 0 0; }
+.principles li + li { padding-left: clamp(1rem, 2.5vw, 2.5rem); border-left: 1px solid var(--color-border); }
+.number { color: #a33b1d; }
+.principles h3 { margin: var(--space-6) 0 var(--space-3); font-size: clamp(1.25rem, 2vw, 1.75rem); line-height: 1.15; letter-spacing: -.04em; }
+.principles li p { max-width: 22rem; margin: 0; color: var(--color-text-secondary); line-height: 1.6; }
+.closing { margin: 0 calc(-1 * var(--page-gutter)); padding: clamp(2.5rem, 5vw, 5rem) var(--page-gutter); background: #e8764d; color: #171717; }
+.closing > div { display: flex; align-items: end; justify-content: space-between; gap: var(--space-6); margin-top: var(--space-5); }
+.closing h2 { margin: 0; font-size: clamp(3rem, 7vw, 7rem); line-height: .92; letter-spacing: -.07em; }
+.closing a { display: inline-flex; min-height: 2.75rem; align-items: center; justify-content: space-between; gap: var(--space-7); padding-bottom: .35rem; border-bottom: 1px solid currentColor; color: inherit; font-size: 1.05rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.closing a span { transition: transform var(--motion-normal) var(--ease-out); }
+.closing a:hover span { transform: translateX(.3rem); }
+@media (max-width: 63.999rem) {
+  .heroGrid { grid-template-columns: minmax(0, 1.2fr) minmax(13rem, .8fr); gap: var(--space-6); }
+  .philosophy, .principlesHead { grid-template-columns: minmax(10rem, .65fr) minmax(0, 1.35fr); gap: var(--space-6); }
+  .closing > div { align-items: start; flex-direction: column; gap: var(--space-5); }
+}
+@media (max-width: 39.999rem) {
+  .page { padding-top: var(--space-6); }
+  .heroGrid, .philosophy, .principlesHead { grid-template-columns: 1fr; gap: var(--space-5); }
+  .hero h1 { font-size: clamp(3.2rem, 13.5vw, 5.3rem); }
+  .heroGrid > p { max-width: 32rem; }
+  .heroFoot { font-size: .65rem; }
+  .philosophy, .principles { padding-block: var(--space-7); }
+  .principles ol { grid-template-columns: 1fr; margin-top: var(--space-5); }
+  .principles li { padding: var(--space-4) 0 var(--space-5); }
+  .principles li + li { padding-left: 0; border-left: 0; border-top: 1px solid var(--color-border); }
+  .principles h3 { margin: var(--space-3) 0 var(--space-2); }
+  .closing { padding-block: var(--space-7); }
+  .closing h2 { font-size: clamp(2.75rem, 12vw, 4.5rem); }
+  .closing a { width: 100%; }
+}

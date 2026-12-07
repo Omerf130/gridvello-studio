@@ -1,5 +1,84 @@
-import styles from '../placeholder.module.scss';
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import Footer from '@/components/layout/Footer';
+import { supportEmail } from '@/data/support';
+import styles from './page.module.scss';
 
-export default function Page() {
-  return <main className={styles.page}><h1>Support</h1><p>This page is coming soon.</p></main>;
+export const metadata: Metadata = {
+  title: 'Support | Gridvello Studio',
+  description: 'Find answers, explore our guides, and get the most out of your Gridvello template.',
+};
+
+const questions = [
+  {
+    question: 'How do I receive my template?',
+    answer: <>Your template is delivered through a Framer Remix Link, allowing you to create an independent, editable copy in your own Framer workspace.</>,
+  },
+  {
+    question: 'Do I need a Framer subscription?',
+    answer: <>You can start customizing your template with a free Framer account. Certain publishing features, including connecting an externally registered custom domain, may require a paid site plan.</>,
+  },
+  {
+    question: 'Can I customize the template?',
+    answer: <>Yes. You can customize content, typography, colors, images, layouts, and other design elements directly within Framer.</>,
+  },
+  {
+    question: 'Do I need coding experience?',
+    answer: <>No coding experience is required for standard template customization. Our guides will help you get started.</>,
+  },
+  {
+    question: 'Where can I learn how to use Framer?',
+    answer: <>Explore our guide library for step-by-step instructions covering content editing, design customization, responsive layouts, publishing, and SEO. <Link href="/guides">Browse all guides</Link>.</>,
+  },
+];
+
+export default function SupportPage() {
+  return <>
+    <main className={styles.page}>
+      <header className={styles.hero}>
+        <p className={styles.label}>SUPPORT</p>
+        <div className={styles.heroGrid}>
+          <h1>How can<br /><em>we help?</em></h1>
+          <p>Find answers, explore our guides, and get the most out of your Gridvello template.</p>
+        </div>
+      </header>
+
+      <section className={styles.options} aria-label="Support options">
+        <article className={styles.option}>
+          <p className={styles.label}>01 / START HERE</p>
+          <h2>Explore our <em>guides.</em></h2>
+          <p>Step-by-step instructions to help you customize, manage, and publish your Framer website.</p>
+          <Link href="/guides">Explore the guides <span aria-hidden="true">→</span></Link>
+        </article>
+        <article className={styles.option}>
+          <p className={styles.label}>02 / PERSONAL SUPPORT</p>
+          <h2>Contact <em>support.</em></h2>
+          <p>Need help with your Gridvello template? Get in touch with us.</p>
+          {supportEmail ? <a href={`mailto:${supportEmail}`}>{supportEmail} <span aria-hidden="true">↗</span></a> : <p className={styles.unavailable}>Support contact details are coming soon.</p>}
+        </article>
+      </section>
+
+      <section className={styles.faq} aria-labelledby="faq-title">
+        <div className={styles.faqIntro}>
+          <p className={styles.label}>03 / COMMON QUESTIONS</p>
+          <h2 id="faq-title">A few things<br /><em>to know.</em></h2>
+        </div>
+        <div className={styles.questions}>
+          {questions.map(({ question, answer }) => <details key={question}>
+            <summary><span>{question}</span><span className={styles.toggle} aria-hidden="true">+</span></summary>
+            <div className={styles.answer}><p>{answer}</p></div>
+          </details>)}
+        </div>
+      </section>
+
+      <section className={styles.closing} aria-labelledby="closing-title">
+        <p className={styles.label}>A GOOD PLACE TO BEGIN</p>
+        <div>
+          <h2 id="closing-title">Start with the <em>essentials.</em></h2>
+          <Link href="/guides/getting-started-with-framer">Getting started with Framer <span aria-hidden="true">→</span></Link>
+        </div>
+      </section>
+    </main>
+    <Footer />
+  </>;
 }
