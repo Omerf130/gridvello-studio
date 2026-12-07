@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import ExhibitionScene from '@/components/motion/ExhibitionScene';
+import Collection from '@/components/sections/Collection';
 import { ExhibitionScroll, ExhibitionTitle, FeaturedReveal, HeroIntro } from '@/components/motion/ExhibitionScroll';
 import styles from './page.module.scss';
 
@@ -42,6 +43,7 @@ export default function Home() {
         <div className={styles.bottom}><span>DESIGN / SPACE / POSSIBILITY</span><span>SCROLL TO EXPLORE &nbsp; ↓</span></div>
       </div>
       </ExhibitionScroll>
+      <Collection />
     </main>
   );
 }

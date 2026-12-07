@@ -4,7 +4,7 @@ import { createContext, useContext, useEffect, useRef, useState, type ReactNode 
 import { motion, useMotionValue, useMotionValueEvent, useScroll, useTransform, type MotionValue } from 'motion/react';
 import styles from './ExhibitionScroll.module.scss';
 import Link from 'next/link';
-import { featuredTemplate } from '@/data/featured-template';
+import { featuredTemplate } from '@/data/templates';
 
 const ScrollContext = createContext<MotionValue<number> | null>(null);
 const RevealContext = createContext<MotionValue<number> | null>(null);
@@ -65,6 +65,7 @@ export function FeaturedReveal() {
     if (next !== activeRef.current) { activeRef.current = next; setActive(next); }
   });
   const visible = reduced || active;
+  if (!featuredTemplate) return null;
   return (
     <motion.section className={styles.reveal} aria-label="Featured exhibit" aria-hidden={!visible} inert={!visible}
       style={reduced ? { opacity: 1, y: 0 } : { opacity, y }}>
