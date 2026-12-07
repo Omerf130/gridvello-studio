@@ -1,6 +1,6 @@
 .footer {
   --color-focus: var(--color-canvas);
-  padding: var(--space-6) var(--page-gutter) var(--space-5);
+  padding: var(--space-3) var(--page-gutter) var(--space-4);
   background: #222321;
   color: var(--color-canvas);
 }
@@ -8,7 +8,7 @@
   display: grid;
   grid-template-columns: 1fr 2fr 1fr;
   gap: var(--space-5);
-  padding: var(--space-5) 0 clamp(3rem, 7vw, 7rem);
+  padding: var(--space-4) 0 var(--space-3);
   border-top: 1px solid #686963;
   p { color: #c5c5bc; font: var(--type-caption)/1.4 var(--font-mono); }
   > p:last-child { text-align: right; }
@@ -17,7 +17,7 @@
   a:hover { text-decoration: underline; text-underline-offset: .3em; }
 }
 .wordmark {
-  font-size: 14.2vw;
+  font-size: 19.3vw;
   line-height: .8;
   letter-spacing: -.065em;
   font-weight: 600;
@@ -27,8 +27,8 @@
   display: flex;
   justify-content: space-between;
   gap: var(--space-4);
-  padding-top: var(--space-5);
-  margin-top: var(--space-5);
+  padding-top: var(--space-3);
+  margin-top: var(--space-3);
   border-top: 1px solid #686963;
   color: #c5c5bc;
   font: var(--type-caption)/1.4 var(--font-mono);
@@ -38,7 +38,7 @@
   .content nav { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; }
 }
 @media (max-width: 39.999rem) {
-  .content { padding-bottom: var(--space-7); }
+  .content { padding-bottom: var(--space-5); }
   .content nav { display: grid; grid-template-columns: 1fr 1fr; }
-  .wordmark { font-size: 13.8vw; }
+  .wordmark { font-size: 18.8vw; }
 }
