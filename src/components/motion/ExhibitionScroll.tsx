@@ -56,10 +56,14 @@ export function FeaturedReveal() {
   const progress = useContext(RevealContext);
   const reduced = useStaticMotion();
   const [active, setActive] = useState(false);
+  const activeRef = useRef(false);
   if (!progress) throw new Error('Featured reveal requires its scroll stage.');
   const opacity = useTransform(progress, [.7, .9], [0, 1]);
   const y = useTransform(progress, [.7, .9], [12, 0]);
-  useMotionValueEvent(progress, 'change', (value) => setActive(value >= .78));
+  useMotionValueEvent(progress, 'change', (value) => {
+    const next = value >= .78;
+    if (next !== activeRef.current) { activeRef.current = next; setActive(next); }
+  });
   const visible = reduced || active;
   return (
     <motion.section className={styles.reveal} aria-label="Featured exhibit" aria-hidden={!visible} inert={!visible}
@@ -76,8 +80,12 @@ export function HeroIntro({ children }: { children: ReactNode }) {
   const progress = useContext(RevealContext);
   const reduced = useStaticMotion();
   const [hidden, setHidden] = useState(false);
+  const hiddenRef = useRef(false);
   if (!progress) throw new Error('Hero intro requires its scroll stage.');
   const opacity = useTransform(progress, [.62, .75], [1, 0]);
-  useMotionValueEvent(progress, 'change', (value) => setHidden(value >= .75));
+  useMotionValueEvent(progress, 'change', (value) => {
+    const next = value >= .75;
+    if (next !== hiddenRef.current) { hiddenRef.current = next; setHidden(next); }
+  });
   return <motion.div style={reduced ? undefined : { opacity }} inert={!reduced && hidden} aria-hidden={!reduced && hidden}>{children}</motion.div>;
 }

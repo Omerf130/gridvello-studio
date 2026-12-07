@@ -40,8 +40,6 @@ function Layer({ children, index, x, y, reduced, mobile }: {
       <motion.div
         className={styles.layer}
         style={{ y: floatY }}
-        animate={reduced || depth === 0 ? undefined : { opacity: 1 }}
-        transition={{ duration: 7 + index * 1.4, repeat: Infinity, ease: 'easeInOut' }}
       >
         {children}
       </motion.div>

@@ -1,7 +1,7 @@
-.range::after { content: ''; display: block; height: 115vh; }
+.range::after { content: ''; display: block; height: 115svh; }
 .sticky { position: sticky; top: 5rem; }
 @media (max-width: 63.999rem) {
-  .range::after { height: 65vh; }
+  .range::after { height: 65svh; }
   .sticky { top: min(5rem, calc(100svh - 950px)); }
 }
 @media (max-width: 39.999rem) {
