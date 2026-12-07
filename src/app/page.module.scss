@@ -187,3 +187,18 @@
   .sheet { top: 32%; }
   .fragment { top: 36%; }
 }
+
+@media (max-width: 39.999rem) {
+  .stage { min-height: 790px; padding-top: 1.2rem; }
+  .title { margin-top: 2rem; font-size: clamp(5.5rem, 26vw, 8rem); line-height: .74; letter-spacing: -.075em; }
+  .title span { display: block; }
+  .title span + span { margin-left: .04em; }
+  .sheet { left: 23%; top: 27%; width: 86%; height: 27%; padding: .7rem; transform: rotate(4deg) rotateY(-10deg); }
+  .backdrop { left: 1%; top: 24%; width: 70%; height: 28%; }
+  .orange { display: none; }
+  .fragment { top: 39%; left: 6%; width: 34%; height: 28%; }
+  .intro { left: var(--page-gutter); right: var(--page-gutter); bottom: 5.5rem; max-width: none; }
+  .intro p { max-width: 20rem; font-size: 1.25rem; }
+  .intro a { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 3.25rem; margin-top: 1rem; padding: .7rem 0; font-size: 1rem; }
+  .bottom { bottom: 1.3rem; }
+}

@@ -7,7 +7,7 @@ export default function Home() {
     <main className={styles.hero}>
       <div className={styles.stage}>
         <div className={styles.topline}><span>Independent template studio</span><span>Digital exhibition / 001</span></div>
-        <h1 className={styles.title}>GRIDVELLO</h1>
+        <h1 className={styles.title} aria-label="GRIDVELLO"><span>GRID</span><span>VELLO</span></h1>
         <div className={styles.scene} aria-hidden="true">
           <ExhibitionScene>
           <div className={styles.vertical}>A STUDY IN DIGITAL SPACE &nbsp; / &nbsp; 01—03</div>
