@@ -19,7 +19,7 @@ export type GuideBlock =
   | { type: 'ordered-list' | 'unordered-list'; items: (string | { text: string; href: string })[] }
   | { type: 'link'; text: string; href: string }
   | { type: 'note' | 'tip'; text: string }
-  | { type: 'image'; src: string; alt: string; caption?: string };
+  | { type: 'image'; src: string; alt: string; caption: string; width: number; height: number };
 
 export type GuideArticle = {
   guideId: string;
@@ -43,6 +43,7 @@ const ol = (...items: string[]): GuideBlock => ({ type: 'ordered-list', items })
 const ul = (...items: string[]): GuideBlock => ({ type: 'unordered-list', items });
 const tip = (text: string): GuideBlock => ({ type: 'tip', text });
 const resourceList = (...items: { text: string; href: string }[]): GuideBlock => ({ type: 'unordered-list', items });
+const image = (name: string, alt: string, caption: string, width: number, height: number): GuideBlock => ({ type: 'image', src: `/images/guides/${name}.webp`, alt, caption, width, height });
 const framerAcademy = { text: 'Framer Academy', href: 'https://www.framer.com/academy/' };
 const framerHelp = { text: 'Framer Help Center', href: 'https://www.framer.com/help/' };
 
@@ -51,6 +52,7 @@ export const guideArticles: GuideArticle[] = [
     guideId: 'getting-started',
     introduction: "Whether you're building your first website or starting a new project, this guide will help you get comfortable with Framer and prepare your Gridvello template for customization. No coding experience is required.",
     blocks: [
+      image('framer-dashboard', 'Framer dashboard showing the project list and a recently opened website.', 'The Framer dashboard is where your projects are organized.', 1916, 1026),
       { type: 'heading', id: 'meet-framer', text: 'Meet Framer' },
       { type: 'paragraph', text: 'Framer is a visual website builder that allows you to design, customize, and publish websites without writing code.' },
       { type: 'paragraph', text: 'Your Gridvello template gives you a starting point, so you can focus on your content, brand, and ideas rather than building everything from scratch.' },
@@ -67,6 +69,7 @@ export const guideArticles: GuideArticle[] = [
       { type: 'tip', text: 'Keep your original purchase information and Remix Link somewhere safe for future reference.' },
       { type: 'heading', id: 'explore-the-editor', text: 'Explore the editor' },
       { type: 'paragraph', text: 'Before making changes, take a few minutes to understand the main areas of the Framer editor.' },
+      image('framer-editor', 'Framer canvas displaying desktop and tablet versions of a website alongside its layer list.', 'The editor brings the page canvas, layers, and responsive breakpoints together.', 1912, 1020),
       { type: 'heading', id: 'canvas', text: 'Canvas', level: 3 },
       { type: 'paragraph', text: 'The central workspace where you view and edit your website visually.' },
       { type: 'heading', id: 'pages', text: 'Pages', level: 3 },
@@ -86,11 +89,13 @@ export const guideArticles: GuideArticle[] = [
       { type: 'paragraph', text: 'Components are reusable design elements, such as buttons, navigation menus, and project cards. Editing a shared component can affect multiple instances across your website. Before changing a component, make sure you understand whether you are editing an individual instance or the shared component itself.' },
       { type: 'heading', id: 'breakpoints', text: 'Breakpoints', level: 3 },
       { type: 'paragraph', text: 'Breakpoints allow your website to adapt to different screen widths. Explore the desktop, tablet, and mobile layouts available in your template before making significant design changes.' },
+      image('framer-replace-image', 'Framer canvas with desktop and tablet layouts and image fill settings open.', 'Compare layouts across breakpoints while editing an image.', 1916, 1018),
       { type: 'tip', text: 'Start with small content changes before restructuring entire sections.' },
       { type: 'heading', id: 'preview-your-website', text: 'Preview your website' },
       { type: 'paragraph', text: "Previewing allows you to experience your website before making it publicly available." },
       { type: 'ordered-list', items: ["Open the page you want to review.", "Use Framer's Preview control.", 'Explore the page as a visitor would.', 'Test different screen widths.', 'Check navigation, buttons, and interactive elements.'] },
       { type: 'paragraph', text: 'Pay particular attention to text wrapping, image proportions, spacing, and mobile navigation. Previewing your project does not publish it.' },
+      image('framer-preview', 'A browser preview of a creative studio website with navigation, headline, image, and project section.', 'Preview the page as visitors will see it.', 1915, 1027),
       { type: 'heading', id: 'before-you-start-customizing', text: 'Before you start customizing' },
       { type: 'paragraph', text: 'A little preparation can make the customization process much easier. Gather the following materials:' },
       { type: 'unordered-list', items: ['Your logo and brand name', 'Brand colors and preferred fonts', 'Website copy', 'High-quality images', 'Contact information', 'Social media links'] },
@@ -115,16 +120,19 @@ export const guideArticles: GuideArticle[] = [
       h('editing-text', 'Editing text'), p('Start with the Home page and work through each section individually.'),
       ol('Open your project in Framer.', 'Locate the text you want to change on the canvas.', 'Double-click the text to enter editing mode.', 'Replace the existing copy with your own.', 'Review how the new text fits within the layout.'),
       p('You can also locate specific text elements through the Layers panel.'),
+      image('framer-edit-text', 'Framer canvas with a headline selected and its text layer highlighted.', 'Select text on the canvas or locate it in the Layers panel.', 1913, 1020),
       tip('Try to keep your text close to the original length, especially for large headlines and buttons. Longer text may affect spacing and alignment.'),
       h('replacing-images', 'Replacing images'), p('Images play an important role in the personality of your website.'), p('To replace an existing image:'),
       ol('Select the image or its containing layer.', 'Locate its image or Fill settings in the properties panel.', 'Choose the option to replace the image.', 'Upload your own image.', 'Review its position, proportions, and cropping.'),
       p('If the image belongs to a component, check whether an image property is available on the selected instance.'),
+      image('framer-replace-image', 'Framer image fill panel showing a selected image, crop controls, and an alt text field.', 'The image fill panel includes controls for replacement, crop, and alt text.', 1916, 1018),
       h('choosing-the-right-images', 'Choosing the right images', 3), ul('Use images with sufficient resolution.', 'Maintain consistent visual quality.', 'Choose proportions similar to the original images.', 'Avoid unnecessarily large files.', 'Make sure you have permission to use every image.'),
       tip('Check image cropping on mobile as well as desktop.'),
       h('updating-buttons-and-links', 'Updating buttons and links'), p('Your template may include buttons, navigation links, and calls to action.'),
       p('Select the relevant element and locate its link settings or exposed component properties.'),
       p('Depending on the purpose of the element, you can link to:'), ul('Another page on your website.', 'A specific section.', 'An external website.', 'An email address.', 'A telephone number.'),
       p('Replace all placeholder destinations and test every important link in Preview mode.'),
+      image('framer-edit-links', 'Framer link settings open for a selected text layer in the canvas.', 'Set and review a text element’s destination in the link settings.', 1911, 1018),
       h('editing-navigation', 'Editing navigation'), p('Navigation is often built as a reusable component.'),
       p('Select the navigation instance and look for editable properties. If the required setting is not exposed, open the main component.'),
       p('Update the navigation labels and their destinations.'),
@@ -152,16 +160,19 @@ export const guideArticles: GuideArticle[] = [
       p('Depending on the element, you may be changing a background, text color, border, or another visual property.'),
       h('shared-color-styles', 'Shared color styles', 3), p('If your template uses shared color styles, locate them in the Assets panel.'),
       p('Updating a shared style can change multiple elements throughout your project.'), p('This is usually more efficient than changing every element individually.'),
+      image('framer-edit-colors', 'Framer color controls and shared color styles displayed beside the canvas.', 'Adjust a color directly or update a shared style from the Assets panel.', 1913, 1026),
       tip('Maintain sufficient contrast between text and backgrounds, especially when changing buttons and navigation elements.'),
       h('updating-typography', 'Updating typography'), p('Typography affects both the appearance and readability of your website.'),
       p('Select a text element to review its font family, weight, size, line height, and letter spacing.'),
       p('If the template uses shared text styles, consider updating those styles rather than applying individual overrides.'),
+      image('framer-text-styles', 'Framer typography controls showing font family, weight, size, and text styles.', 'Review the type settings and shared styles for selected text.', 1591, 1021),
       h('keep-typography-consistent', 'Keep typography consistent', 3), ul('Use a clear hierarchy for headings and body text.', 'Limit the number of font families.', 'Choose readable body text sizes.', 'Review line wrapping after changing fonts.', 'Make sure custom fonts are properly licensed for web use.'),
       p('A different font can change the dimensions of your text even when its font size remains the same.'),
       h('understanding-spacing-and-layout', 'Understanding spacing and layout'), p('Many Framer layouts use Stacks to organize elements.'),
       p('Stacks can control the direction, alignment, spacing, and padding of their children.'), p('Select a Stack and explore its layout properties.'),
       h('gap-and-padding', 'Gap and padding', 3), p("Gap controls the space between elements. Padding controls the space between a container's edges and its content."),
       p('Adjust these values gradually and preview the results before making further changes.'),
+      image('framer-stack-layout', 'Framer Stack settings showing layout direction, distribution, alignment, and spacing controls.', 'A Stack’s settings control how its child elements are arranged.', 1913, 1020),
       h('working-with-components', 'Working with components'), p('Components help maintain consistency across repeated elements such as buttons, cards, and navigation menus.'),
       p('An instance is a reusable copy of a component placed within your design.'),
       p('Some instances expose editable properties, allowing you to change content or appearance without modifying the main component.'),
@@ -169,6 +180,7 @@ export const guideArticles: GuideArticle[] = [
       h('component-variants', 'Component variants', 3), p('Variants represent different versions or states of a component.'),
       p('For example, a button may have default and hover states, while navigation may have desktop and mobile variants.'),
       p('Review relevant variants whenever you make a significant visual change.'),
+      image('framer-component-variants', 'Framer component canvas with desktop and tablet variants and the layer structure visible.', 'Inspect component variants alongside their responsive layouts.', 1911, 1027),
       h('customizing-visual-details', 'Customizing visual details'), p('You can further personalize your website by adjusting:'),
       ul('Border radius.', 'Borders and outlines.', 'Shadows.', 'Background colors and gradients.', 'Image positioning.', 'Existing transitions and interactions.'),
       p('Use these details consistently. Small, deliberate changes often create a stronger visual identity than adding many unrelated effects.'),
@@ -184,6 +196,7 @@ export const guideArticles: GuideArticle[] = [
     blocks: [
       h('understanding-breakpoints', 'Understanding breakpoints'), p('Breakpoints allow a website to use different layout settings at different viewport widths.'),
       p('A template may include desktop, tablet, and mobile breakpoints, depending on its design.'), p('Open your page in Framer and explore the available breakpoint layouts.'),
+      image('framer-editor', 'Framer canvas showing desktop and tablet page layouts side by side.', 'Review desktop and tablet breakpoint layouts in the editor.', 1912, 1020),
       p('Remember that breakpoints represent ranges of screen widths, not specific devices.'),
       h('how-responsive-changes-work', 'How responsive changes work'), p('Smaller breakpoints generally inherit settings from larger breakpoints unless those settings have been overridden.'),
       p('Start with the primary breakpoint, then review the smaller layouts.'), p('If an element looks different on mobile, check whether it has breakpoint-specific settings.'),
@@ -196,6 +209,7 @@ export const guideArticles: GuideArticle[] = [
       h('adjusting-layouts-for-smaller-screens', 'Adjusting layouts for smaller screens'), p('A layout that works well on desktop may need a different arrangement on mobile.'),
       p('Common adjustments include:'), ul('Changing horizontal layouts into vertical layouts.', 'Reducing large gaps and padding.', 'Adjusting heading sizes.', 'Allowing content to wrap.', 'Changing the number of grid columns.', 'Repositioning images.'),
       p('Try to preserve the original visual hierarchy while making the content easier to navigate.'),
+      image('framer-stack-layout', 'Framer Stack controls for direction, gap, alignment, and padding.', 'Adjust spacing and alignment as the layout changes for smaller screens.', 1913, 1020),
       h('checking-text-and-images', 'Checking text and images'), p('Review long headlines, paragraphs, buttons, and image containers at smaller screen widths.'),
       p('Look for text that is clipped, overlaps other elements, or creates horizontal scrolling.'),
       p('Check whether images retain their intended focal point when their containers change shape.'),
@@ -204,6 +218,7 @@ export const guideArticles: GuideArticle[] = [
       p('Check that:'), ul('The menu opens and closes correctly.', 'Navigation links work.', 'Labels remain readable.', 'Interactive elements are easy to tap.', 'The menu fits within the available screen.'),
       p('Test any separate mobile navigation variants included in your template.'),
       h('testing-your-website', 'Testing your website'), p("Use Framer's Preview mode to review your website at different widths."),
+      image('framer-preview', 'A full page preview of a Framer website in a browser window.', 'Preview the complete page and check how its content reads.', 1915, 1027),
       p('Do not test only the exact breakpoint sizes. Resize the preview between breakpoints to identify unexpected layout behavior.'),
       p('If possible, also open your published test website on a real phone.'), h('responsive-checklist', 'Responsive checklist', 3),
       ul('No unintended horizontal scrolling.', 'No overlapping or clipped content.', 'Readable typography.', 'Comfortable spacing.', 'Working navigation.', 'Accessible buttons and links.', 'Properly displayed images.'),
@@ -226,10 +241,12 @@ export const guideArticles: GuideArticle[] = [
       p("However, features such as connecting an externally registered domain, higher usage limits, or advanced publishing options may require a suitable site plan. Review Framer's current pricing and plan details before upgrading.", [{ text: "Framer's current pricing and plan details", href: 'https://www.framer.com/pricing/' }]),
       h('connecting-a-custom-domain', 'Connecting a custom domain'), p('A custom domain gives your website its own branded address.'), p('If you already own a domain:'),
       ol("Open your project's site settings.", 'Navigate to the domain configuration area.', 'Choose the option to connect an existing domain.', 'Enter your domain name.', 'Follow the DNS instructions provided by Framer.', 'Wait for the connection to be verified.'),
+      image('framer-domain-settings', 'Framer Domains settings with options for a custom domain and a free Framer domain.', 'Domain options are managed from the project’s hosting settings.', 1584, 1027),
       p('DNS records are managed through your domain provider or DNS hosting service.'),
       { type: 'note', text: 'Use the exact DNS values displayed in your Framer project. Avoid deleting unrelated DNS records, particularly those used for email services.' },
       p('Domain changes may take time to become available worldwide.'),
       h('reviewing-the-live-website', 'Reviewing the live website'), p('Open your published website in a browser and review it as a visitor.'),
+      image('framer-preview', 'A full-page browser preview of a Framer website.', 'Review the published page in a browser before sharing it.', 1915, 1027),
       p('Test your navigation, buttons, forms, images, and responsive layouts.'), p('If you connected a custom domain, confirm that it loads securely using HTTPS.'),
       p('Check for any publishing or optimization warnings reported by Framer.'),
       h('publishing-future-updates', 'Publishing future updates'), p('Your website can continue to evolve after launch.'),
@@ -255,11 +272,13 @@ export const guideArticles: GuideArticle[] = [
       h('setting-your-website-metadata', 'Setting your website metadata'), p('Metadata provides information about your website to search engines and other services.'),
       p("Open your project's site settings and review the default website title, description, and language."),
       p('Then review the individual settings of your important pages.'),
+      image('framer-site-metadata', 'Framer site settings showing the title, language, description, and site accessibility options.', 'Site metadata includes a title, language, and description.', 1584, 1025),
       h('page-title', 'Page title', 3), p('Write a concise title that describes the page and, where appropriate, includes your brand name.'),
       p('Example:'), p('Brand Identity & Web Design — Studio North'),
       h('page-description', 'Page description', 3), p('Write a short, accurate summary of what visitors can expect from the page.'),
       p('Example:'), p('Independent creative studio specializing in brand identity, digital experiences, and thoughtful web design.'),
       p('Avoid using identical titles and descriptions across unrelated pages.'), p('Search engines may display different titles or descriptions depending on the search.'),
+      image('framer-page-seo', 'Framer page settings showing title, URL, description, and search visibility controls.', 'Page SEO settings include metadata and search visibility.', 1584, 1027),
       h('using-headings-correctly', 'Using headings correctly'), p('Headings help visitors and search engines understand your content structure.'),
       p('Use a clear main heading and organize supporting content with logical subheadings.'), p('A typical structure includes:'),
       ul('H1 for the main page topic.', 'H2 for major sections.', 'H3 for supporting topics.'),
@@ -268,6 +287,7 @@ export const guideArticles: GuideArticle[] = [
       p('Select an image and review its accessibility settings.'), p('Write a short description that communicates the image\'s purpose.'),
       p('Example:'), p('Minimal black and white packaging design for a skincare brand.'),
       p('Purely decorative images should be treated as decorative where supported.'), p('Avoid repeating unnecessary keywords in image descriptions.'),
+      image('framer-replace-image', 'Framer image fill panel with the alt text field visible for a selected image.', 'Add concise alt text in the image accessibility controls.', 1916, 1018),
       h('creating-clear-page-urls', 'Creating clear page URLs'), p('Use short, descriptive page paths that reflect their content.'),
       p('Examples:'), ul('/about', '/services', '/projects', '/contact'),
       p('If you change the address of an existing published page, consider configuring a redirect from the old address to the new one.'),

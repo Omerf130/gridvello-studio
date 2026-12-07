@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Footer from '@/components/layout/Footer';
@@ -46,7 +47,7 @@ function ContentBlock({ block, sectionNumber }: { block: GuideBlock; sectionNumb
     case 'link': return <p><a href={block.href}>{block.text}</a></p>;
     case 'note': return <aside className={styles.note}><span>NOTE</span><p>{block.text}</p></aside>;
     case 'tip': return <aside className={styles.note}><span>TIP</span><p>{block.text}</p></aside>;
-    case 'image': return <figure><img src={block.src} alt={block.alt} />{block.caption && <figcaption>{block.caption}</figcaption>}</figure>;
+    case 'image': return <figure><Image src={block.src} alt={block.alt} width={block.width} height={block.height} sizes="(max-width: 48rem) calc(100vw - 2rem), 46rem" loading="lazy" quality={95} />{block.caption && <figcaption>{block.caption}</figcaption>}</figure>;
   }
 }
 
