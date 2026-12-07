@@ -26,10 +26,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 function ContentBlock({ block }: { block: GuideBlock }) {
   switch (block.type) {
-    case 'heading': return <h2 id={block.id}>{block.text}</h2>;
+    case 'heading': return block.level === 3 ? <h3 id={block.id}>{block.text}</h3> : <h2 id={block.id}>{block.text}</h2>;
     case 'paragraph': return <p>{block.text}</p>;
-    case 'ordered-list': return <ol>{block.items.map((item, index) => <li key={`${index}-${item}`}>{item}</li>)}</ol>;
-    case 'unordered-list': return <ul>{block.items.map((item, index) => <li key={`${index}-${item}`}>{item}</li>)}</ul>;
+    case 'ordered-list': return <ol>{block.items.map((item, index) => <li key={`${index}-${typeof item === 'string' ? item : item.text}`}>{typeof item === 'string' ? item : <a href={item.href}>{item.text}</a>}</li>)}</ol>;
+    case 'unordered-list': return <ul>{block.items.map((item, index) => <li key={`${index}-${typeof item === 'string' ? item : item.text}`}>{typeof item === 'string' ? item : <a href={item.href}>{item.text}</a>}</li>)}</ul>;
     case 'link': return <p><Link href={block.href}>{block.text}</Link></p>;
     case 'note': return <aside className={styles.note}><span>NOTE</span><p>{block.text}</p></aside>;
     case 'tip': return <aside className={styles.note}><span>TIP</span><p>{block.text}</p></aside>;
@@ -41,7 +41,7 @@ export default async function GuideArticlePage({ params }: Props) {
   const result = articleFor((await params).slug);
   if (!result) notFound();
   const { guide, article } = result;
-  const headings = article.blocks.filter((block): block is Extract<GuideBlock, { type: 'heading' }> => block.type === 'heading');
+  const headings = article.blocks.filter((block): block is Extract<GuideBlock, { type: 'heading' }> => block.type === 'heading' && block.level !== 3);
   const related = (article.relatedGuideIds ?? []).flatMap((id) => {
     const entry = guides.find((item) => item.id === id && item.status === 'published' && articleFor(item.slug));
     return entry ? [entry] : [];
