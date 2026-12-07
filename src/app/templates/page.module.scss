@@ -1,4 +1,4 @@
-.page { padding: clamp(2rem, 4vw, 4rem) var(--page-gutter) clamp(5rem, 9vw, 9rem); }
+.page { padding: clamp(2rem, 4vw, 4rem) var(--page-gutter) clamp(3rem, 5vw, 5rem); }
 .meta, .status, .studyLabel, .unavailable {
   font: var(--type-caption)/1.4 var(--font-mono);
   text-transform: uppercase;
@@ -18,19 +18,19 @@
   display: grid;
   place-items: center;
   min-width: 0;
-  aspect-ratio: 1.5;
+  aspect-ratio: 1.875;
   background: #ddd8ce;
   overflow: hidden;
-  img { width: 100%; height: 100%; object-fit: cover; }
+  img { width: 100%; height: 100%; object-fit: contain; }
 }
 .study {
   width: 72%;
-  height: 75%;
+  height: 82%;
   padding: clamp(.7rem, 2vw, 1.5rem);
   background: #eee9df;
   box-shadow: 0 18px 35px #1717171f;
   transform: rotate(-3deg);
-  > p { margin: 7% 0 5%; font-size: clamp(1.5rem, 3vw, 3.5rem); line-height: .9; letter-spacing: -.06em; font-weight: 600; }
+  > p { margin: 4% 0 4%; font-size: clamp(1.5rem, 3vw, 3.5rem); line-height: .9; letter-spacing: -.06em; font-weight: 600; }
   em { font-family: var(--font-editorial); font-weight: 400; }
 }
 .studyTop { display: flex; justify-content: space-between; border-bottom: 1px solid #aaa398; padding-bottom: .5rem; font: .55rem var(--font-mono); strong { font: 600 1rem var(--font-primary); letter-spacing: -.06em; } }
@@ -44,11 +44,11 @@
 .info {
   border-top: 1px solid var(--color-ink);
   padding-top: var(--space-3);
-  h2 { margin: var(--space-6) 0 var(--space-4); font-size: var(--type-title); line-height: 1; letter-spacing: -.05em; }
+  h2 { margin: var(--space-5) 0 var(--space-3); font-size: var(--type-title); line-height: 1; letter-spacing: -.05em; }
 }
 .meta { display: flex; justify-content: space-between; gap: var(--space-3); }
 .description, .category { color: var(--color-text-secondary); }
-.status { margin-top: var(--space-6); color: var(--color-text-secondary); }
+.status { margin-top: var(--space-5); color: var(--color-text-secondary); }
 .price { margin-top: var(--space-5); }
 .actions { display: flex; flex-wrap: wrap; gap: var(--space-5); margin-top: var(--space-4); }
 .actions a { display: inline-flex; align-items: center; gap: var(--space-5); min-height: 2.75rem; color: inherit; text-decoration: none; border-bottom: 1px solid; }
@@ -59,6 +59,8 @@
   .intro > div { display: block; }
   .intro > div p { margin-top: var(--space-4); }
   .exhibit { grid-template-columns: 1fr; gap: var(--space-5); }
+  .preview { aspect-ratio: 1.5; }
+  .study { height: 75%; }
   .info h2 { margin-top: var(--space-4); }
   .studyTop span { font-size: .42rem; }
 }
