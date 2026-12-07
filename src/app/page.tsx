@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ExhibitionScene from '@/components/motion/ExhibitionScene';
 import styles from './page.module.scss';
 
 export default function Home() {
@@ -8,6 +9,7 @@ export default function Home() {
         <div className={styles.topline}><span>Independent template studio</span><span>Digital exhibition / 001</span></div>
         <h1 className={styles.title}>GRIDVELLO</h1>
         <div className={styles.scene} aria-hidden="true">
+          <ExhibitionScene>
           <div className={styles.vertical}>A STUDY IN DIGITAL SPACE &nbsp; / &nbsp; 01—03</div>
           <div className={styles.backdrop}><span>FORM / 001</span><i /></div>
           <div className={styles.sheet}>
@@ -28,6 +30,7 @@ export default function Home() {
             <div className={styles.mobileBlocks}><i /><i /></div>
           </div>
           <span className={styles.cross}>＋</span>
+          </ExhibitionScene>
         </div>
         <div className={styles.intro}>
           <p>Premium website templates for the <em>creatively ambitious.</em></p>

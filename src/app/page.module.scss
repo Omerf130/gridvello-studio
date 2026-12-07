@@ -1,7 +1,7 @@
 .hero { overflow: clip; }
 .stage {
   position: relative;
-  min-height: max(900px, calc(100svh - 5rem));
+  min-height: max(650px, calc(100svh - 5rem));
   padding: 1.5rem var(--page-gutter) 2rem;
   isolation: isolate;
 }
@@ -27,7 +27,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  perspective: 1200px;
+
 }
 .vertical {
   position: absolute;
@@ -40,7 +40,7 @@
 .backdrop {
   position: absolute;
   left: 30%;
-  top: 30%;
+  top: 23%;
   width: 37%;
   height: 42%;
   padding: 1rem;
@@ -53,7 +53,7 @@
 }
 .sheet {
   position: absolute;
-  top: 28%;
+  top: 24%;
   left: 36%;
   width: 48%;
   height: 45%;
@@ -110,8 +110,8 @@
 }
 .fragment {
   position: absolute;
-  top: 38%;
-  left: 24%;
+  top: 30%;
+  left: 26%;
   width: clamp(120px, 13%, 200px);
   height: 43%;
   padding: .7rem;
@@ -167,4 +167,23 @@
   .vertical, .cross { display: none; }
   .intro { bottom: 7.5rem; max-width: 16rem; }
   .bottom { font-size: .55rem; }
+}
+
+@media (min-width: 64rem) {
+  .stage { height: max(650px, calc(100svh - 5rem)); }
+  .intro { bottom: 5rem; }
+  .bottom { bottom: 1.1rem; }
+  .fragment { height: 39%; }
+  .sheet { height: 42%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scene > div { animation: entrance 600ms var(--ease-out) both; }
+}
+@keyframes entrance {
+  from { opacity: 0; translate: 0 12px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@media (min-width: 64rem) {
+  .sheet { top: 32%; }
+  .fragment { top: 36%; }
 }
