@@ -142,3 +142,50 @@
   .mark { font-size: 4rem; }
   .graphicTop, .graphicBottom { font-size: .55rem; }
 }
+
+.collection {
+  padding-block: clamp(3.5rem, 8vw, 8rem) clamp(4.5rem, 9vw, 9rem);
+}
+
+.orbitPath {
+  position: absolute;
+  inset: 0;
+  animation: orbit 32s linear infinite;
+  animation-play-state: paused;
+}
+
+.link {
+  position: relative;
+  border-bottom-color: var(--color-border);
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(.3);
+    transform-origin: left;
+    transition: transform var(--motion-normal) var(--ease-out);
+  }
+
+  > span { transition: transform var(--motion-normal) var(--ease-out); }
+
+  &:hover::after, &:focus-visible::after { transform: scaleX(1); }
+  &:hover > span, &:focus-visible > span { transform: translateX(.3rem); }
+}
+
+@keyframes orbit { to { transform: rotate(360deg); } }
+@keyframes collectionEnter {
+  from { opacity: .94; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-visible='true'] .orbitPath { animation-play-state: running; }
+  [data-entered='true'] .composition { animation: collectionEnter 600ms var(--ease-out) both; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbitPath { animation: none; }
+}
