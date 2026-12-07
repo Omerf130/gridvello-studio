@@ -1,0 +1,9 @@
+.page {
+  padding: var(--space-section) var(--page-gutter);
+  h1 {
+    font-size: var(--type-display);
+    line-height: 1;
+    letter-spacing: -0.06em;
+  }
+  p { margin-top: var(--space-5); }
+}
