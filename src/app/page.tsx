@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import ExhibitionScene from '@/components/motion/ExhibitionScene';
 import Collection from '@/components/sections/Collection';
+import Studio from '@/components/sections/Studio';
 import { ExhibitionScroll, ExhibitionTitle, FeaturedReveal, HeroIntro } from '@/components/motion/ExhibitionScroll';
 import styles from './page.module.scss';
 
@@ -44,6 +45,7 @@ export default function Home() {
       </div>
       </ExhibitionScroll>
       <Collection />
+      <Studio />
     </main>
   );
 }

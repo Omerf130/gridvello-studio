@@ -1,0 +1,87 @@
+.studio {
+  padding: clamp(4rem, 8vw, 8rem) var(--page-gutter) clamp(5rem, 9vw, 9rem);
+  border-top: 1px solid var(--color-border);
+}
+
+.label, .number, .brand > span {
+  font: var(--type-caption)/1.4 var(--font-mono);
+}
+
+.introduction {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(15rem, .6fr);
+  gap: var(--grid-gap);
+  align-items: end;
+  margin-top: clamp(3rem, 7vw, 7rem);
+
+  h2 {
+    font-size: clamp(2.75rem, 5.7vw, 6rem);
+    line-height: .98;
+    letter-spacing: -.055em;
+    font-weight: 600;
+  }
+
+  em { font-family: var(--font-editorial); font-weight: 400; }
+  p { max-width: 23rem; font-size: var(--type-body); line-height: 1.4; }
+}
+
+.lower {
+  display: grid;
+  grid-template-columns: minmax(0, .65fr) minmax(0, 1.35fr);
+  gap: clamp(3rem, 9vw, 10rem);
+  margin-top: clamp(4rem, 9vw, 9rem);
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  min-height: 19rem;
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--color-ink);
+  border-bottom: 1px solid var(--color-border);
+
+  strong {
+    font-size: clamp(7rem, 13vw, 13rem);
+    white-space: nowrap;
+    line-height: .8;
+    letter-spacing: -.1em;
+  }
+
+  strong span { color: #bf4522; }
+}
+
+.principles {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-top: 1px solid var(--color-ink);
+
+  li {
+    display: grid;
+    grid-template-columns: 3.5rem 1fr;
+    gap: var(--grid-gap);
+    padding: var(--space-5) 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  h3 { margin: 0 0 var(--space-2); font-size: var(--type-title); line-height: 1.1; letter-spacing: -.04em; }
+  p { max-width: 30rem; line-height: 1.4; color: var(--color-text-secondary); }
+}
+
+@media (max-width: 63.999rem) {
+  .introduction { grid-template-columns: 1fr; gap: var(--space-5); }
+  .lower { grid-template-columns: minmax(0, .5fr) minmax(0, 1fr); gap: var(--space-7); }
+}
+
+@media (max-width: 39.999rem) {
+  .studio { padding-block: var(--space-8) 5rem; }
+  .introduction { margin-top: var(--space-7); }
+  .introduction h2 { font-size: clamp(2.5rem, 10vw, 4rem); }
+  .lower { grid-template-columns: 1fr; gap: var(--space-7); margin-top: var(--space-7); }
+  .brand { min-height: 10rem; flex-direction: row; align-items: end; }
+  .brand strong { font-size: 7rem; }
+  .brand > span:last-child { max-width: 7rem; text-align: right; }
+  .principles li { grid-template-columns: 2.5rem 1fr; }
+}
