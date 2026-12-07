@@ -24,11 +24,14 @@ export default function Studio() {
         <p>We create distinctive Framer templates for people who want their websites to feel anything but ordinary.</p>
       </div>
       <div className={styles.lower}>
-        <div className={styles.brand} aria-hidden="true">
-          <span>GRIDVELLO STUDIO</span>
-          <strong>G<span>.</span></strong>
-          <span>DESIGN IS IN THE DETAILS</span>
-        </div>
+        <figure className={styles.study} aria-label="Geometric construction study">
+          <div className={styles.drawing} aria-hidden="true">
+            <span className={styles.square} /><span className={styles.circle} />
+            <span className={styles.diagonal} /><span className={styles.axis} />
+            <span className={styles.accent} /><span className={styles.element} />
+          </div>
+          <figcaption>FORM / STRUCTURE / DETAIL</figcaption>
+        </figure>
         <ol className={styles.principles}>
           {principles.map((principle, index) => (
             <li key={principle.title}>
