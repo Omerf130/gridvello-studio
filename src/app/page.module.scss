@@ -59,8 +59,8 @@
   height: 45%;
   padding: clamp(.8rem, 1.6vw, 1.5rem);
   background: #eee9df;
-  transform: rotate(4deg) rotateY(-10deg);
-  box-shadow: 0 26px 55px #17171730;
+  transform: rotate(calc(4deg * var(--assembly-tilt, 1))) rotateY(calc(-10deg * var(--assembly-tilt, 1)));
+  box-shadow: 0 26px 55px rgb(23 23 23 / var(--assembly-shadow, .19));
 }
 .sheetTop, .mobileTop {
   display: flex;
@@ -116,8 +116,8 @@
   height: 43%;
   padding: .7rem;
   background: #f8f6ef;
-  transform: rotate(-6deg) rotateY(12deg);
-  box-shadow: 0 22px 42px #17171730;
+  transform: rotate(calc(-6deg * var(--assembly-tilt, 1))) rotateY(calc(12deg * var(--assembly-tilt, 1)));
+  box-shadow: 0 22px 42px rgb(23 23 23 / var(--assembly-shadow, .19));
 }
 .mobileVisual {
   position: relative;
@@ -193,7 +193,7 @@
   .title { margin-top: 2rem; font-size: clamp(5.5rem, 26vw, 8rem); line-height: .74; letter-spacing: -.075em; }
   .title span { display: block; }
   .title span + span { margin-left: .04em; }
-  .sheet { left: 23%; top: 27%; width: 86%; height: 27%; padding: .7rem; transform: rotate(4deg) rotateY(-10deg); }
+  .sheet { left: 23%; top: 27%; width: 86%; height: 27%; padding: .7rem; transform: rotate(calc(4deg * var(--assembly-tilt, 1))) rotateY(calc(-10deg * var(--assembly-tilt, 1))); }
   .backdrop { left: 1%; top: 24%; width: 70%; height: 28%; }
   .orange { display: none; }
   .fragment { top: 39%; left: 6%; width: 34%; height: 28%; }
