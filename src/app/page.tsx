@@ -1,72 +1,30 @@
-import GridToggle from '@/components/motion/GridToggle';
-import GridGuide from '@/content/guides/foundation-preview.mdx';
+import Link from 'next/link';
 import styles from './page.module.scss';
-
-const palette = [
-  { name: 'Canvas', value: '#F2F1ED', className: styles.canvas },
-  { name: 'Ink', value: '#171717', className: styles.ink },
-  { name: 'Muted', value: '#777773', className: styles.muted },
-  { name: 'Border', value: '#D5D4CF', className: styles.border },
-  { name: 'White', value: '#FFFFFF', className: styles.white },
-];
 
 export default function Home() {
   return (
-    <main className={styles.sheet}>
-      <header className={styles.masthead}>
-        <p className={styles.label}>CP1 / Foundation preview</p>
-        <h1>Gridvello Studio</h1>
-      </header>
-
-      <section className={styles.section} aria-labelledby="type-heading">
-        <h2 className={styles.label} id="type-heading">Typography</h2>
-        <dl className={styles.specimens}>
-          <div>
-            <dt>Space Grotesk</dt>
-            <dd className={styles.display}>Type in space.</dd>
+    <main className={styles.hero}>
+      <div className={styles.stage}>
+        <div className={styles.topline}><span>Independent template studio</span><span>Digital exhibition / 001</span></div>
+        <h1 className={styles.title}>GRIDVELLO</h1>
+        <div className={styles.scene} aria-hidden="true">
+          <div className={styles.vertical}>A STUDY IN DIGITAL SPACE &nbsp; / &nbsp; 01—03</div>
+          <div className={styles.backdrop}><span>FORM / 001</span><i /></div>
+          <div className={styles.sheet}>
+            <div className={styles.sheetTop}><span>STUDIO / INDEX</span><span>© 01</span></div>
+            <div className={styles.sheetTitle}>Shape<br /><em>the</em> space<span>.</span></div>
+            <div className={styles.sheetBottom}><span>INDEPENDENT<br />CREATIVE PRACTICE</span><span>SELECTED WORK<br />2024 — 2026</span></div>
           </div>
-          <div>
-            <dt>Instrument Serif</dt>
-            <dd className={styles.editorial}>Form &amp; rhythm.</dd>
-          </div>
-          <div>
-            <dt>IBM Plex Mono</dt>
-            <dd className={styles.mono}>Aa Bb Cc / 0123456789</dd>
-          </div>
-        </dl>
-        <dl className={styles.scale}>
-          <div><dt>Display</dt><dd>Ag</dd></div>
-          <div><dt>Title</dt><dd>Ag</dd></div>
-          <div><dt>Body</dt><dd>Ag</dd></div>
-          <div><dt>Caption</dt><dd>Ag</dd></div>
-        </dl>
-      </section>
-
-      <section className={styles.section} aria-labelledby="palette-heading">
-        <h2 className={styles.label} id="palette-heading">Palette</h2>
-        <dl className={styles.palette}>
-          {palette.map(({ name, value, className }) => (
-            <div key={name}>
-              <dt><span className={className} aria-hidden="true" />{name}</dt>
-              <dd>{value}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
-
-      <section className={styles.section} aria-labelledby="grid-heading">
-        <h2 className={styles.label} id="grid-heading">Responsive grid</h2>
-        <div className={styles.gridControls}>
-          <GridGuide />
-          <GridToggle>
-            <div className={styles.grid} aria-hidden="true">
-              {Array.from({ length: 12 }, (_, index) => (
-                <span key={index}>{String(index + 1).padStart(2, '0')}</span>
-              ))}
-            </div>
-          </GridToggle>
+          <div className={styles.orange}><span>OBJECT / 02</span><strong>Ideas<br /><em>take</em><br />shape.</strong><small>CREATIVE DIRECTION &nbsp; ↗</small></div>
+          <div className={styles.fragment}><span>FIG. 03 / COMPOSITION</span><div><i /><i /><i /></div><strong>Built to<br /><em>be seen.</em></strong></div>
+          <span className={styles.cross}>＋</span>
         </div>
-      </section>
+        <div className={styles.intro}>
+          <p>Premium website templates for the <em>creatively ambitious.</em></p>
+          <Link href="/templates">Explore templates <span aria-hidden="true">→</span></Link>
+        </div>
+        <div className={styles.bottom}><span>DESIGN / SPACE / POSSIBILITY</span><span>SCROLL TO EXPLORE &nbsp; ↓</span></div>
+      </div>
     </main>
   );
 }
