@@ -48,3 +48,97 @@
   .link { display: flex; width: 100%; }
   .exhibit, .exhibit:nth-child(even) { grid-column: 1 / -1; }
 }
+
+.composition {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(15rem, .6fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 6rem);
+  margin-top: clamp(3rem, 7vw, 7rem);
+}
+
+.copy { position: relative; z-index: 1; }
+
+.heading .copy h2 {
+  margin: 0 0 clamp(2rem, 4vw, 4rem);
+  font-size: clamp(3.2rem, 7.8vw, 8rem);
+}
+
+.description {
+  max-width: 23rem;
+  font-size: var(--type-body);
+  line-height: 1.35;
+  margin-bottom: var(--space-4);
+}
+
+.graphic {
+  position: relative;
+  align-self: stretch;
+  min-height: 23rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-top: 1px solid var(--color-ink);
+  border-bottom: 1px solid var(--color-ink);
+  padding: var(--space-3) 0;
+}
+
+.graphicTop, .graphicBottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font: .65rem/1.4 var(--font-mono);
+}
+
+.graphicBottom span:last-child { text-align: right; }
+
+.orbit {
+  position: absolute;
+  inset: 13% 8%;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+}
+
+.orbitLine {
+  position: absolute;
+  width: 100%;
+  height: 1px;
+  background: var(--color-border);
+  transform: rotate(-35deg);
+}
+
+.dot {
+  position: absolute;
+  top: 14%;
+  right: 13%;
+  width: .7rem;
+  height: .7rem;
+  background: #d9552a;
+  border-radius: 50%;
+}
+
+.mark {
+  position: relative;
+  font-size: clamp(5rem, 10vw, 10rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -.1em;
+  span { color: #bf4522; }
+}
+
+@media (max-width: 63.999rem) {
+  .composition { grid-template-columns: minmax(0, 1fr) minmax(12rem, .6fr); gap: 1.5rem; }
+  .heading .copy h2 { font-size: clamp(3.2rem, 8vw, 6rem); }
+  .graphic { min-height: 18rem; }
+}
+
+@media (max-width: 39.999rem) {
+  .composition { display: block; margin-top: 3rem; }
+  .heading .copy h2 { font-size: clamp(3.2rem, 13vw, 5rem); margin-bottom: 2rem; }
+  .graphic { min-height: 8rem; margin-top: 2.5rem; }
+  .orbit { inset: 10% auto 10% 50%; width: 7rem; transform: translateX(-50%); }
+  .mark { font-size: 4rem; }
+  .graphicTop, .graphicBottom { font-size: .55rem; }
+}
