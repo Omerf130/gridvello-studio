@@ -1,0 +1,39 @@
+@use 'tokens';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-canvas);
+  color: var(--color-text);
+  font: var(--type-body)/1.5 var(--font-primary);
+  overflow-wrap: anywhere;
+}
+
+:where(h1, h2, p, figure, dl, dd) {
+  margin: 0;
+}
+
+:where(img, video, svg, canvas) {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+:where(button, input, select, textarea) {
+  font: inherit;
+}
+
+::selection {
+  color: var(--color-selection);
+  background: var(--color-selection-background);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 4px;
+}
