@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Footer from '@/components/layout/Footer';
-import { templates, type Template } from '@/data/templates';
+import Link from 'next/link';
+import { publishedTemplateBySlug, templates, type Template } from '@/data/templates';
 import styles from './page.module.scss';
 
 export const metadata: Metadata = {
@@ -53,6 +54,7 @@ function Exhibit({ template, provisional = false }: { template: Template; provis
           <>
             {price && <p className={styles.price}>{price}</p>}
             <div className={styles.actions}>
+              {template.slug && publishedTemplateBySlug(template.slug) === template && <Link href={`/templates/${template.slug}`}>View template <span aria-hidden="true">→</span></Link>}
               {demo && <a href={demo}>Live preview <span aria-hidden="true">↗</span></a>}
               {checkout && <a href={checkout}>Purchase template <span aria-hidden="true">↗</span></a>}
             </div>

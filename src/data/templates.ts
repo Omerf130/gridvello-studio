@@ -6,6 +6,11 @@ export type Template = {
   category: string;
   platform: string;
   description: string;
+  extendedDescription?: string;
+  includedPages?: string[];
+  features?: string[];
+  documentation?: { title: string; href: string }[];
+  license?: string;
   status: 'in-development' | 'published' | 'unlisted';
   featured: boolean;
   price?: { amount: number; currency: string };
@@ -30,3 +35,8 @@ export const templates: Template[] = [
 ];
 
 export const featuredTemplate = templates.find((template) => template.featured);
+
+export function publishedTemplateBySlug(slug: string) {
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) return undefined;
+  return templates.find((template) => template.status === 'published' && template.slug === slug);
+}
