@@ -1,0 +1,13 @@
+.range { padding-bottom: 80vh; }
+.sticky { position: sticky; top: 0; }
+@media (max-width: 63.999rem) {
+  .range { padding-bottom: 40vh; }
+  .sticky { top: min(0px, calc(100svh - 1030px)); }
+}
+@media (max-width: 39.999rem) {
+  .sticky { top: min(0px, calc(100svh - 870px)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .range { padding-bottom: 0; }
+  .sticky { position: static; }
+}

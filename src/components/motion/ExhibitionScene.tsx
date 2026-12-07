@@ -3,6 +3,7 @@
 import { Children, useEffect, useState, type ReactNode } from 'react';
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'motion/react';
 import styles from './ExhibitionScene.module.scss';
+import { useExhibitionProgress } from './ExhibitionScroll';
 
 function Layer({ children, index, x, y, reduced }: {
   children: ReactNode;
@@ -11,14 +12,19 @@ function Layer({ children, index, x, y, reduced }: {
   y: ReturnType<typeof useMotionValue<number>>;
   reduced: boolean;
 }) {
+  const progress = useExhibitionProgress();
   const depth = [0, 5, 9, 14, 18, 0][index] ?? 0;
+  const scrollX = useTransform(progress, [0, 1], [0, [0, 25, -15, -55, 55, 0][index] ?? 0]);
+  const scrollY = useTransform(progress, [0, 1], [0, [0, 25, 5, 10, -25, 0][index] ?? 0]);
+  const scrollScale = useTransform(progress, [0, 1], [1, index === 2 ? .96 : 1]);
   const moveX = useTransform(x, [-1, 1], [-depth, depth]);
   const moveY = useTransform(y, [-1, 1], [-depth * .6, depth * .6]);
   const rotateX = useTransform(y, [-1, 1], [depth * .12, -depth * .12]);
   const rotateY = useTransform(x, [-1, 1], [-depth * .12, depth * .12]);
 
   return (
-    <motion.div className={styles.layer} style={{ x: moveX, y: moveY, rotateX, rotateY, zIndex: index === 1 ? 0 : 2 }}>
+    <motion.div className={styles.layer} style={{ x: scrollX, y: scrollY, scale: scrollScale, zIndex: index === 1 ? 0 : 2 }}>
+    <motion.div className={styles.layer} style={{ x: moveX, y: moveY, rotateX, rotateY }}>
       <motion.div
         className={styles.layer}
         initial={false}
@@ -27,6 +33,7 @@ function Layer({ children, index, x, y, reduced }: {
       >
         {children}
       </motion.div>
+    </motion.div>
     </motion.div>
   );
 }

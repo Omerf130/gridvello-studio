@@ -1,13 +1,15 @@
 import Link from 'next/link';
 import ExhibitionScene from '@/components/motion/ExhibitionScene';
+import { ExhibitionScroll, ExhibitionTitle } from '@/components/motion/ExhibitionScroll';
 import styles from './page.module.scss';
 
 export default function Home() {
   return (
     <main className={styles.hero}>
+      <ExhibitionScroll>
       <div className={styles.stage}>
         <div className={styles.topline}><span>Independent template studio</span><span>Digital exhibition / 001</span></div>
-        <h1 className={styles.title} aria-label="GRIDVELLO"><span>GRID</span><span>VELLO</span></h1>
+        <ExhibitionTitle className={styles.title} />
         <div className={styles.scene} aria-hidden="true">
           <ExhibitionScene>
           <div className={styles.vertical}>A STUDY IN DIGITAL SPACE &nbsp; / &nbsp; 01—03</div>
@@ -38,6 +40,7 @@ export default function Home() {
         </div>
         <div className={styles.bottom}><span>DESIGN / SPACE / POSSIBILITY</span><span>SCROLL TO EXPLORE &nbsp; ↓</span></div>
       </div>
+      </ExhibitionScroll>
     </main>
   );
 }
