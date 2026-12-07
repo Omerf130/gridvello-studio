@@ -3,11 +3,16 @@ import ExhibitionScene from '@/components/motion/ExhibitionScene';
 import Collection from '@/components/sections/Collection';
 import Studio from '@/components/sections/Studio';
 import Resources from '@/components/sections/Resources';
+import Closing from '@/components/sections/Closing';
+import Footer from '@/components/layout/Footer';
 import { ExhibitionScroll, ExhibitionTitle, FeaturedReveal, HeroIntro } from '@/components/motion/ExhibitionScroll';
 import styles from './page.module.scss';
 
+export const revalidate = 3600;
+
 export default function Home() {
   return (
+    <>
     <main className={styles.hero}>
       <ExhibitionScroll>
       <div className={styles.stage}>
@@ -48,6 +53,9 @@ export default function Home() {
       <Collection />
       <Studio />
       <Resources />
+      <Closing />
     </main>
+    <Footer />
+    </>
   );
 }
