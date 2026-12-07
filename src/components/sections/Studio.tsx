@@ -17,7 +17,7 @@ const principles = [
 
 export default function Studio() {
   return (
-    <section className={styles.studio} aria-labelledby="studio-heading">
+    <section className={styles.studio} data-header-theme="dark" aria-labelledby="studio-heading">
       <div className={styles.label}>02 / THE STUDIO</div>
       <div className={styles.introduction}>
         <h2 id="studio-heading">Not just templates.<br /><em>Digital foundations.</em></h2>

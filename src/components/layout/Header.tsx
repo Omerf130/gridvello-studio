@@ -16,10 +16,44 @@ const links = [
 export default function Header({ appearance = 'light' }: { appearance?: 'light' | 'dark' }) {
   const [open, setOpen] = useState(false);
   const [closing, setClosing] = useState(false);
+  const header = useRef<HTMLElement>(null);
+  const [theme, setTheme] = useState(appearance);
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
   const reduced = useReducedMotion();
+
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const bounds = header.current?.getBoundingClientRect();
+      if (!bounds) return;
+      const line = bounds.top + bounds.height / 2;
+      const sections = document.querySelectorAll<HTMLElement>('[data-header-theme]');
+      let next = appearance;
+      sections.forEach((section) => {
+        const rect = section.getBoundingClientRect();
+        if (rect.top <= line && rect.bottom > line) {
+          next = section.dataset.headerTheme === 'dark' ? 'dark' : 'light';
+        }
+      });
+      setTheme((current) => current === next ? current : next);
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    window.addEventListener('pageshow', schedule);
+    return () => {
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      window.removeEventListener('pageshow', schedule);
+      cancelAnimationFrame(frame);
+    };
+  }, [appearance, pathname]);
 
   useEffect(() => {
     const element = dialog.current;
@@ -52,7 +86,7 @@ export default function Header({ appearance = 'light' }: { appearance?: 'light' 
   }
 
   return (
-    <header className={styles.header} data-appearance={appearance}>
+    <header ref={header} className={styles.header} data-appearance={theme}>
       <div className={styles.bar}>
         <Link href="/" className={styles.brand} aria-label="Gridvello Studio home">
           <span>gridvello.</span><small>STUDIO</small>

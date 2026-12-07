@@ -7,12 +7,14 @@
   top: 0;
   z-index: var(--z-sticky);
   color: var(--header-text);
-  background: transparent;
+  background: var(--color-canvas);
+  transition: color var(--motion-normal) var(--ease-out), background-color var(--motion-normal) var(--ease-out);
 
   &[data-appearance='dark'] {
     --header-text: var(--color-white);
     --header-border: rgba(255, 255, 255, 0.45);
     --color-focus: var(--color-white);
+    background: #222321;
   }
 }
 
@@ -23,6 +25,7 @@
   min-height: 5rem;
   margin-inline: var(--page-gutter);
   border-bottom: 1px solid var(--header-border);
+  transition: border-color var(--motion-normal) var(--ease-out);
 }
 
 .brand, .menuBrand {
