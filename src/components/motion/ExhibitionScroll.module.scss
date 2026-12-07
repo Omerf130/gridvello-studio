@@ -1,7 +1,7 @@
-.range::after { content: ''; display: block; height: 80vh; }
+.range::after { content: ''; display: block; height: 115vh; }
 .sticky { position: sticky; top: 5rem; }
 @media (max-width: 63.999rem) {
-  .range::after { height: 40vh; }
+  .range::after { height: 65vh; }
   .sticky { top: min(5rem, calc(100svh - 950px)); }
 }
 @media (max-width: 39.999rem) {
@@ -10,4 +10,31 @@
 @media (prefers-reduced-motion: reduce) {
   .range::after { height: 0; }
   .sticky { position: static; }
+}
+
+.reveal {
+  position: absolute;
+  z-index: 4;
+  top: 3rem;
+  left: var(--page-gutter);
+  right: var(--page-gutter);
+  color: var(--color-ink);
+  max-width: 40rem;
+  pointer-events: auto;
+  h2 { font-size: clamp(2.5rem, 5vw, 5rem); line-height: .95; letter-spacing: -.06em; font-weight: 600; margin: .45rem 0; }
+  a { display: inline-flex; align-items: center; justify-content: space-between; gap: 2rem; min-height: 2.75rem; margin-top: .5rem; color: inherit; text-decoration: none; border-bottom: 1px solid; font-size: .9rem; }
+}
+.eyebrow { display: flex; gap: 2rem; font: .65rem/1.4 var(--font-mono); text-transform: uppercase; }
+.description { max-width: 32rem; font-size: .9rem; line-height: 1.35; }
+@media (max-width: 63.999rem) {
+  .reveal { top: 4rem; }
+}
+@media (max-width: 39.999rem) {
+  .reveal { top: auto; bottom: 3.5rem; }
+  .reveal h2 { font-size: 2.35rem; }
+  .reveal a { width: 100%; }
+  .eyebrow { justify-content: space-between; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal { position: absolute; top: 100%; bottom: auto; left: var(--page-gutter); right: var(--page-gutter); padding: 2rem 0; max-width: none; }
 }

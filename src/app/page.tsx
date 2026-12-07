@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import ExhibitionScene from '@/components/motion/ExhibitionScene';
-import { ExhibitionScroll, ExhibitionTitle } from '@/components/motion/ExhibitionScroll';
+import { ExhibitionScroll, ExhibitionTitle, FeaturedReveal, HeroIntro } from '@/components/motion/ExhibitionScroll';
 import styles from './page.module.scss';
 
 export default function Home() {
@@ -34,10 +34,11 @@ export default function Home() {
           <span className={styles.cross}>＋</span>
           </ExhibitionScene>
         </div>
-        <div className={styles.intro}>
+        <div className={styles.intro}><HeroIntro>
           <p>Premium website templates for the <em>creatively ambitious.</em></p>
           <Link href="/templates">Explore templates <span aria-hidden="true">→</span></Link>
-        </div>
+        </HeroIntro></div>
+        <FeaturedReveal />
         <div className={styles.bottom}><span>DESIGN / SPACE / POSSIBILITY</span><span>SCROLL TO EXPLORE &nbsp; ↓</span></div>
       </div>
       </ExhibitionScroll>

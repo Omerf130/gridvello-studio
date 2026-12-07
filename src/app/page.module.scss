@@ -202,3 +202,7 @@
   .intro a { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 3.25rem; margin-top: 1rem; padding: .7rem 0; font-size: 1rem; }
   .bottom { bottom: 1.3rem; }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .stage { margin-bottom: 14rem; }
+}
