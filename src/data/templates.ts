@@ -84,6 +84,32 @@ export function formatTemplatePrice(price?: ProductPrice) {
   }
 }
 
+export function getTemplatePricing(template: Template) {
+  const launch = template.launchPrice;
+  const regular = launch ? template.regularPrice ?? template.price : undefined;
+  const currentPrice = formatTemplatePrice(launch ?? template.price ?? template.regularPrice);
+  let savings: string | null = null;
+
+  if (launch && regular && launch.currency === regular.currency && regular.amount > launch.amount) {
+    try {
+      savings = new Intl.NumberFormat('en-US', {
+        style: 'currency',
+        currency: launch.currency,
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 2,
+      }).format(regular.amount - launch.amount);
+    } catch {
+      savings = null;
+    }
+  }
+
+  return {
+    currentPrice,
+    offerLabel: launch ? `LAUNCH OFFER${savings ? ` — SAVE ${savings}` : ''}` : null,
+    futureRegularPrice: savings ? formatTemplatePrice(regular) : null,
+  };
+}
+
 export function templatePurchaseIsAvailable(template: Template) {
   return template.status === 'published'
     && Boolean(template.gumroadUrl && template.launchPrice && template.license?.trim() && template.refundPolicy?.trim() && template.salesTerms?.trim());

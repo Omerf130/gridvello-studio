@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import Footer from '@/components/layout/Footer';
 import Gallery from '@/components/product/Gallery';
-import { formatTemplatePrice, templatePurchaseIsAvailable, type Template } from '@/data/templates';
+import ExternalArrow from '@/components/ui/ExternalArrow';
+import { getTemplatePricing, templatePurchaseIsAvailable, type Template } from '@/data/templates';
 import styles from './ProductPresentation.module.scss';
 
 function externalUrl(value?: string) {
@@ -17,9 +18,8 @@ function externalUrl(value?: string) {
 export default function ProductPresentation({ template, preview = false }: { template: Template; preview?: boolean }) {
   const demo = externalUrl(template.demoUrl);
   const checkout = externalUrl(template.gumroadUrl);
-  const price = formatTemplatePrice(template.launchPrice ?? template.price);
-  const purchaseEnabled = Boolean(checkout && price && templatePurchaseIsAvailable(template));
-  const regularPrice = formatTemplatePrice(template.regularPrice);
+  const pricing = getTemplatePricing(template);
+  const purchaseEnabled = Boolean(checkout && pricing.currentPrice && templatePurchaseIsAvailable(template));
   const documentation = template.documentation?.filter((item) => /^\/(?!\/)/.test(item.href) || externalUrl(item.href)) ?? [];
   const gettingStarted = documentation.filter((item) => item.href === '/guides');
   const support = documentation.filter((item) => item.href === '/support');
@@ -40,14 +40,14 @@ export default function ProductPresentation({ template, preview = false }: { tem
           <div className={styles.info}>
             <p className={styles.label}>ABOUT {template.name}</p>
             <p className={styles.description}>{template.description}</p>
-            {price && <div className={styles.priceBlock}>
-              <p className={styles.offer}>LAUNCH OFFER</p>
-              <p className={styles.price}>{price}</p>
-              {regularPrice && <p className={styles.regularPrice}>Regular price: {regularPrice}</p>}
+            {pricing.currentPrice && <div className={styles.priceBlock}>
+              {pricing.offerLabel && <p className={styles.offer}>{pricing.offerLabel}</p>}
+              <p className={styles.price}>{pricing.currentPrice}</p>
+              {pricing.futureRegularPrice && <p className={styles.regularPrice}><span>Future regular price:</span> <del>{pricing.futureRegularPrice}</del></p>}
             </div>}
             <div className={styles.actions}>
-              {purchaseEnabled && checkout && price ? <a className={styles.purchase} href={checkout} target="_blank" rel="noopener noreferrer">Buy template — {price.replace(/\.00$/, '')}</a> : <p className={styles.comingSoon}>Purchase <span>Coming soon</span></p>}
-              {demo && <a href={demo} target="_blank" rel="noreferrer" aria-label="Live preview (opens in a new tab)">Live preview <span aria-hidden="true">→</span></a>}
+              {purchaseEnabled && checkout && pricing.currentPrice ? <a className={styles.purchase} href={checkout} target="_blank" rel="noopener noreferrer">Buy template — {pricing.currentPrice.replace(/\.00$/, '')}</a> : <p className={styles.comingSoon}>Purchase <span>Coming soon</span></p>}
+              {demo && <a href={demo} target="_blank" rel="noopener noreferrer" aria-label="Live preview (opens in a new tab)">Live preview <ExternalArrow /></a>}
             </div>
           </div>
         </div>

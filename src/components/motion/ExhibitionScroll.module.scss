@@ -30,10 +30,14 @@
   h2 { font-size: clamp(3rem, 6.5vw, 7rem); line-height: .85; letter-spacing: -.07em; font-weight: 600; margin: .65rem 0 .5rem; }
   a { display: inline-flex; align-items: center; justify-content: space-between; gap: 2rem; min-height: 2.75rem; margin-top: .45rem; color: inherit; text-decoration: none; border-bottom: 1px solid; font-size: .9rem; }
 }
+.revealActions { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.25rem; }
 .eyebrow { display: flex; gap: 2rem; font: .65rem/1.4 var(--font-mono); text-transform: uppercase; }
 .description { max-width: 32rem; font-size: .9rem; line-height: 1.35; }
 .category { margin: 0; font: .7rem/1.4 var(--font-mono); text-transform: uppercase; color: var(--color-text-secondary); }
-.revealPrice { margin: .7rem 0 0; font-size: 1rem; font-weight: 600; span { margin-right: .55rem; font: .6rem/1.4 var(--font-mono); text-transform: uppercase; color: var(--color-text-secondary); } }
+.revealPricing { margin-top: .7rem; }
+.revealOffer { display: table; max-width: 100%; margin: 0 0 .25rem; padding: .15rem .3rem; background: #e8764d; color: #171717; font: .6rem/1.4 var(--font-mono); }
+.revealPrice { margin: 0; font-size: 1rem; font-weight: 600; }
+.revealRegular { margin: .1rem 0 0; color: var(--color-text-secondary); font-size: .68rem; }
 .revealVisual { grid-column: 2; grid-row: 1; align-self: center; justify-self: end; width: min(100%, 30rem); margin: 0; background: #ddd8ce; box-shadow: 0 16px 36px #1717171a; img { display: block; width: 100%; height: auto; } }
 @media (max-width: 63.999rem) {
   .reveal { top: 4rem; grid-template-columns: minmax(0, 1fr) minmax(11rem, .58fr); gap: 1.25rem; }
@@ -47,8 +51,8 @@
   .revealVisual { order: 0; width: 38%; max-width: 10rem; margin: 0; }
   .revealCopy { order: 1; }
   .description { max-width: 100%; margin: .35rem 0; font-size: .78rem; }
-  .revealPrice { margin-top: .3rem; }
-  .revealPrice span { display: block; margin-bottom: .1rem; }
+  .revealPricing { margin-top: .3rem; }
+  .revealActions { flex-direction: column; align-items: stretch; }
   .eyebrow { justify-content: space-between; }
 }
 @media (prefers-reduced-motion: reduce) {

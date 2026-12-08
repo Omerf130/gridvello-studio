@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Footer from '@/components/layout/Footer';
 import Link from 'next/link';
-import { formatTemplatePrice, publishedTemplateBySlug, templatePurchaseIsAvailable, templates, type Template } from '@/data/templates';
+import ExternalArrow from '@/components/ui/ExternalArrow';
+import { getTemplatePricing, publishedTemplateBySlug, templatePurchaseIsAvailable, templates, type Template } from '@/data/templates';
 import styles from './page.module.scss';
 
 export const metadata: Metadata = {
@@ -26,7 +27,7 @@ function Exhibit({ template }: { template: Template }) {
   const preview = template.previewAssets?.[0];
   const demo = safeExternalUrl(template.demoUrl);
   const checkout = templatePurchaseIsAvailable(template) ? safeExternalUrl(template.gumroadUrl) : undefined;
-  const price = formatTemplatePrice(template.launchPrice ?? template.price);
+  const pricing = getTemplatePricing(template);
 
   return (
     <article className={styles.exhibit}>
@@ -40,10 +41,14 @@ function Exhibit({ template }: { template: Template }) {
         <h2>{template.name ?? template.category}</h2>
         {template.name && <p className={styles.category}>{template.category}</p>}
         <p className={styles.description}>{template.description}</p>
-        {price && <p className={styles.price}>{price} <span>Launch offer</span></p>}
+        {pricing.currentPrice && <div className={styles.price}>
+          {pricing.offerLabel && <p className={styles.offer}>{pricing.offerLabel}</p>}
+          <p className={styles.currentPrice}>{pricing.currentPrice}</p>
+          {pricing.futureRegularPrice && <p className={styles.regularPrice}><span>Future regular price:</span> <del>{pricing.futureRegularPrice}</del></p>}
+        </div>}
         <div className={styles.actions}>
           {template.slug && publishedTemplateBySlug(template.slug) === template && <Link href={`/templates/${template.slug}`}>View template <span aria-hidden="true">→</span></Link>}
-          {demo && <a href={demo}>Live preview <span aria-hidden="true">→</span></a>}
+          {demo && <a href={demo} target="_blank" rel="noopener noreferrer" aria-label="Live preview (opens in a new tab)">Live preview <ExternalArrow /></a>}
           {checkout && <a href={checkout}>Purchase template <span aria-hidden="true">→</span></a>}
         </div>
       </div>

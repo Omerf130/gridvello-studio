@@ -5,7 +5,8 @@ import { motion, useMotionValue, useMotionValueEvent, useScroll, useTransform, t
 import Image from 'next/image';
 import styles from './ExhibitionScroll.module.scss';
 import Link from 'next/link';
-import { featuredTemplate, formatTemplatePrice } from '@/data/templates';
+import ExternalArrow from '@/components/ui/ExternalArrow';
+import { featuredTemplate, getTemplatePricing } from '@/data/templates';
 
 const ScrollContext = createContext<MotionValue<number> | null>(null);
 const RevealContext = createContext<MotionValue<number> | null>(null);
@@ -68,7 +69,8 @@ export function FeaturedReveal() {
   const visible = reduced || active;
   if (!featuredTemplate) return null;
   const primaryImage = featuredTemplate.previewAssets?.[0];
-  const launchPrice = formatTemplatePrice(featuredTemplate.launchPrice ?? featuredTemplate.price);
+  const pricing = getTemplatePricing(featuredTemplate);
+  const demo = featuredTemplate.demoUrl?.startsWith('https://') ? featuredTemplate.demoUrl : undefined;
   return (
     <motion.section className={styles.reveal} aria-label="Featured exhibit" aria-hidden={!visible} inert={!visible}
       style={reduced ? { opacity: 1, y: 0 } : { opacity, y }}>
@@ -80,8 +82,15 @@ export function FeaturedReveal() {
         <h2>{featuredTemplate.name}</h2>
         <p className={styles.category}>{featuredTemplate.category}</p>
         <p className={styles.description}>{featuredTemplate.description}</p>
-        {launchPrice && <p className={styles.revealPrice}><span>Launch offer</span> {launchPrice}</p>}
-        <Link href={`/templates/${featuredTemplate.slug}`}>Explore OFRAIM <span aria-hidden="true">→</span></Link>
+        {pricing.currentPrice && <div className={styles.revealPricing}>
+          {pricing.offerLabel && <p className={styles.revealOffer}>{pricing.offerLabel}</p>}
+          <p className={styles.revealPrice}>{pricing.currentPrice}</p>
+          {pricing.futureRegularPrice && <p className={styles.revealRegular}><span>Future regular price:</span> <del>{pricing.futureRegularPrice}</del></p>}
+        </div>}
+        <div className={styles.revealActions}>
+          <Link href={`/templates/${featuredTemplate.slug}`}>Explore OFRAIM <span aria-hidden="true">→</span></Link>
+          {demo && <a href={demo} target="_blank" rel="noopener noreferrer" aria-label="Live preview (opens in a new tab)">Live preview <ExternalArrow /></a>}
+        </div>
       </div>
     </motion.section>
   );
