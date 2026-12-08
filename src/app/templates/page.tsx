@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Footer from '@/components/layout/Footer';
 import Link from 'next/link';
-import { formatTemplatePrice, publishedTemplateBySlug, templates, type Template } from '@/data/templates';
+import { formatTemplatePrice, publishedTemplateBySlug, templatePurchaseIsAvailable, templates, type Template } from '@/data/templates';
 import styles from './page.module.scss';
 
 export const metadata: Metadata = {
@@ -25,7 +25,7 @@ function safeExternalUrl(value?: string) {
 function Exhibit({ template }: { template: Template }) {
   const preview = template.previewAssets?.[0];
   const demo = safeExternalUrl(template.demoUrl);
-  const checkout = safeExternalUrl(template.gumroadUrl);
+  const checkout = templatePurchaseIsAvailable(template) ? safeExternalUrl(template.gumroadUrl) : undefined;
   const price = formatTemplatePrice(template.launchPrice ?? template.price);
 
   return (

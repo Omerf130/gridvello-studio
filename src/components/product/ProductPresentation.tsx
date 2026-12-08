@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import Footer from '@/components/layout/Footer';
 import Gallery from '@/components/product/Gallery';
-import { formatTemplatePrice, type Template } from '@/data/templates';
+import { formatTemplatePrice, templatePurchaseIsAvailable, type Template } from '@/data/templates';
 import styles from './ProductPresentation.module.scss';
 
 function externalUrl(value?: string) {
@@ -18,6 +18,7 @@ export default function ProductPresentation({ template, preview = false }: { tem
   const demo = externalUrl(template.demoUrl);
   const checkout = externalUrl(template.gumroadUrl);
   const price = formatTemplatePrice(template.launchPrice ?? template.price);
+  const purchaseEnabled = Boolean(checkout && price && templatePurchaseIsAvailable(template));
   const regularPrice = formatTemplatePrice(template.regularPrice);
   const documentation = template.documentation?.filter((item) => /^\/(?!\/)/.test(item.href) || externalUrl(item.href)) ?? [];
   const gettingStarted = documentation.filter((item) => item.href === '/guides');
@@ -45,12 +46,12 @@ export default function ProductPresentation({ template, preview = false }: { tem
               {regularPrice && <p className={styles.regularPrice}>Regular price: {regularPrice}</p>}
             </div>}
             <div className={styles.actions}>
-              {checkout ? <a className={styles.purchase} href={checkout}>Purchase template <span aria-hidden="true">→</span></a> : <p className={styles.comingSoon}>Purchase <span>Coming soon</span></p>}
+              {purchaseEnabled && checkout && price ? <a className={styles.purchase} href={checkout} target="_blank" rel="noopener noreferrer">Buy template — {price.replace(/\.00$/, '')}</a> : <p className={styles.comingSoon}>Purchase <span>Coming soon</span></p>}
               {demo && <a href={demo} target="_blank" rel="noreferrer" aria-label="Live preview (opens in a new tab)">Live preview <span aria-hidden="true">→</span></a>}
             </div>
           </div>
         </div>
-        {(template.extendedDescription || template.includedPages?.length || template.features?.length || documentation.length || template.license) && (
+        {(template.extendedDescription || template.includedPages?.length || template.features?.length || documentation.length || template.license || template.refundPolicy || template.salesTerms) && (
           <div className={styles.details}>
             {template.extendedDescription && <section><h2>About {template.name ?? 'this template'}</h2><p>{template.extendedDescription}</p></section>}
             {!!template.includedPages?.length && <section><h2>What’s included</h2><ul>{template.includedPages.map((item) => <li key={item}>{item}</li>)}</ul></section>}
@@ -58,6 +59,8 @@ export default function ProductPresentation({ template, preview = false }: { tem
             {!!gettingStarted.length && <section><h2>Getting started</h2><ul>{gettingStarted.map((item) => <li key={item.href}><Link href={item.href}>{item.title}</Link></li>)}</ul></section>}
             {!!(support.length || otherDocumentation.length) && <section><h2>Documentation &amp; support</h2><ul>{[...otherDocumentation, ...support].map((item) => <li key={item.href}><Link href={item.href}>{item.title}</Link></li>)}</ul></section>}
             {template.license && <section><h2>License</h2><p>{template.license}</p></section>}
+            {template.refundPolicy && <section><h2>Refund policy</h2><p>{template.refundPolicy}</p></section>}
+            {template.salesTerms && <section><h2>Sales terms</h2><p>{template.salesTerms}</p></section>}
           </div>
         )}
       </main>
