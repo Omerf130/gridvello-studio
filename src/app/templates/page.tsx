@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Footer from '@/components/layout/Footer';
 import Link from 'next/link';
-import { publishedTemplateBySlug, templates, type Template } from '@/data/templates';
+import { formatTemplatePrice, publishedTemplateBySlug, templates, type Template } from '@/data/templates';
 import styles from './page.module.scss';
 
 export const metadata: Metadata = {
@@ -21,45 +22,30 @@ function safeExternalUrl(value?: string) {
   }
 }
 
-function Exhibit({ template, provisional = false }: { template: Template; provisional?: boolean }) {
+function Exhibit({ template }: { template: Template }) {
   const preview = template.previewAssets?.[0];
   const demo = safeExternalUrl(template.demoUrl);
   const checkout = safeExternalUrl(template.gumroadUrl);
-  const price = template.price
-    ? new Intl.NumberFormat('en', { style: 'currency', currency: template.price.currency }).format(template.price.amount)
-    : null;
+  const price = formatTemplatePrice(template.launchPrice ?? template.price);
 
   return (
     <article className={styles.exhibit}>
       <div className={styles.preview}>
         {preview ? (
-          // Preview assets may be local or hosted by a future product provider.
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={preview.src} alt={preview.alt} />
-        ) : provisional ? (
-          <div className={styles.study} aria-hidden="true">
-            <div className={styles.studyTop}><strong>atelier.</strong><span>WORK &nbsp; STUDIO &nbsp; CONTACT</span></div>
-            <p>Spaces for<br /><em>new ideas.</em></p>
-            <div className={styles.studyGrid}><i /><i /><i /></div>
-          </div>
+          <Image src={preview.src} alt={preview.alt} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 62vw, 65vw" quality={90} />
         ) : <p className={styles.unavailable}>Preview unavailable</p>}
-        {provisional && <span className={styles.studyLabel}>ABSTRACT VISUAL STUDY</span>}
       </div>
       <div className={styles.info}>
         <p className={styles.meta}>{template.exhibit} <span>{template.platform}</span></p>
         <h2>{template.name ?? template.category}</h2>
         {template.name && <p className={styles.category}>{template.category}</p>}
         <p className={styles.description}>{template.description}</p>
-        {provisional ? <p className={styles.status}>IN DEVELOPMENT</p> : (
-          <>
-            {price && <p className={styles.price}>{price}</p>}
-            <div className={styles.actions}>
-              {template.slug && publishedTemplateBySlug(template.slug) === template && <Link href={`/templates/${template.slug}`}>View template <span aria-hidden="true">→</span></Link>}
-              {demo && <a href={demo}>Live preview <span aria-hidden="true">↗</span></a>}
-              {checkout && <a href={checkout}>Purchase template <span aria-hidden="true">↗</span></a>}
-            </div>
-          </>
-        )}
+        {price && <p className={styles.price}>{price} <span>Launch offer</span></p>}
+        <div className={styles.actions}>
+          {template.slug && publishedTemplateBySlug(template.slug) === template && <Link href={`/templates/${template.slug}`}>View template <span aria-hidden="true">→</span></Link>}
+          {demo && <a href={demo}>Live preview <span aria-hidden="true">→</span></a>}
+          {checkout && <a href={checkout}>Purchase template <span aria-hidden="true">→</span></a>}
+        </div>
       </div>
     </article>
   );
@@ -67,7 +53,6 @@ function Exhibit({ template, provisional = false }: { template: Template; provis
 
 export default function TemplatesPage() {
   const published = templates.filter((template) => template.status === 'published');
-  const featured = templates.find((template) => template.featured && template.status === 'in-development');
   const visible = [...published].sort((a, b) => Number(b.featured) - Number(a.featured));
 
   return (
@@ -77,10 +62,9 @@ export default function TemplatesPage() {
           <p className={styles.meta}>THE TEMPLATE INDEX</p>
           <div><h1>Templates.</h1><p>Distinctive websites. Designed for Framer.</p></div>
         </header>
-        {visible.length === 0 && <p className={styles.notice}>The collection is in development. Published templates will appear here.</p>}
+        {visible.length === 0 && <p className={styles.notice}>The first collection is being prepared. Check back for the launch.</p>}
         <div className={styles.list}>
           {visible.map((template) => <Exhibit key={template.id} template={template} />)}
-          {visible.length === 0 && featured && <Exhibit template={featured} provisional />}
         </div>
       </main>
       <Footer />

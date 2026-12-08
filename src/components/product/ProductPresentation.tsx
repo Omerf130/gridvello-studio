@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import Footer from '@/components/layout/Footer';
 import Gallery from '@/components/product/Gallery';
-import type { Template } from '@/data/templates';
+import { formatTemplatePrice, type Template } from '@/data/templates';
 import styles from './ProductPresentation.module.scss';
 
 function externalUrl(value?: string) {
@@ -17,10 +17,12 @@ function externalUrl(value?: string) {
 export default function ProductPresentation({ template, preview = false }: { template: Template; preview?: boolean }) {
   const demo = externalUrl(template.demoUrl);
   const checkout = externalUrl(template.gumroadUrl);
-  const price = template.price
-    ? new Intl.NumberFormat('en', { style: 'currency', currency: template.price.currency }).format(template.price.amount)
-    : null;
+  const price = formatTemplatePrice(template.launchPrice ?? template.price);
+  const regularPrice = formatTemplatePrice(template.regularPrice);
   const documentation = template.documentation?.filter((item) => /^\/(?!\/)/.test(item.href) || externalUrl(item.href)) ?? [];
+  const gettingStarted = documentation.filter((item) => item.href === '/guides');
+  const support = documentation.filter((item) => item.href === '/support');
+  const otherDocumentation = documentation.filter((item) => item.href !== '/guides' && item.href !== '/support');
 
   return (
     <>
@@ -28,28 +30,33 @@ export default function ProductPresentation({ template, preview = false }: { tem
         <nav aria-label="Breadcrumb"><Link className={styles.back} href="/templates">← All templates</Link></nav>
         {preview && <p className={styles.previewNotice}>DEVELOPMENT PREVIEW / TEST LAYOUT</p>}
         <div className={styles.heading}>
-          <p>{template.exhibit} <span>{template.platform}</span></p>
+          <p>{template.category} <span>{template.platform} TEMPLATE</span></p>
           <h1>{template.name ?? template.category}</h1>
-          <p>{template.category}</p>
+          <p>{template.exhibit}</p>
         </div>
         <div className={styles.layout}>
           <Gallery assets={template.previewAssets ?? []} />
           <div className={styles.info}>
-            <p className={styles.label}>ABOUT THIS TEMPLATE</p>
+            <p className={styles.label}>ABOUT {template.name}</p>
             <p className={styles.description}>{template.description}</p>
-            {price && <p className={styles.price}>{price}</p>}
-            {(demo || checkout) && <div className={styles.actions}>
-              {demo && <a href={demo}>Live preview <span aria-hidden="true">↗</span></a>}
-              {checkout && <a href={checkout}>Purchase template <span aria-hidden="true">↗</span></a>}
+            {price && <div className={styles.priceBlock}>
+              <p className={styles.offer}>LAUNCH OFFER</p>
+              <p className={styles.price}>{price}</p>
+              {regularPrice && <p className={styles.regularPrice}>Regular price: {regularPrice}</p>}
             </div>}
+            <div className={styles.actions}>
+              {checkout ? <a className={styles.purchase} href={checkout}>Purchase template <span aria-hidden="true">→</span></a> : <p className={styles.comingSoon}>Purchase <span>Coming soon</span></p>}
+              {demo && <a href={demo} target="_blank" rel="noreferrer" aria-label="Live preview (opens in a new tab)">Live preview <span aria-hidden="true">→</span></a>}
+            </div>
           </div>
         </div>
         {(template.extendedDescription || template.includedPages?.length || template.features?.length || documentation.length || template.license) && (
           <div className={styles.details}>
-            {template.extendedDescription && <section><h2>Overview</h2><p>{template.extendedDescription}</p></section>}
-            {!!template.includedPages?.length && <section><h2>Included pages</h2><ul>{template.includedPages.map((item) => <li key={item}>{item}</li>)}</ul></section>}
-            {!!template.features?.length && <section><h2>Features</h2><ul>{template.features.map((item) => <li key={item}>{item}</li>)}</ul></section>}
-            {!!documentation.length && <section><h2>Documentation</h2><ul>{documentation.map((item) => <li key={item.href}><a href={item.href}>{item.title}</a></li>)}</ul></section>}
+            {template.extendedDescription && <section><h2>About {template.name ?? 'this template'}</h2><p>{template.extendedDescription}</p></section>}
+            {!!template.includedPages?.length && <section><h2>What’s included</h2><ul>{template.includedPages.map((item) => <li key={item}>{item}</li>)}</ul></section>}
+            {!!template.features?.length && <section><h2>Template features</h2><ul>{template.features.map((item) => <li key={item}>{item}</li>)}</ul></section>}
+            {!!gettingStarted.length && <section><h2>Getting started</h2><ul>{gettingStarted.map((item) => <li key={item.href}><Link href={item.href}>{item.title}</Link></li>)}</ul></section>}
+            {!!(support.length || otherDocumentation.length) && <section><h2>Documentation &amp; support</h2><ul>{[...otherDocumentation, ...support].map((item) => <li key={item.href}><Link href={item.href}>{item.title}</Link></li>)}</ul></section>}
             {template.license && <section><h2>License</h2><p>{template.license}</p></section>}
           </div>
         )}

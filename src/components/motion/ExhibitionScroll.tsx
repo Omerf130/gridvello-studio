@@ -2,9 +2,10 @@
 
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { motion, useMotionValue, useMotionValueEvent, useScroll, useTransform, type MotionValue } from 'motion/react';
+import Image from 'next/image';
 import styles from './ExhibitionScroll.module.scss';
 import Link from 'next/link';
-import { featuredTemplate } from '@/data/templates';
+import { featuredTemplate, formatTemplatePrice } from '@/data/templates';
 
 const ScrollContext = createContext<MotionValue<number> | null>(null);
 const RevealContext = createContext<MotionValue<number> | null>(null);
@@ -66,13 +67,22 @@ export function FeaturedReveal() {
   });
   const visible = reduced || active;
   if (!featuredTemplate) return null;
+  const primaryImage = featuredTemplate.previewAssets?.[0];
+  const launchPrice = formatTemplatePrice(featuredTemplate.launchPrice ?? featuredTemplate.price);
   return (
     <motion.section className={styles.reveal} aria-label="Featured exhibit" aria-hidden={!visible} inert={!visible}
       style={reduced ? { opacity: 1, y: 0 } : { opacity, y }}>
-      <p className={styles.eyebrow}>{featuredTemplate.exhibit} <span>{featuredTemplate.platform}</span></p>
-      <h2>{featuredTemplate.category}</h2>
-      <p className={styles.description}>{featuredTemplate.description}</p>
-      <Link href="/templates">Explore template <span aria-hidden="true">→</span></Link>
+      {primaryImage && <figure className={styles.revealVisual}>
+        <Image src={primaryImage.src} alt={primaryImage.alt} width={primaryImage.width} height={primaryImage.height} sizes="(max-width: 640px) 44vw, 28vw" quality={90} />
+      </figure>}
+      <div className={styles.revealCopy}>
+        <p className={styles.eyebrow}>{featuredTemplate.exhibit} <span>Framer Template</span></p>
+        <h2>{featuredTemplate.name}</h2>
+        <p className={styles.category}>{featuredTemplate.category}</p>
+        <p className={styles.description}>{featuredTemplate.description}</p>
+        {launchPrice && <p className={styles.revealPrice}><span>Launch offer</span> {launchPrice}</p>}
+        <Link href={`/templates/${featuredTemplate.slug}`}>Explore OFRAIM <span aria-hidden="true">→</span></Link>
+      </div>
     </motion.section>
   );
 }

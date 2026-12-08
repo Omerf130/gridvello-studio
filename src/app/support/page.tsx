@@ -54,7 +54,7 @@ export default function SupportPage() {
           <p className={styles.label}>02 / PERSONAL SUPPORT</p>
           <h2>Contact <em>support.</em></h2>
           <p>Need help with your Gridvello template? Get in touch with us.</p>
-          {supportEmail ? <a href={`mailto:${supportEmail}`}>{supportEmail} <span aria-hidden="true">↗</span></a> : <p className={styles.unavailable}>Support contact details are coming soon.</p>}
+          <a href={`mailto:${supportEmail}`}>{supportEmail} <span aria-hidden="true">→</span></a>
         </article>
       </section>
 
