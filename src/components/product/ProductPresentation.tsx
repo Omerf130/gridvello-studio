@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Footer from '@/components/layout/Footer';
 import Gallery from '@/components/product/Gallery';
 import ExternalArrow from '@/components/ui/ExternalArrow';
+import PolicyPurchaseSummary from '@/components/policy/PolicyPurchaseSummary';
 import { getTemplatePricing, templatePurchaseIsAvailable, type Template } from '@/data/templates';
 import styles from './ProductPresentation.module.scss';
 
@@ -49,6 +50,7 @@ export default function ProductPresentation({ template, preview = false }: { tem
               {purchaseEnabled && checkout && pricing.currentPrice ? <a className={styles.purchase} href={checkout} target="_blank" rel="noopener noreferrer">Buy template — {pricing.currentPrice.replace(/\.00$/, '')}</a> : <p className={styles.comingSoon}>Purchase <span>Coming soon</span></p>}
               {demo && <a href={demo} target="_blank" rel="noopener noreferrer" aria-label="Live preview (opens in a new tab)">Live preview <ExternalArrow /></a>}
             </div>
+            <PolicyPurchaseSummary />
           </div>
         </div>
         {(template.extendedDescription || template.includedPages?.length || template.features?.length || documentation.length || template.license || template.refundPolicy || template.salesTerms) && (

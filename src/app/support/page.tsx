@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Footer from '@/components/layout/Footer';
 import { supportEmail } from '@/data/support';
+import { arePoliciesPublished } from '@/data/policies';
 import styles from './page.module.scss';
 
 export const metadata: Metadata = {
@@ -57,6 +58,16 @@ export default function SupportPage() {
           <a href={`mailto:${supportEmail}`}>{supportEmail} <span aria-hidden="true">→</span></a>
         </article>
       </section>
+
+      {arePoliciesPublished() && <section className={styles.policySupport} aria-labelledby="policy-support-title">
+        <p className={styles.label}>TEMPLATE SUPPORT</p>
+        <div>
+          <h2 id="policy-support-title">Support, <em>included.</em></h2>
+          <p>Each template purchase includes six months of standard template support. Our target initial response time is within two business days. Business days are Sunday through Thursday, excluding public holidays. Response times are service targets, not guaranteed resolution times.</p>
+          <a href={`mailto:${supportEmail}`}>{supportEmail}</a>
+          <Link href="/support-policy">Read our full support policy <span aria-hidden="true">→</span></Link>
+        </div>
+      </section>}
 
       <section className={styles.faq} aria-labelledby="faq-title">
         <div className={styles.faqIntro}>
