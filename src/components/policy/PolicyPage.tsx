@@ -14,9 +14,10 @@ function renderPolicyText(text: string) {
     { text: 'Customer Dashboard documentation', href: 'https://gumroad.com/help/article/268-customer-dashboard', external: true },
     { text: 'https://gumroad.com/help/article/51-what-is-gumroads-refund-policy', href: 'https://gumroad.com/help/article/51-what-is-gumroads-refund-policy', external: true },
     { text: 'Google Search Console', href: 'https://search.google.com/search-console/', external: true },
-    { text: 'Vercel Privacy Policy', href: 'https://vercel.com/legal/privacy-policy', external: true },
+    { text: 'Vercel Privacy Notice', href: 'https://vercel.com/legal/privacy-notice', external: true },
+    { text: 'Vercel Data Processing Addendum', href: 'https://vercel.com/legal/dpa', external: true },
     { text: 'Google Privacy Policy', href: 'https://policies.google.com/privacy', external: true },
-    { text: 'Framer Privacy Statement', href: 'https://www.framer.com/legal/privacy-statement/', external: true },
+    { text: 'Framer Data Processing Addendum', href: 'https://www.framer.com/legal/data-processing-addendum', external: true },
     ...availablePolicyLinks.map(({ label, href }) => ({ text: label, href })),
     ...(licenseHref ? [{ text: 'Standard Template License', href: licenseHref }] : []),
   ];

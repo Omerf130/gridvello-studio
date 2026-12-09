@@ -15,6 +15,11 @@ export type Policy = {
   closing?: string;
 };
 
+type InternalPolicyReviewRecord = {
+  confirmedFacts: readonly string[];
+  publicationBlockers: readonly string[];
+};
+
 export type RequiredLegalIdentity = {
   legalName?: string | null;
   registeredBusinessName?: string | null;
@@ -291,19 +296,13 @@ export const policies: Policy[] = [
         { type: 'paragraph', text: 'Where processing relies on consent, consent may be withdrawn without affecting the lawfulness of previous processing.' },
       ] },
       { id: 'third-party-platforms', heading: '7. Payments and Third-Party Platforms', blocks: [
-        { type: 'paragraph', text: 'Gumroad provides external checkout and product delivery and acts as Merchant of Record for transactions covered by its Merchant of Record services. Depending on the transaction and its services, Gumroad may process purchaser, order, payment, and refund information. See Gumroad Privacy Policy, Analytics Dashboard documentation, and Customer Dashboard documentation.' },
-        { type: 'paragraph', text: 'Vercel hosts and delivers this website and may process technical information, including request and security data, to provide and protect its services. See Vercel Privacy Policy.' },
-        { type: 'paragraph', text: 'Google provides Gmail, which we use for customer support, and Google Search Console, which the owner has confirmed will be used to monitor search performance. Google may process information when these services are used. See Google Privacy Policy.' },
-        { type: 'paragraph', text: 'Framer provides the platform used for external product demonstrations and may process information when visitors access those demonstrations or use Framer features. See Framer Privacy Statement.' },
-        { type: 'paragraph', text: 'These descriptions identify the providers and their general service roles. Provider-published documentation describes those providers’ services and practices; it does not verify Gridvello Studio’s account-specific settings, contracts, processing locations, or transfer arrangements.' },
-        { type: 'paragraph', text: 'These providers may process personal information outside Israel. The actual processing locations and any applicable transfer arrangements or safeguards depend on provider and account-specific facts.' },
-        { type: 'paragraph', text: '[OWNER CONFIRMATION REQUIRED: Confirm account-specific provider settings and arrangements, actual processing locations, and any legally required international transfer disclosures or safeguards.]' },
+        { type: 'paragraph', text: 'Gumroad provides external checkout and product delivery. For transactions covered by its Merchant of Record services, Gumroad acts as Merchant of Record and handles related transaction processing. Depending on the transaction and services used, Gumroad may process purchaser, order, payment, and refund information. See Gumroad Privacy Policy, Analytics Dashboard documentation, and Customer Dashboard documentation.' },
+        { type: 'paragraph', text: 'Vercel hosts and delivers this website and may process technical information needed to provide and protect its services. See Vercel Privacy Notice and Vercel Data Processing Addendum.' },
+        { type: 'paragraph', text: 'We use a standard free Gmail account, not Google Workspace, for customer support. Google Search Console is used to monitor search performance. Google may process information when these services are used. See Google Privacy Policy.' },
+        { type: 'paragraph', text: 'Framer provides the platform for external product demonstrations and may process information when visitors access those demonstrations or use Framer features. See Framer Data Processing Addendum.' },
       ] },
       { id: 'cookies', heading: '8. Cookies and Similar Technologies', blocks: [
-        { type: 'paragraph', text: 'At launch, the owner has decided not to use website analytics or marketing trackers. The website does not integrate Google Analytics, Vercel Analytics, Vercel Speed Insights, Meta Pixel, or advertising trackers, and does not use application-level browser storage for tracking purposes.' },
-        { type: 'paragraph', text: 'The owner reports that no cookies were observed during a live production browser check. That observation reflects the browser and conditions checked; it is not a guarantee that the website, hosting or security infrastructure, or third-party services never process personal information or use cookies or similar technologies.' },
-        { type: 'paragraph', text: 'Vercel hosting and security infrastructure may process technical information or use technologies necessary to deliver and protect the website. External services, including Gumroad, Framer, Gmail, and Google Search Console, may process information or use their own cookies and similar technologies when used.' },
-        { type: 'paragraph', text: 'Where consent is required for non-essential technologies, those technologies must not be activated before valid consent is obtained.' },
+        { type: 'paragraph', text: 'We do not currently use website analytics, advertising trackers, or application-level browser storage for tracking purposes. Hosting and security infrastructure may process technical information necessary to deliver and protect the website. External services may use their own cookies and similar technologies.' },
       ] },
       { id: 'sharing', heading: '9. Sharing Personal Information', blocks: [
         { type: 'paragraph', text: 'We may share personal information where necessary with hosting and infrastructure providers, email service providers, Gumroad, professional advisers, and public authorities where disclosure is legally required.' },
@@ -311,10 +310,9 @@ export const policies: Policy[] = [
         { type: 'paragraph', text: 'Service providers may process information on our behalf or independently, depending on their role and applicable terms.' },
       ] },
       { id: 'international-transfers', heading: '10. International Data Transfers', blocks: [
-        { type: 'paragraph', text: 'Gridvello Studio operates from Israel and uses online services that may process personal information outside Israel, including services provided by Gumroad, Vercel, Google, and Framer.' },
-        { type: 'paragraph', text: 'Provider-published privacy documentation describes general provider practices but does not establish the processing locations, account-specific configurations, contractual arrangements, or transfer safeguards applicable to Gridvello Studio.' },
+        { type: 'paragraph', text: 'Gridvello Studio operates from Israel and uses online services that may process personal information outside Israel. Gumroad, Vercel, and Framer publish information about international processing and transfer mechanisms. See Gumroad Privacy Policy, Vercel Privacy Notice, Vercel Data Processing Addendum, Google Privacy Policy, and Framer Data Processing Addendum.' },
+        { type: 'paragraph', text: 'These providers’ official materials describe their international processing practices and available transfer mechanisms. The mechanisms described by a provider may differ by service and applicable provider terms.' },
         { type: 'paragraph', text: 'Applicable international data transfer requirements and safeguards must be followed.' },
-        { type: 'paragraph', text: '[OWNER CONFIRMATION REQUIRED: Confirm the providers’ actual processing locations for this account and the applicable transfer arrangements, safeguards, and legally required disclosures.]' },
       ] },
       { id: 'retention', heading: '11. Data Retention', blocks: [
         { type: 'paragraph', text: 'Purchase records are primarily retained through Gumroad. Gridvello Studio does not routinely export or duplicate customer information unless reasonably necessary for customer support, accounting, legal obligations, or dispute resolution.' },
@@ -355,7 +353,7 @@ export const policies: Policy[] = [
     title: 'Gridvello Studio — Terms of Service',
     footerLabel: 'Terms of Service',
     description: 'Terms of Service for the Gridvello Studio website and digital template products.',
-    status: 'draft',
+    status: 'published',
     sections: [
       { id: 'introduction', heading: '1. Introduction', blocks: [
         { type: 'paragraph', text: 'These Terms of Service describe the conditions applicable to the use of the Gridvello Studio website and its digital template products.' },
@@ -472,6 +470,24 @@ export const policies: Policy[] = [
   },
 ];
 
+// Internal review notes are server-only and never rendered in policy pages. A policy with
+// an unresolved internal publication blocker remains unavailable even when its content
+// contains no visible confirmation marker.
+const internalPolicyReviewRecords: Partial<Record<Policy['slug'], InternalPolicyReviewRecord>> = {
+  'privacy-policy': {
+    confirmedFacts: [
+      'The owner uses a standard free Gmail account, not Google Workspace.',
+      'The owner knows of no special provider agreements or custom data residency settings.',
+      'The owner has approved the stated retention practices and launch decision not to use analytics or marketing tracking.',
+      'The owner reports no cookies were observed during the live production browser check.',
+    ],
+    publicationBlockers: [
+      'Obtain legal review confirming whether the policy disclosures and provider-published international processing materials are sufficient for the owner’s actual service configurations and applicable legal requirements. If specific processing locations, transfer safeguards, or account terms must be disclosed, confirm them and update the policy. Do not treat a publicly available data processing addendum as proof that an account-specific agreement applies.',
+      'Confirm how Google’s consumer Gmail terms apply to support correspondence and whether any additional legally required international transfer disclosure or safeguard is needed. Google Workspace terms and protections do not apply to the owner’s free Gmail account.',
+    ],
+  },
+};
+
 export const policyLinks = policies.map(({ slug, footerLabel }) => ({ href: `/${slug}`, label: footerLabel }));
 
 const requiredPolicySlugs = ['license', 'refund-policy', 'support-policy', 'privacy-policy', 'terms-of-service'] as const;
@@ -500,6 +516,8 @@ function validatePolicyContent(policy: Policy, legalIdentity: RequiredLegalIdent
   }
 
   if (!policy || typeof policy !== 'object') return [...blockers, 'Policy has invalid data.'];
+  const internalReview = internalPolicyReviewRecords[policy.slug];
+  if (internalReview) blockers.push(...internalReview.publicationBlockers.map((item) => `Internal publication blocker: ${item}`));
   const hasRequiredMetadata = [policy.title, policy.footerLabel, policy.description]
     .every((value) => typeof value === 'string' && Boolean(value.trim()));
   if (!hasRequiredMetadata || !Array.isArray(policy.sections) || policy.sections.length === 0) {
