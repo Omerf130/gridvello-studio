@@ -358,7 +358,7 @@ export const policies: Policy[] = [
     title: 'Gridvello Studio — Terms of Service',
     footerLabel: 'Terms of Service',
     description: 'Terms of Service for the Gridvello Studio website and digital template products.',
-    status: 'published',
+    status: 'draft',
     sections: [
       { id: 'introduction', heading: '1. Introduction', blocks: [
         { type: 'paragraph', text: 'These Terms of Service describe the conditions applicable to the use of the Gridvello Studio website and its digital template products.' },
