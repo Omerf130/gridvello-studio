@@ -19,40 +19,24 @@
   left: var(--page-gutter);
   right: var(--page-gutter);
   color: var(--color-ink);
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(14rem, .7fr);
-  gap: clamp(1.5rem, 4vw, 4rem);
+  max-width: 40rem;
   pointer-events: auto;
-}
-.revealCopy {
-  max-width: 38rem;
-  align-self: center;
-  h2 { font-size: clamp(3rem, 6.5vw, 7rem); line-height: .85; letter-spacing: -.07em; font-weight: 600; margin: .65rem 0 .5rem; }
+  h2 { font-size: clamp(2.5rem, 4.4vw, 4.25rem); line-height: .9; letter-spacing: -.07em; font-weight: 600; margin: .65rem 0 .5rem; }
   a { display: inline-flex; align-items: center; justify-content: space-between; gap: 2rem; min-height: 2.75rem; margin-top: .45rem; color: inherit; text-decoration: none; border-bottom: 1px solid; font-size: .9rem; }
 }
-.revealActions { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.25rem; }
 .eyebrow { display: flex; gap: 2rem; font: .65rem/1.4 var(--font-mono); text-transform: uppercase; }
 .description { max-width: 32rem; font-size: .9rem; line-height: 1.35; }
-.category { margin: 0; font: .7rem/1.4 var(--font-mono); text-transform: uppercase; color: var(--color-text-secondary); }
-.revealPricing { margin-top: .7rem; }
-.revealOffer { display: table; max-width: 100%; margin: 0 0 .25rem; padding: .15rem .3rem; background: #e8764d; color: #171717; font: .6rem/1.4 var(--font-mono); }
-.revealPrice { margin: 0; font-size: 1rem; font-weight: 600; }
-.revealRegular { margin: .1rem 0 0; color: var(--color-text-secondary); font-size: .68rem; }
-.revealVisual { grid-column: 2; grid-row: 1; align-self: center; justify-self: end; width: min(100%, 30rem); margin: 0; background: #ddd8ce; box-shadow: 0 16px 36px #1717171a; img { display: block; width: 100%; height: auto; } }
 @media (max-width: 63.999rem) {
-  .reveal { top: 4rem; grid-template-columns: minmax(0, 1fr) minmax(11rem, .58fr); gap: 1.25rem; }
-  .revealCopy h2 { font-size: clamp(3rem, 7vw, 5rem); }
+  .reveal { top: auto; right: var(--page-gutter); bottom: 4.8rem; left: 42%; max-width: none; }
+  .reveal h2 { margin: .3rem 0; font-size: clamp(2rem, 3.5vw, 2.5rem); }
+  .reveal .description { margin: .25rem 0; font-size: .78rem; }
+  .reveal a { min-height: 2.5rem; margin-top: 0; }
 }
 @media (max-width: 39.999rem) {
-  .reveal { top: auto; bottom: 2.3rem; display: flex; flex-direction: column; gap: .65rem; }
-  .revealCopy h2 { font-size: 2.35rem; }
-  .revealCopy { max-width: none; }
-  .revealCopy a { width: 100%; }
-  .revealVisual { order: 0; width: 38%; max-width: 10rem; margin: 0; }
-  .revealCopy { order: 1; }
-  .description { max-width: 100%; margin: .35rem 0; font-size: .78rem; }
-  .revealPricing { margin-top: .3rem; }
-  .revealActions { flex-direction: column; align-items: stretch; }
+  .intro { bottom: 7rem; }
+  .reveal { right: var(--page-gutter); bottom: 3.2rem; left: var(--page-gutter); display: flex; justify-content: flex-end; gap: .65rem; }
+  .reveal .eyebrow, .reveal h2, .reveal .description { display: none; }
+  .reveal a { width: auto; }
   .eyebrow { justify-content: space-between; }
 }
 @media (prefers-reduced-motion: reduce) {

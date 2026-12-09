@@ -5,7 +5,8 @@ import Studio from '@/components/sections/Studio';
 import Resources from '@/components/sections/Resources';
 import Closing from '@/components/sections/Closing';
 import Footer from '@/components/layout/Footer';
-import { ExhibitionScroll, ExhibitionTitle, FeaturedReveal, HeroIntro } from '@/components/motion/ExhibitionScroll';
+import { ExhibitionScroll, ExhibitionTitle, ExhibitionReveal, HeroIntro } from '@/components/motion/ExhibitionScroll';
+import FeaturedTemplateSection from '@/components/sections/FeaturedTemplateSection';
 import styles from './page.module.scss';
 
 export const revalidate = 3600;
@@ -46,10 +47,11 @@ export default function Home() {
           <p>Premium website templates for the <em>creatively ambitious.</em></p>
           <Link href="/templates">Explore templates <span aria-hidden="true">→</span></Link>
         </HeroIntro></div>
-        <FeaturedReveal />
+        <ExhibitionReveal />
         <div className={styles.bottom}><span>DESIGN / SPACE / POSSIBILITY</span><span>SCROLL TO EXPLORE &nbsp; ↓</span></div>
       </div>
       </ExhibitionScroll>
+      <FeaturedTemplateSection />
       <Collection />
       <Studio />
       <Resources />

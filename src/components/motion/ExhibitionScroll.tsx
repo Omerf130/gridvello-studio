@@ -2,11 +2,8 @@
 
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { motion, useMotionValue, useMotionValueEvent, useScroll, useTransform, type MotionValue } from 'motion/react';
-import Image from 'next/image';
 import styles from './ExhibitionScroll.module.scss';
 import Link from 'next/link';
-import ExternalArrow from '@/components/ui/ExternalArrow';
-import { featuredTemplate, getTemplatePricing } from '@/data/templates';
 
 const ScrollContext = createContext<MotionValue<number> | null>(null);
 const RevealContext = createContext<MotionValue<number> | null>(null);
@@ -54,7 +51,7 @@ export function ExhibitionTitle({ className }: { className: string }) {
   return <motion.h1 className={className} aria-label="GRIDVELLO" style={{ opacity, scale, y, transformOrigin: 'left top' }}><span>GRID</span><span>VELLO</span></motion.h1>;
 }
 
-export function FeaturedReveal() {
+export function ExhibitionReveal() {
   const progress = useContext(RevealContext);
   const reduced = useStaticMotion();
   const [active, setActive] = useState(false);
@@ -67,31 +64,13 @@ export function FeaturedReveal() {
     if (next !== activeRef.current) { activeRef.current = next; setActive(next); }
   });
   const visible = reduced || active;
-  if (!featuredTemplate) return null;
-  const primaryImage = featuredTemplate.previewAssets?.[0];
-  const pricing = getTemplatePricing(featuredTemplate);
-  const demo = featuredTemplate.demoUrl?.startsWith('https://') ? featuredTemplate.demoUrl : undefined;
   return (
-    <motion.section className={styles.reveal} aria-label="Featured exhibit" aria-hidden={!visible} inert={!visible}
+    <motion.section className={styles.reveal} aria-label="Gridvello digital exhibition" aria-hidden={!visible} inert={!visible}
       style={reduced ? { opacity: 1, y: 0 } : { opacity, y }}>
-      {primaryImage && <figure className={styles.revealVisual}>
-        <Image src={primaryImage.src} alt={primaryImage.alt} width={primaryImage.width} height={primaryImage.height} sizes="(max-width: 640px) 44vw, 28vw" quality={90} />
-      </figure>}
-      <div className={styles.revealCopy}>
-        <p className={styles.eyebrow}>{featuredTemplate.exhibit} <span>Framer Template</span></p>
-        <h2>{featuredTemplate.name}</h2>
-        <p className={styles.category}>{featuredTemplate.category}</p>
-        <p className={styles.description}>{featuredTemplate.description}</p>
-        {pricing.currentPrice && <div className={styles.revealPricing}>
-          {pricing.offerLabel && <p className={styles.revealOffer}>{pricing.offerLabel}</p>}
-          <p className={styles.revealPrice}>{pricing.currentPrice}</p>
-          {pricing.futureRegularPrice && <p className={styles.revealRegular}><span>Future regular price:</span> <del>{pricing.futureRegularPrice}</del></p>}
-        </div>}
-        <div className={styles.revealActions}>
-          <Link href={`/templates/${featuredTemplate.slug}`}>Explore OFRAIM <span aria-hidden="true">→</span></Link>
-          {demo && <a href={demo} target="_blank" rel="noopener noreferrer" aria-label="Live preview (opens in a new tab)">Live preview <ExternalArrow /></a>}
-        </div>
-      </div>
+      <p className={styles.eyebrow}>GRIDVELLO STUDIO <span>DIGITAL EXHIBITION</span></p>
+      <h2>A digital exhibition.</h2>
+      <p className={styles.description}>An ongoing study of form, ideas, and possibility on the web.</p>
+      <Link href="/templates">Explore templates <span aria-hidden="true">→</span></Link>
     </motion.section>
   );
 }
