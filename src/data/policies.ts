@@ -64,6 +64,7 @@ export const policies: Policy[] = [
       { id: 'template-updates', heading: '6. Template Updates', blocks: [
         { type: 'paragraph', text: 'Purchasers are entitled to future updates that Gridvello Studio makes available for their purchased template at no additional cost.' },
         { type: 'paragraph', text: 'Updates are not guaranteed to be released on a specific schedule and may require manual implementation.' },
+        { type: 'paragraph', text: 'The entitlement to future template updates, when made available, is independent of the six-month standard support period. Nothing in this section limits any mandatory legal obligation to provide updates or remedies.' },
       ] },
       { id: 'support', heading: '7. Support', blocks: [
         { type: 'paragraph', text: 'Template support covers:' },
@@ -74,6 +75,7 @@ export const policies: Policy[] = [
           'Guidance on using the provided documentation.',
         ] },
         { type: 'paragraph', text: 'Support does not include custom design, additional page development, personalized modifications, or third-party platform services.' },
+        { type: 'paragraph', text: 'Standard support is provided in accordance with the Gridvello Studio Support Policy.' },
       ] },
       { id: 'third-party-services', heading: '8. Third-Party Services', blocks: [
         { type: 'paragraph', text: 'The template purchase does not include Framer subscriptions, hosting fees, domain registration, or other third-party services.' },
@@ -83,6 +85,7 @@ export const policies: Policy[] = [
         { type: 'paragraph', text: 'Templates are provided on an "as is" and "as available" basis, to the extent permitted by applicable law.' },
         { type: 'paragraph', text: 'Gridvello Studio does not guarantee uninterrupted operation, compatibility with all future platform updates, or suitability for every specific business requirement.' },
         { type: 'paragraph', text: 'Nothing in this license limits any mandatory consumer rights under applicable law.' },
+        { type: 'paragraph', text: 'These limitations do not exclude any mandatory obligations concerning product conformity, advertised functionality, or statutory consumer remedies.' },
       ] },
       { id: 'license-compliance', heading: '10. License Compliance', blocks: [
         { type: 'paragraph', text: 'Failure to comply with these license terms may result in termination of the license, subject to applicable law.' },
@@ -100,7 +103,7 @@ export const policies: Policy[] = [
     sections: [
       { id: 'digital-products', heading: 'Digital Products', blocks: [
         { type: 'paragraph', text: 'Gridvello Studio sells digital website templates that are delivered electronically and made available after purchase.' },
-        { type: 'paragraph', text: "Due to the nature of digital products, purchases are generally final once access has been provided, except where refunds are required by applicable law or the payment platform's policies." },
+        { type: 'paragraph', text: 'Because our products are delivered digitally, refunds are generally limited to the circumstances described in this policy. However, applicable statutory withdrawal rights, consumer remedies, and mandatory payment platform policies take precedence. Receiving or accessing a digital product does not automatically remove those rights.' },
       ] },
       { id: 'eligible-refunds', heading: 'Eligible Refunds', blocks: [
         { type: 'paragraph', text: 'A refund may be granted in the following circumstances:' },
@@ -128,9 +131,17 @@ export const policies: Policy[] = [
         { type: 'paragraph', text: 'Please include your order number, purchase email address, and a description of the issue.' },
         { type: 'paragraph', text: 'We may request additional information or offer technical assistance before processing a refund.' },
         { type: 'paragraph', text: 'This request period does not limit any mandatory consumer rights.' },
+        { type: 'paragraph', text: 'The recommended request period does not shorten any longer statutory or platform-provided period, and customers are not required to complete technical troubleshooting before exercising an unconditional legal right to withdraw.' },
       ] },
       { id: 'payment-processing', heading: 'Payment Processing', blocks: [
-        { type: 'paragraph', text: 'Payments and refunds are processed through the applicable payment platform and are subject to its policies and processing times.' },
+        { type: 'paragraph', text: "Purchases are completed through Gumroad, which acts as Merchant of Record for transactions covered by its Merchant of Record services. Payments, refunds, and transaction disputes are subject to applicable law and Gumroad's policies and procedures." },
+        { type: 'paragraph', text: 'Customers may contact Gridvello Studio for product-related assistance or refund requests. Customers may also contact Gumroad directly where its policies or applicable law provide that option.' },
+        { type: 'paragraph', text: "Gumroad may issue refunds independently of Gridvello Studio in accordance with its applicable policies." },
+      ] },
+      { id: 'statutory-withdrawal-rights', heading: 'Statutory Withdrawal Rights', blocks: [
+        { type: 'paragraph', text: 'Customers may have statutory rights to withdraw from digital product purchases depending on their location and the circumstances of the transaction.' },
+        { type: 'paragraph', text: "Where applicable law or Gumroad's policies provide withdrawal rights, those rights are not restricted by this policy." },
+        { type: 'paragraph', text: "For information about Gumroad's current refund procedures and applicable withdrawal rights, please consult its official refund policy." },
       ] },
       { id: 'consumer-rights', heading: 'Consumer Rights', blocks: [
         { type: 'paragraph', text: 'Nothing in this policy excludes or restricts any mandatory consumer rights under applicable law.' },
@@ -151,6 +162,7 @@ export const policies: Policy[] = [
       { id: 'support-period', heading: 'Support Period', blocks: [
         { type: 'paragraph', text: 'Each template purchase includes six months of standard support from the original purchase date.' },
         { type: 'paragraph', text: 'This support period does not limit any mandatory consumer rights.' },
+        { type: 'paragraph', text: 'The six-month period applies to standard customer support. It does not limit the separate entitlement to future template updates or any mandatory statutory rights.' },
       ] },
       { id: 'included-support', heading: 'Included Support', blocks: [
         { type: 'paragraph', text: 'Standard template support includes:' },
@@ -198,6 +210,7 @@ export const policies: Policy[] = [
       { id: 'template-updates', heading: 'Template Updates', blocks: [
         { type: 'paragraph', text: 'Customers are entitled to future updates released for their purchased template at no additional cost.' },
         { type: 'paragraph', text: 'Updates are not guaranteed to follow a specific release schedule and may require manual implementation.' },
+        { type: 'paragraph', text: 'Access to future updates made available for a purchased template does not depend on whether the standard support period has expired.' },
       ] },
       { id: 'third-party-platforms', heading: 'Third-Party Platforms', blocks: [
         { type: 'paragraph', text: 'Gridvello Studio is an independent template creator and is not responsible for the operation, pricing, availability, or technical support of Framer or other third-party platforms.' },
