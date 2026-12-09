@@ -2,6 +2,15 @@ import Link from 'next/link';
 import styles from './PolicyPage.module.scss';
 import type { Policy } from '@/data/policies';
 
+function renderPolicyText(text: string) {
+  const pattern = /(gridvellostudio@gmail\.com|https:\/\/gumroad\.com\/privacy)/g;
+  return text.split(pattern).map((part, index) => part === 'gridvellostudio@gmail.com'
+    ? <a key={index} href="mailto:gridvellostudio@gmail.com">{part}</a>
+    : part === 'https://gumroad.com/privacy'
+      ? <a key={index} href={part} target="_blank" rel="noreferrer">{part}</a>
+      : part);
+}
+
 export default function PolicyPage({ policy, draft = false }: { policy: Policy; draft?: boolean }) {
   return <main className={styles.page}>
     <header className={styles.header}>
@@ -24,8 +33,8 @@ export default function PolicyPage({ policy, draft = false }: { policy: Policy; 
         {policy.sections.map((section) => <section id={section.id} key={section.id}>
           <h2>{section.heading}</h2>
           {section.blocks.map((block, index) => block.type === 'paragraph'
-            ? <p key={index}>{block.text}</p>
-            : <ul key={index}>{block.items.map((item) => <li key={item}>{item}</li>)}</ul>)}
+            ? <p key={index}>{renderPolicyText(block.text)}</p>
+            : <ul key={index}>{block.items.map((item) => <li key={item}>{renderPolicyText(item)}</li>)}</ul>)}
         </section>)}
         {policy.closing && <p className={styles.closing}>{policy.closing}</p>}
         <nav className={styles.related} aria-label="Related policies">
@@ -34,6 +43,7 @@ export default function PolicyPage({ policy, draft = false }: { policy: Policy; 
             { href: '/license', label: 'Template License' },
             { href: '/refund-policy', label: 'Refund Policy' },
             { href: '/support-policy', label: 'Support Policy' },
+            { href: '/privacy-policy', label: 'Privacy Policy' },
           ].filter((item) => item.href !== `/${policy.slug}`).map((item) => <li key={item.href}><Link href={item.href}>{item.label} <span aria-hidden="true">↗</span></Link></li>)}</ul>
         </nav>
       </article>

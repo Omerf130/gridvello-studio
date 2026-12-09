@@ -6,7 +6,7 @@ export type PolicyBlock =
 
 export type PolicySection = { id: string; heading: string; blocks: PolicyBlock[] };
 export type Policy = {
-  slug: 'license' | 'refund-policy' | 'support-policy';
+  slug: 'license' | 'refund-policy' | 'support-policy' | 'privacy-policy';
   title: string;
   footerLabel: string;
   description: string;
@@ -202,6 +202,107 @@ export const policies: Policy[] = [
       { id: 'third-party-platforms', heading: 'Third-Party Platforms', blocks: [
         { type: 'paragraph', text: 'Gridvello Studio is an independent template creator and is not responsible for the operation, pricing, availability, or technical support of Framer or other third-party platforms.' },
         { type: 'paragraph', text: 'Platform-specific issues may need to be addressed directly with the relevant service provider.' },
+      ] },
+    ],
+  },
+  {
+    slug: 'privacy-policy',
+    title: 'Gridvello Studio — Privacy Policy',
+    footerLabel: 'Privacy Policy',
+    description: 'Privacy policy for Gridvello Studio website, digital products, and customer support.',
+    status: 'draft',
+    sections: [
+      { id: 'introduction', heading: '1. Introduction', blocks: [
+        { type: 'paragraph', text: 'This Privacy Policy explains how Gridvello Studio collects, uses, stores, and shares personal information in connection with its website, digital products, and customer support services.' },
+        { type: 'paragraph', text: 'Gridvello Studio operates from Israel and provides digital website templates to customers internationally.' },
+        { type: 'paragraph', text: 'Third-party platforms have their own privacy policies and may process personal information independently.' },
+      ] },
+      { id: 'who-we-are', heading: '2. Who We Are', blocks: [
+        { type: 'paragraph', text: 'Gridvello Studio is a digital template business operating from Israel.' },
+        { type: 'paragraph', text: '[OWNER CONFIRMATION REQUIRED: Full legal identity of the data controller and required business or contact address.]' },
+        { type: 'paragraph', text: 'Privacy contact: gridvellostudio@gmail.com.' },
+      ] },
+      { id: 'information-we-collect', heading: '3. Information We Collect', blocks: [
+        { type: 'paragraph', text: 'Website hosting and infrastructure services may process IP addresses, browser and device information, requested pages, timestamps, technical errors, and security information.' },
+        { type: 'paragraph', text: 'Our website does not currently provide customer accounts, contact forms, or newsletter subscriptions.' },
+        { type: 'paragraph', text: 'When customers purchase through Gumroad, we may receive names, purchase email addresses, transaction references, purchased products, purchase dates, and transaction or refund status.' },
+        { type: 'paragraph', text: '[OWNER CONFIRMATION REQUIRED: Verify actual purchase information received through Gumroad.]' },
+        { type: 'paragraph', text: 'We do not operate our own payment card collection system.' },
+        { type: 'paragraph', text: 'When customers contact support, we may process names, email addresses, order information, messages, screenshots, recordings, and other voluntarily provided materials.' },
+        { type: 'paragraph', text: 'Please do not send passwords, payment card details, unnecessary sensitive information, or confidential information belonging to others.' },
+      ] },
+      { id: 'providing-information', heading: '4. Providing Personal Information', blocks: [
+        { type: 'paragraph', text: 'Providing personal information directly to Gridvello Studio is generally voluntary unless a specific legal obligation applies.' },
+        { type: 'paragraph', text: 'Without information necessary to verify a purchase or investigate a support request, we may be unable to provide the requested assistance.' },
+        { type: 'paragraph', text: 'Information required by Gumroad is governed by its own terms and privacy practices.' },
+      ] },
+      { id: 'uses', heading: '5. How We Use Personal Information', blocks: [
+        { type: 'paragraph', text: 'We use personal information to operate and secure our website, verify purchases, provide product access and support, investigate technical issues, manage refund requests and disputes, maintain necessary business records, comply with legal obligations, and establish or defend legal claims where necessary.' },
+        { type: 'paragraph', text: 'Personal information must not be used for unrelated purposes without an appropriate legal basis and any required notice or consent.' },
+      ] },
+      { id: 'legal-bases', heading: '6. Legal Bases for Processing', blocks: [
+        { type: 'paragraph', text: 'Where applicable law requires a legal basis, processing may rely on contractual necessity, legal obligations, legitimate interests where permitted, or consent.' },
+        { type: 'paragraph', text: 'Where processing relies on consent, consent may be withdrawn without affecting the lawfulness of previous processing.' },
+      ] },
+      { id: 'third-party-platforms', heading: '7. Payments and Third-Party Platforms', blocks: [
+        { type: 'paragraph', text: 'Purchases through Gumroad are subject to its applicable terms and privacy policy.' },
+        { type: 'paragraph', text: 'Gumroad acts as Merchant of Record for transactions covered by its Merchant of Record services.' },
+        { type: 'paragraph', text: 'Gridvello Studio may receive limited purchase information for product administration, support, accounting, and related legitimate purposes.' },
+        { type: 'paragraph', text: 'Gumroad Privacy Policy: https://gumroad.com/privacy' },
+        { type: 'paragraph', text: 'Framer may process personal information when customers access demonstrations, duplicate templates, create accounts, or use its services.' },
+        { type: 'paragraph', text: 'Our website is hosted on Vercel, which may process technical information necessary to deliver and secure the website.' },
+        { type: 'paragraph', text: 'We use Gmail for customer support and business communications.' },
+        { type: 'paragraph', text: '[OWNER CONFIRMATION REQUIRED: Verify provider configurations, processing arrangements, and relevant agreements.]' },
+      ] },
+      { id: 'cookies', heading: '8. Cookies and Similar Technologies', blocks: [
+        { type: 'paragraph', text: 'Our website does not currently implement application-level advertising trackers, analytics scripts, or browser storage for tracking purposes.' },
+        { type: 'paragraph', text: 'Hosting and security infrastructure may process technical information or use technologies necessary to deliver and protect the website.' },
+        { type: 'paragraph', text: 'External services, including Gumroad and Framer, may use their own cookies and similar technologies.' },
+        { type: 'paragraph', text: 'Where consent is required for non-essential technologies, those technologies must not be activated before valid consent is obtained.' },
+        { type: 'paragraph', text: '[TECHNICAL CONFIRMATION REQUIRED: Verify deployed browser behavior, cookies, and platform-level instrumentation before publication.]' },
+      ] },
+      { id: 'sharing', heading: '9. Sharing Personal Information', blocks: [
+        { type: 'paragraph', text: 'We may share personal information where necessary with hosting and infrastructure providers, email service providers, Gumroad, professional advisers, and public authorities where disclosure is legally required.' },
+        { type: 'paragraph', text: 'Information should be limited to what is reasonably necessary for the relevant purpose.' },
+        { type: 'paragraph', text: 'Service providers may process information on our behalf or independently, depending on their role and applicable terms.' },
+      ] },
+      { id: 'international-transfers', heading: '10. International Data Transfers', blocks: [
+        { type: 'paragraph', text: 'Gridvello Studio operates from Israel and uses online services that may process personal information in other countries.' },
+        { type: 'paragraph', text: 'Applicable international data transfer requirements and safeguards must be followed.' },
+        { type: 'paragraph', text: '[OWNER CONFIRMATION REQUIRED: Confirm processing locations, international transfer arrangements, and required disclosures.]' },
+      ] },
+      { id: 'retention', heading: '11. Data Retention', blocks: [
+        { type: 'paragraph', text: 'We retain personal information only for as long as reasonably necessary for the purposes described in this policy, subject to applicable legal obligations.' },
+        { type: 'paragraph', text: 'Retention depends on the purpose of processing, unresolved support requests or disputes, accounting requirements, and legitimate needs to preserve relevant records.' },
+        { type: 'paragraph', text: 'Information no longer required should be deleted or anonymized, subject to applicable law.' },
+        { type: 'paragraph', text: '[OWNER CONFIRMATION REQUIRED: Establish and verify actual retention practices and legal requirements.]' },
+      ] },
+      { id: 'security', heading: '12. Data Security', blocks: [
+        { type: 'paragraph', text: 'We take reasonable and appropriate measures intended to protect personal information against unauthorized access, misuse, loss, and disclosure.' },
+        { type: 'paragraph', text: 'No internet-based service or electronic storage system can guarantee absolute security.' },
+        { type: 'paragraph', text: 'If you believe your personal information has been compromised in connection with our services, please contact us.' },
+      ] },
+      { id: 'rights', heading: '13. Your Privacy Rights', blocks: [
+        { type: 'paragraph', text: 'Depending on applicable law, individuals may have rights to access, correct, delete, restrict, or object to the processing of personal information, request data portability, withdraw consent, and lodge complaints with competent authorities.' },
+        { type: 'paragraph', text: 'Under applicable Israeli privacy law, individuals may have the right to inspect personal information held about them and request correction or deletion of inaccurate, incomplete, unclear, or outdated information.' },
+        { type: 'paragraph', text: 'To exercise your rights, contact gridvellostudio@gmail.com.' },
+        { type: 'paragraph', text: 'We may request reasonable information to verify your identity.' },
+        { type: 'paragraph', text: 'Requests concerning information controlled independently by Gumroad, Framer, or other platforms may need to be directed to those platforms.' },
+      ] },
+      { id: 'children', heading: '14. Children', blocks: [
+        { type: 'paragraph', text: 'Our website and commercial templates are intended for individuals who can lawfully use the relevant services and enter into applicable transactions.' },
+        { type: 'paragraph', text: 'We do not intend to collect personal information from children in circumstances requiring parental authorization without obtaining that authorization.' },
+        { type: 'paragraph', text: 'If you believe a child has provided personal information unlawfully, please contact us.' },
+      ] },
+      { id: 'changes', heading: '15. Changes to This Policy', blocks: [
+        { type: 'paragraph', text: 'We may update this Privacy Policy to reflect changes in our services, business practices, or applicable legal requirements.' },
+        { type: 'paragraph', text: 'Where required by law, we will provide appropriate notice of material changes.' },
+        { type: 'paragraph', text: 'Changes will not remove rights that cannot lawfully be restricted.' },
+      ] },
+      { id: 'contact', heading: '16. Contact', blocks: [
+        { type: 'paragraph', text: 'Gridvello Studio' },
+        { type: 'paragraph', text: 'For privacy-related questions, requests, or concerns:' },
+        { type: 'paragraph', text: 'gridvellostudio@gmail.com' },
       ] },
     ],
   },
