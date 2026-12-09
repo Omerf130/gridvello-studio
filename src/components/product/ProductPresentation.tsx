@@ -48,7 +48,7 @@ export default function ProductPresentation({ template, preview = false }: { tem
           {pricing.paymentTerm && <p className={styles.paymentTerm}>{pricing.paymentTerm}</p>}
             </div>}
             <div className={styles.actions}>
-              {purchaseEnabled && checkout && pricing.currentPrice ? <a className={styles.purchase} href={checkout} target="_blank" rel="noopener noreferrer">Buy template — {pricing.currentPrice.replace(/\.00$/, '')}</a> : <p className={styles.comingSoon}>Purchase <span>Coming soon</span></p>}
+              {purchaseEnabled && checkout && pricing.currentPrice && <a className={styles.purchase} href={checkout} target="_blank" rel="noopener noreferrer">Buy template — {pricing.currentPrice.replace(/\.00$/, '')}</a>}
               {demo && <a href={demo} target="_blank" rel="noopener noreferrer" aria-label="Live preview (opens in a new tab)">Live preview <ExternalArrow /></a>}
             </div>
             <PolicyPurchaseSummary />

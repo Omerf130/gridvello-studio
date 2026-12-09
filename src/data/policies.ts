@@ -497,8 +497,9 @@ const internalPolicyReviewRecords: Partial<Record<Policy['slug'], InternalPolicy
 export const policyLinks = policies.map(({ slug, footerLabel }) => ({ href: `/${slug}`, label: footerLabel }));
 
 const requiredPolicySlugs = ['license', 'refund-policy', 'support-policy', 'privacy-policy', 'terms-of-service'] as const;
-// Checkout remains independently disabled until a later, explicit commercial activation.
-export const CHECKOUT_ACTIVATED = false;
+const checkoutRequiredPolicySlugs = ['license', 'refund-policy', 'support-policy', 'terms-of-service'] as const;
+// Owner-authorized sales activation. Privacy Policy remains independently unpublished and readiness-gated.
+export const CHECKOUT_ACTIVATED = true;
 const unresolvedLegalContentPatterns = [
   /\b(?:owner|technical)\s+confirmation\s+required\b/i,
   /\[[^\]]*(?:confirm|verify|insert|replace|complete|owner|technical|legal identity|business address)[^\]]*\]/i,
@@ -637,8 +638,16 @@ export function arePoliciesPublished() {
   return getPolicyPublicationReadiness(policies, process.env.POLICIES_PUBLISHED).ready;
 }
 
+export function areCheckoutPoliciesReady() {
+  return checkoutRequiredPolicySlugs.every((slug) => {
+    const matches = policies.filter((policy) => policy.slug === slug);
+    return matches.length === 1
+      && getPolicyReadiness(matches[0], policies, process.env.POLICIES_PUBLISHED).ready;
+  });
+}
+
 export function isCommerciallyReady() {
-  return CHECKOUT_ACTIVATED && arePoliciesPublished();
+  return CHECKOUT_ACTIVATED && areCheckoutPoliciesReady();
 }
 
 export function isPolicyPublished(policy: Policy) {

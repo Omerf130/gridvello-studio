@@ -104,5 +104,5 @@ export function getTemplatePricing(template: Template) {
 export function templatePurchaseIsAvailable(template: Template) {
   return isCommerciallyReady()
     && template.status === 'published'
-    && Boolean(template.gumroadUrl && template.launchPrice && template.license?.trim() && template.refundPolicy?.trim() && template.salesTerms?.trim());
+    && Boolean(template.gumroadUrl && template.launchPrice);
 }

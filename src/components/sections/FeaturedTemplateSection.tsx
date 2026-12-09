@@ -45,7 +45,7 @@ export default function FeaturedTemplateSection() {
           <Link href={featuredTemplate.slug ? `/templates/${featuredTemplate.slug}` : '/templates'}>View template <span aria-hidden="true">→</span></Link>
           {checkout && pricing.currentPrice
             ? <a className={styles.purchase} href={checkout} target="_blank" rel="noopener noreferrer">Buy template — {pricing.currentPrice.replace(/\.00$/, '')}</a>
-            : <p className={styles.comingSoon}>Purchase <span>Coming soon</span></p>}
+            : null}
           {demo && <a href={demo} target="_blank" rel="noopener noreferrer" aria-label="Live preview (opens in a new tab)">Live preview <ExternalArrow /></a>}
         </div>
       </div>
