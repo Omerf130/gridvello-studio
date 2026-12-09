@@ -17,6 +17,8 @@ export type Policy = {
 
 type InternalPolicyReviewRecord = {
   confirmedFacts: readonly string[];
+  ownerApproval: string;
+  reviewRecommendations: readonly string[];
   publicationBlockers: readonly string[];
 };
 
@@ -480,10 +482,14 @@ const internalPolicyReviewRecords: Partial<Record<Policy['slug'], InternalPolicy
       'The owner knows of no special provider agreements or custom data residency settings.',
       'The owner has approved the stated retention practices and launch decision not to use analytics or marketing tracking.',
       'The owner reports no cookies were observed during the live production browser check.',
+      'The owner reports that the Vercel account has been upgraded to Pro.',
+    ],
+    ownerApproval: 'The owner approves the current Privacy Policy wording for publication from a business perspective. This is not professional legal approval.',
+    reviewRecommendations: [
+      'A qualified privacy professional may review the policy for additional assurance. This recommendation is separate from the unresolved mandatory-requirement determination below.',
     ],
     publicationBlockers: [
-      'Obtain legal review confirming whether the policy disclosures and provider-published international processing materials are sufficient for the owner’s actual service configurations and applicable legal requirements. If specific processing locations, transfer safeguards, or account terms must be disclosed, confirm them and update the policy. Do not treat a publicly available data processing addendum as proof that an account-specific agreement applies.',
-      'Confirm how Google’s consumer Gmail terms apply to support correspondence and whether any additional legally required international transfer disclosure or safeguard is needed. Google Workspace terms and protections do not apply to the owner’s free Gmail account.',
+      'Unresolved mandatory-requirement determination: confirm whether applicable law requires additional disclosures, provider terms, or international-transfer measures for the actual service and account configurations, including support correspondence in the owner’s standard free Gmail account. The owner knows of no special provider agreements or custom data residency settings. Provider-published privacy notices or data processing addenda do not establish which account-specific terms or safeguards apply. Keep this policy unpublished until any applicable mandatory requirements have been identified, satisfied, and accurately disclosed.',
     ],
   },
 };
@@ -517,7 +523,7 @@ function validatePolicyContent(policy: Policy, legalIdentity: RequiredLegalIdent
 
   if (!policy || typeof policy !== 'object') return [...blockers, 'Policy has invalid data.'];
   const internalReview = internalPolicyReviewRecords[policy.slug];
-  if (internalReview) blockers.push(...internalReview.publicationBlockers.map((item) => `Internal publication blocker: ${item}`));
+  if (internalReview) blockers.push(...internalReview.publicationBlockers.map((item) => `Unresolved publication requirement: ${item}`));
   const hasRequiredMetadata = [policy.title, policy.footerLabel, policy.description]
     .every((value) => typeof value === 'string' && Boolean(value.trim()));
   if (!hasRequiredMetadata || !Array.isArray(policy.sections) || policy.sections.length === 0) {
