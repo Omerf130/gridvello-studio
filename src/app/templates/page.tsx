@@ -5,11 +5,9 @@ import Link from 'next/link';
 import ExternalArrow from '@/components/ui/ExternalArrow';
 import { getTemplatePricing, publishedTemplateBySlug, templatePurchaseIsAvailable, templates, type Template } from '@/data/templates';
 import styles from './page.module.scss';
+import { pageMetadata } from '@/data/seo';
 
-export const metadata: Metadata = {
-  title: 'Templates | Gridvello Studio',
-  description: 'Distinctive websites. Designed for Framer.',
-};
+export const metadata: Metadata = pageMetadata({ title: 'Templates | Gridvello Studio', description: 'Distinctive websites. Designed for Framer.', path: '/templates' });
 
 export const revalidate = 3600;
 

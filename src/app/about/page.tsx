@@ -2,11 +2,9 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Footer from '@/components/layout/Footer';
 import styles from './page.module.scss';
+import { pageMetadata } from '@/data/seo';
 
-export const metadata: Metadata = {
-  title: 'About | Gridvello Studio',
-  description: 'Independent design studio creating thoughtfully crafted Framer templates for ambitious brands and creative professionals.',
-};
+export const metadata: Metadata = pageMetadata({ title: 'About | Gridvello Studio', description: 'Independent design studio creating thoughtfully crafted Framer templates for ambitious brands and creative professionals.', path: '/about' });
 
 const principles = [
   {

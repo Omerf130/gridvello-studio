@@ -7,6 +7,7 @@ import Footer from '@/components/layout/Footer';
 import { guideArticles, guides, publishedGuideBySlug, type GuideBlock } from '@/data/guides';
 import GuideToc from './GuideToc';
 import styles from './page.module.scss';
+import { pageMetadata } from '@/data/seo';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -23,8 +24,9 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const result = articleFor((await params).slug);
-  if (!result) return {};
-  return { title: `${result.guide.title} | Gridvello Guides`, description: result.guide.description };
+  if (!result) return { robots: { index: false, follow: false } };
+  const title = `${result.guide.title} | Gridvello Guides`;
+  return pageMetadata({ title, description: result.guide.description, path: `/guides/${result.guide.slug}` });
 }
 
 function ContentBlock({ block, sectionNumber }: { block: GuideBlock; sectionNumber?: number }) {

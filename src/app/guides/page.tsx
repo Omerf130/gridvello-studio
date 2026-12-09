@@ -4,11 +4,9 @@ import Footer from '@/components/layout/Footer';
 import { guides, type Guide } from '@/data/guides';
 import { templates } from '@/data/templates';
 import styles from './page.module.scss';
+import { pageMetadata } from '@/data/seo';
 
-export const metadata: Metadata = {
-  title: 'Guides | Gridvello Studio',
-  description: 'Everything you need to make it yours.',
-};
+export const metadata: Metadata = pageMetadata({ title: 'Guides | Gridvello Studio', description: 'Everything you need to make it yours.', path: '/guides' });
 
 export const revalidate = 3600;
 

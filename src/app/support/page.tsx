@@ -4,11 +4,9 @@ import Footer from '@/components/layout/Footer';
 import { supportEmail } from '@/data/support';
 import { arePoliciesPublished } from '@/data/policies';
 import styles from './page.module.scss';
+import { pageMetadata } from '@/data/seo';
 
-export const metadata: Metadata = {
-  title: 'Support | Gridvello Studio',
-  description: 'Find answers, explore our guides, and get the most out of your Gridvello template.',
-};
+export const metadata: Metadata = pageMetadata({ title: 'Support | Gridvello Studio', description: 'Find answers, explore our guides, and get the most out of your Gridvello template.', path: '/support' });
 
 const questions = [
   {
