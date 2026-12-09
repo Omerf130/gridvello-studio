@@ -15,13 +15,42 @@ export type Policy = {
   closing?: string;
 };
 
+export type RequiredLegalIdentity = {
+  legalName?: string | null;
+  registeredBusinessName?: string | null;
+  legalOwner?: string | null;
+  businessType?: string | null;
+  businessAddress?: string | null;
+  contactEmail?: string | null;
+  businessIdentityStatement?: string | null;
+};
+
+export const policyOperatorIdentity: RequiredLegalIdentity = {
+  legalName: 'Omer Faclieru',
+  registeredBusinessName: 'Weblio',
+  legalOwner: 'Omer Faclieru',
+  businessType: 'Sole Proprietorship',
+  businessAddress: '6 Admonit HaHoresh Street, Ramat Ishay, 3009500, Israel',
+  contactEmail: 'gridvellostudio@gmail.com',
+  businessIdentityStatement: 'Gridvello Studio is a brand operated by Omer Faclieru, doing business as Weblio, a sole proprietorship registered in Israel.',
+};
+
+const legalIdentityDisclosure: PolicyBlock[] = [
+  { type: 'paragraph', text: policyOperatorIdentity.businessIdentityStatement! },
+  { type: 'paragraph', text: `Registered business name: ${policyOperatorIdentity.registeredBusinessName}.` },
+  { type: 'paragraph', text: `Legal owner: ${policyOperatorIdentity.legalOwner}.` },
+  { type: 'paragraph', text: `Business type: ${policyOperatorIdentity.businessType}.` },
+  { type: 'paragraph', text: `Business address: ${policyOperatorIdentity.businessAddress}.` },
+  { type: 'paragraph', text: `Contact email: ${policyOperatorIdentity.contactEmail}.` },
+];
+
 export const policies: Policy[] = [
   {
     slug: 'license',
     title: 'Gridvello Studio — Standard Template License',
     footerLabel: 'Template License',
     description: 'Standard license terms for Gridvello Studio website templates.',
-    status: 'draft',
+    status: 'published',
     sections: [
       { id: 'license-grant', heading: '1. License Grant', blocks: [
         { type: 'paragraph', text: 'By purchasing a template from Gridvello Studio, you receive a non-exclusive, single-use commercial license to use the template for one website project.' },
@@ -55,6 +84,7 @@ export const policies: Policy[] = [
         { type: 'paragraph', text: 'Purchasing a template grants you a license to use it, not ownership of the original template or its underlying intellectual property.' },
         { type: 'paragraph', text: 'Gridvello Studio retains all rights it holds in its original template designs, layouts, and components.' },
         { type: 'paragraph', text: 'Third-party assets remain subject to their respective ownership rights and license terms.' },
+        ...legalIdentityDisclosure,
       ] },
       { id: 'visual-assets', heading: '5. Visual Assets', blocks: [
         { type: 'paragraph', text: 'Templates may include original, AI-generated, or third-party visual assets.' },
@@ -99,7 +129,7 @@ export const policies: Policy[] = [
     title: 'Gridvello Studio — Refund Policy',
     footerLabel: 'Refund Policy',
     description: 'Refund policy for digital website templates purchased from Gridvello Studio.',
-    status: 'draft',
+    status: 'published',
     sections: [
       { id: 'digital-products', heading: 'Digital Products', blocks: [
         { type: 'paragraph', text: 'Gridvello Studio sells digital website templates that are delivered electronically and made available after purchase.' },
@@ -137,6 +167,7 @@ export const policies: Policy[] = [
         { type: 'paragraph', text: "Purchases are completed through Gumroad, which acts as Merchant of Record for transactions covered by its Merchant of Record services. Payments, refunds, and transaction disputes are subject to applicable law and Gumroad's policies and procedures." },
         { type: 'paragraph', text: 'Customers may contact Gridvello Studio for product-related assistance or refund requests. Customers may also contact Gumroad directly where its policies or applicable law provide that option.' },
         { type: 'paragraph', text: "Gumroad may issue refunds independently of Gridvello Studio in accordance with its applicable policies." },
+        ...legalIdentityDisclosure,
       ] },
       { id: 'statutory-withdrawal-rights', heading: 'Statutory Withdrawal Rights', blocks: [
         { type: 'paragraph', text: 'Customers may have statutory rights to withdraw from digital product purchases depending on their location and the circumstances of the transaction.' },
@@ -155,7 +186,7 @@ export const policies: Policy[] = [
     title: 'Gridvello Studio — Support Policy',
     footerLabel: 'Support Policy',
     description: 'Standard support included with Gridvello Studio template purchases.',
-    status: 'draft',
+    status: 'published',
     sections: [
       { id: 'our-commitment', heading: 'Our Commitment', blocks: [
         { type: 'paragraph', text: 'Gridvello Studio is committed to providing high-quality website templates, clear documentation, and reliable product support.' },
@@ -203,6 +234,7 @@ export const policies: Policy[] = [
           'A clear description of the issue.',
           'Relevant screenshots or screen recordings, where applicable.',
         ] },
+        ...legalIdentityDisclosure,
       ] },
       { id: 'documentation', heading: 'Documentation', blocks: [
         { type: 'paragraph', text: 'We provide documentation to help customers customize, manage, and publish their templates.' },
@@ -444,10 +476,6 @@ export const policies: Policy[] = [
 
 export const policyLinks = policies.map(({ slug, footerLabel }) => ({ href: `/${slug}`, label: footerLabel }));
 
-export type RequiredLegalIdentity = { legalName?: string | null; businessAddress?: string | null };
-
-// These fields remain unset until the owner supplies verified business details.
-const policyOperatorIdentity: RequiredLegalIdentity = { legalName: null, businessAddress: null };
 const requiredPolicySlugs = ['license', 'refund-policy', 'support-policy', 'privacy-policy', 'terms-of-service'] as const;
 // Checkout remains independently disabled until a later, explicit commercial activation.
 export const CHECKOUT_ACTIVATED = false;
@@ -467,7 +495,7 @@ export type PolicyReadinessReport = {
 
 function validatePolicyContent(policy: Policy, legalIdentity: RequiredLegalIdentity): string[] {
   const blockers: string[] = [];
-  for (const field of ['legalName', 'businessAddress'] as const) {
+  for (const field of ['legalName', 'registeredBusinessName', 'legalOwner', 'businessType', 'businessAddress', 'contactEmail', 'businessIdentityStatement'] as const) {
     const value = legalIdentity?.[field];
     if (typeof value !== 'string' || !value.trim()) blockers.push(`Legal identity field ${field} is missing.`);
     else if (unresolvedLegalContentPatterns.some((pattern) => pattern.test(value))) blockers.push(`Legal identity field ${field} contains unresolved placeholder content.`);
