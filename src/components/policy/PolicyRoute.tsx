@@ -17,7 +17,13 @@ export async function generatePolicyMetadata(slug: string): Promise<Metadata> {
     robots: { index: published, follow: published },
     ...(published && canonical ? {
       alternates: { canonical },
-      openGraph: { type: 'website', url: canonical, title: `${policy.footerLabel} | Gridvello Studio`, description: policy.description },
+      openGraph: {
+        type: 'website',
+        url: canonical,
+        title: `${policy.footerLabel} | Gridvello Studio`,
+        description: policy.description,
+        images: [{ url: new URL('/opengraph-image', siteUrl).toString(), width: 1200, height: 630, alt: 'Gridvello Studio — Framer templates for ambitious brands' }],
+      },
     } : {}),
   };
 }

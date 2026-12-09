@@ -15,8 +15,6 @@ export const metadata: Metadata = {
     description: 'Independent design studio creating distinctive Framer website templates.',
     path: '/',
   }),
-  // The temporary preview has no favicon asset.
-  icons: { icon: 'data:,' },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
