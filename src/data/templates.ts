@@ -1,3 +1,4 @@
+import { arePoliciesPublished } from '@/data/policies';
 export type ProductPrice = { amount: number; currency: string };
 
 export type Template = {
@@ -78,39 +79,30 @@ export function publishedTemplateBySlug(slug: string) {
 export function formatTemplatePrice(price?: ProductPrice) {
   if (!price) return null;
   try {
-    return new Intl.NumberFormat('en-US', { style: 'currency', currency: price.currency }).format(price.amount);
+    return new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency: price.currency,
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 2,
+    }).format(price.amount);
   } catch {
     return null;
   }
 }
 
 export function getTemplatePricing(template: Template) {
-  const launch = template.launchPrice;
-  const regular = launch ? template.regularPrice ?? template.price : undefined;
-  const currentPrice = formatTemplatePrice(launch ?? template.price ?? template.regularPrice);
-  let savings: string | null = null;
-
-  if (launch && regular && launch.currency === regular.currency && regular.amount > launch.amount) {
-    try {
-      savings = new Intl.NumberFormat('en-US', {
-        style: 'currency',
-        currency: launch.currency,
-        minimumFractionDigits: 0,
-        maximumFractionDigits: 2,
-      }).format(regular.amount - launch.amount);
-    } catch {
-      savings = null;
-    }
-  }
-
+  const introductory = template.launchPrice;
+  const plannedRegular = introductory ? template.regularPrice ?? template.price : undefined;
   return {
-    currentPrice,
-    offerLabel: launch ? `LAUNCH OFFER${savings ? ` — SAVE ${savings}` : ''}` : null,
-    futureRegularPrice: savings ? formatTemplatePrice(regular) : null,
+    currentPrice: formatTemplatePrice(introductory ?? template.price ?? template.regularPrice),
+    priceLabel: introductory ? 'INTRODUCTORY PRICE' : null,
+    plannedRegularPrice: introductory ? formatTemplatePrice(plannedRegular) : null,
+    paymentTerm: introductory ? 'One-time payment' : null,
   };
 }
 
 export function templatePurchaseIsAvailable(template: Template) {
-  return template.status === 'published'
+  return arePoliciesPublished()
+    && template.status === 'published'
     && Boolean(template.gumroadUrl && template.launchPrice && template.license?.trim() && template.refundPolicy?.trim() && template.salesTerms?.trim());
 }

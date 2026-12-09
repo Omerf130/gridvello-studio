@@ -40,9 +40,10 @@ function Exhibit({ template }: { template: Template }) {
         {template.name && <p className={styles.category}>{template.category}</p>}
         <p className={styles.description}>{template.description}</p>
         {pricing.currentPrice && <div className={styles.price}>
-          {pricing.offerLabel && <p className={styles.offer}>{pricing.offerLabel}</p>}
+          {pricing.priceLabel && <p className={styles.offer}>{pricing.priceLabel}</p>}
           <p className={styles.currentPrice}>{pricing.currentPrice}</p>
-          {pricing.futureRegularPrice && <p className={styles.regularPrice}><span>Future regular price:</span> <del>{pricing.futureRegularPrice}</del></p>}
+          {pricing.plannedRegularPrice && <p className={styles.regularPrice}><span>Planned regular price:</span> {pricing.plannedRegularPrice}</p>}
+          {pricing.paymentTerm && <p className={styles.paymentTerm}>{pricing.paymentTerm}</p>}
         </div>}
         <div className={styles.actions}>
           {template.slug && publishedTemplateBySlug(template.slug) === template && <Link href={`/templates/${template.slug}`}>View template <span aria-hidden="true">→</span></Link>}

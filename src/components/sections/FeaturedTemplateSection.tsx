@@ -36,9 +36,10 @@ export default function FeaturedTemplateSection() {
         <h2 id="featured-template-title">{featuredTemplate.name ?? featuredTemplate.category}</h2>
         <p className={styles.description}>{featuredTemplate.description}</p>
         {pricing.currentPrice && <div className={styles.pricing}>
-          {pricing.offerLabel && <p className={styles.offer}>{pricing.offerLabel}</p>}
+          {pricing.priceLabel && <p className={styles.offer}>{pricing.priceLabel}</p>}
           <p className={styles.currentPrice}>{pricing.currentPrice}</p>
-          {pricing.futureRegularPrice && <p className={styles.regularPrice}><span>Future regular price:</span> <del>{pricing.futureRegularPrice}</del></p>}
+          {pricing.plannedRegularPrice && <p className={styles.regularPrice}><span>Planned regular price:</span> {pricing.plannedRegularPrice}</p>}
+          {pricing.paymentTerm && <p className={styles.paymentTerm}>{pricing.paymentTerm}</p>}
         </div>}
         <div className={styles.actions}>
           <Link href={featuredTemplate.slug ? `/templates/${featuredTemplate.slug}` : '/templates'}>View template <span aria-hidden="true">→</span></Link>

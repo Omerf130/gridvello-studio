@@ -1,21 +1,21 @@
 import Link from 'next/link';
 import styles from './PolicyPage.module.scss';
-import type { Policy } from '@/data/policies';
+import { policyLinks, type Policy } from '@/data/policies';
 
 function renderPolicyText(text: string) {
+  const licenseHref = policyLinks.find(({ href }) => href === '/license')?.href ?? '/license';
   const links = [
     { text: 'gridvellostudio@gmail.com', href: 'mailto:gridvellostudio@gmail.com' },
     { text: 'https://gumroad.com/privacy', href: 'https://gumroad.com/privacy', external: true },
-    { text: 'Standard Template License', href: '/license' },
-    { text: 'Refund Policy', href: '/refund-policy' },
-    { text: 'Support Policy', href: '/support-policy' },
-    { text: 'Privacy Policy', href: '/privacy-policy' },
+    { text: 'https://gumroad.com/help/article/51-what-is-gumroads-refund-policy', href: 'https://gumroad.com/help/article/51-what-is-gumroads-refund-policy', external: true },
+    ...policyLinks.map(({ label, href }) => ({ text: label, href })),
+    { text: 'Standard Template License', href: licenseHref },
   ];
   const pattern = new RegExp(`(${links.map(({ text }) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'g');
   return text.split(pattern).map((part, index) => {
     const link = links.find(({ text: label }) => label === part);
     if (!link) return part;
-    return <a key={index} href={link.href} {...(link.external ? { target: '_blank', rel: 'noreferrer' } : {})}>{part}</a>;
+    return <a key={index} href={link.href} {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{part}</a>;
   });
 }
 
@@ -47,13 +47,7 @@ export default function PolicyPage({ policy, draft = false }: { policy: Policy; 
         {policy.closing && <p className={styles.closing}>{policy.closing}</p>}
         <nav className={styles.related} aria-label="Related policies">
           <p className={styles.eyebrow}>RELATED POLICIES</p>
-          <ul>{[
-            { href: '/license', label: 'Template License' },
-            { href: '/refund-policy', label: 'Refund Policy' },
-            { href: '/support-policy', label: 'Support Policy' },
-            { href: '/privacy-policy', label: 'Privacy Policy' },
-            { href: '/terms-of-service', label: 'Terms of Service' },
-          ].filter((item) => item.href !== `/${policy.slug}`).map((item) => <li key={item.href}><Link href={item.href}>{item.label} <span aria-hidden="true">↗</span></Link></li>)}</ul>
+          <ul>{policyLinks.filter((item) => item.href !== `/${policy.slug}`).map((item) => <li key={item.href}><Link href={item.href}>{item.label} <span aria-hidden="true">↗</span></Link></li>)}</ul>
         </nav>
       </article>
     </div>

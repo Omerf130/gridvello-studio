@@ -42,9 +42,10 @@ export default function ProductPresentation({ template, preview = false }: { tem
             <p className={styles.label}>ABOUT {template.name}</p>
             <p className={styles.description}>{template.description}</p>
             {pricing.currentPrice && <div className={styles.priceBlock}>
-              {pricing.offerLabel && <p className={styles.offer}>{pricing.offerLabel}</p>}
+              {pricing.priceLabel && <p className={styles.offer}>{pricing.priceLabel}</p>}
               <p className={styles.price}>{pricing.currentPrice}</p>
-              {pricing.futureRegularPrice && <p className={styles.regularPrice}><span>Future regular price:</span> <del>{pricing.futureRegularPrice}</del></p>}
+              {pricing.plannedRegularPrice && <p className={styles.regularPrice}><span>Planned regular price:</span> {pricing.plannedRegularPrice}</p>}
+          {pricing.paymentTerm && <p className={styles.paymentTerm}>{pricing.paymentTerm}</p>}
             </div>}
             <div className={styles.actions}>
               {purchaseEnabled && checkout && pricing.currentPrice ? <a className={styles.purchase} href={checkout} target="_blank" rel="noopener noreferrer">Buy template — {pricing.currentPrice.replace(/\.00$/, '')}</a> : <p className={styles.comingSoon}>Purchase <span>Coming soon</span></p>}

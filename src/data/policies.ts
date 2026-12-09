@@ -142,6 +142,7 @@ export const policies: Policy[] = [
         { type: 'paragraph', text: 'Customers may have statutory rights to withdraw from digital product purchases depending on their location and the circumstances of the transaction.' },
         { type: 'paragraph', text: "Where applicable law or Gumroad's policies provide withdrawal rights, those rights are not restricted by this policy." },
         { type: 'paragraph', text: "For information about Gumroad's current refund procedures and applicable withdrawal rights, please consult its official refund policy." },
+        { type: 'paragraph', text: 'https://gumroad.com/help/article/51-what-is-gumroads-refund-policy' },
       ] },
       { id: 'consumer-rights', heading: 'Consumer Rights', blocks: [
         { type: 'paragraph', text: 'Nothing in this policy excludes or restricts any mandatory consumer rights under applicable law.' },
@@ -443,13 +444,89 @@ export const policies: Policy[] = [
 
 export const policyLinks = policies.map(({ slug, footerLabel }) => ({ href: `/${slug}`, label: footerLabel }));
 
+export type RequiredLegalIdentity = { legalName?: string | null; businessAddress?: string | null };
+
+// These fields remain unset until the owner supplies verified business details.
+const policyOperatorIdentity: RequiredLegalIdentity = { legalName: null, businessAddress: null };
+const requiredPolicySlugs = ['license', 'refund-policy', 'support-policy', 'privacy-policy', 'terms-of-service'] as const;
+const unresolvedLegalContentPatterns = [
+  /\b(?:owner|technical)\s+confirmation\s+required\b/i,
+  /\[[^\]]*(?:confirm|verify|insert|replace|complete|owner|technical|legal identity|business address)[^\]]*\]/i,
+  /\{\{[^}]+\}\}/,
+  /\b(?:lorem ipsum|placeholder(?: content| text)?|to be completed|to be determined|\bTBD\b|\bTODO\b)\b/i,
+  /\b(?:insert|replace|enter|provide)\s+(?:the\s+)?(?:legal name|business address|contact address|business details)\b/i,
+];
+
+export type PolicyPublicationReadiness = { ready: boolean; blockers: string[] };
+
+export function getPolicyPublicationReadiness(
+  candidatePolicies: readonly Policy[],
+  publicationSwitch: string | undefined,
+  legalIdentity: RequiredLegalIdentity = policyOperatorIdentity,
+): PolicyPublicationReadiness {
+  const blockers: string[] = [];
+  if (publicationSwitch?.trim().toLowerCase() !== 'true') blockers.push('POLICIES_PUBLISHED must be true.');
+  if (!Array.isArray(candidatePolicies) || candidatePolicies.length !== requiredPolicySlugs.length) {
+    blockers.push('All five registered policies are required.');
+  }
+
+  for (const slug of requiredPolicySlugs) {
+    const matches = Array.isArray(candidatePolicies) ? candidatePolicies.filter((policy) => policy?.slug === slug) : [];
+    if (matches.length !== 1) blockers.push(`Policy ${slug} must be registered exactly once.`);
+    else if (matches[0].status !== 'published') blockers.push(`Policy ${slug} must be explicitly published.`);
+  }
+
+  for (const field of ['legalName', 'businessAddress'] as const) {
+    const value = legalIdentity?.[field];
+    if (typeof value !== 'string' || !value.trim()) blockers.push(`Legal identity field ${field} is missing.`);
+    else if (unresolvedLegalContentPatterns.some((pattern) => pattern.test(value))) {
+      blockers.push(`Legal identity field ${field} contains unresolved placeholder content.`);
+    }
+  }
+
+  for (const policy of Array.isArray(candidatePolicies) ? candidatePolicies : []) {
+    if (!policy || typeof policy !== 'object') {
+      blockers.push('A registered policy has invalid data.');
+      continue;
+    }
+    const hasRequiredMetadata = [policy.title, policy.footerLabel, policy.description]
+      .every((value) => typeof value === 'string' && Boolean(value.trim()));
+    if (!hasRequiredMetadata || !Array.isArray(policy.sections) || policy.sections.length === 0) {
+      blockers.push(`Policy ${policy.slug} has missing required content.`);
+      continue;
+    }
+
+    const sectionIds = new Set<string>();
+    const content = [policy.title, policy.footerLabel, policy.description, typeof policy.closing === 'string' ? policy.closing : ''];
+    for (const section of policy.sections) {
+      if (!section || typeof section.id !== 'string' || !section.id.trim()
+        || sectionIds.has(section.id) || typeof section.heading !== 'string' || !section.heading.trim()
+        || !Array.isArray(section.blocks) || section.blocks.length === 0) {
+        blockers.push(`Policy ${policy.slug} has an incomplete or duplicate section.`);
+        continue;
+      }
+      sectionIds.add(section.id);
+      for (const block of section.blocks) {
+        if (block?.type === 'paragraph' && typeof block.text === 'string' && block.text.trim()) content.push(block.text);
+        else if (block?.type === 'bullet-list' && Array.isArray(block.items) && block.items.length > 0
+          && block.items.every((item: unknown) => typeof item === 'string' && Boolean(item.trim()))) content.push(...block.items);
+        else blockers.push(`Policy ${policy.slug} has an empty or invalid content block.`);
+      }
+    }
+    if (content.some((text) => unresolvedLegalContentPatterns.some((pattern) => pattern.test(text)))) {
+      blockers.push(`Policy ${policy.slug} contains unresolved confirmation or placeholder content.`);
+    }
+  }
+
+  return { ready: blockers.length === 0, blockers };
+}
+
 export function findPolicy(slug: string) {
   return policies.find((policy) => policy.slug === slug);
 }
 
 export function arePoliciesPublished() {
-  return process.env.POLICIES_PUBLISHED?.trim().toLowerCase() === 'true'
-    && policies.every((policy) => policy.status === 'published');
+  return getPolicyPublicationReadiness(policies, process.env.POLICIES_PUBLISHED).ready;
 }
 
 export function canReviewPolicyDrafts() {

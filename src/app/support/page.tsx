@@ -2,9 +2,11 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Footer from '@/components/layout/Footer';
 import { supportEmail } from '@/data/support';
-import { arePoliciesPublished } from '@/data/policies';
+import { arePoliciesPublished, canReviewPolicyDrafts, policyLinks } from '@/data/policies';
 import styles from './page.module.scss';
 import { pageMetadata } from '@/data/seo';
+
+const supportLegalLinks = policyLinks.filter(({ href }) => ['/privacy-policy', '/support-policy'].includes(href));
 
 export const metadata: Metadata = pageMetadata({ title: 'Support | Gridvello Studio', description: 'Find answers, explore our guides, and get the most out of your Gridvello template.', path: '/support' });
 
@@ -57,13 +59,13 @@ export default function SupportPage() {
         </article>
       </section>
 
-      {arePoliciesPublished() && <section className={styles.policySupport} aria-labelledby="policy-support-title">
+      {(arePoliciesPublished() || canReviewPolicyDrafts()) && <section className={styles.policySupport} aria-labelledby="policy-support-title">
         <p className={styles.label}>TEMPLATE SUPPORT</p>
         <div>
           <h2 id="policy-support-title">Support, <em>included.</em></h2>
           <p>Each template purchase includes six months of standard template support. Our target initial response time is within two business days. Business days are Sunday through Thursday, excluding public holidays. Response times are service targets, not guaranteed resolution times.</p>
           <a href={`mailto:${supportEmail}`}>{supportEmail}</a>
-          <Link href="/support-policy">Read our full support policy <span aria-hidden="true">→</span></Link>
+          {supportLegalLinks.map((policy) => <Link key={policy.href} href={policy.href}>{policy.label === 'Support Policy' ? 'Read our full support policy' : 'Read our privacy policy'} <span aria-hidden="true">→</span></Link>)}
         </div>
       </section>}
 
