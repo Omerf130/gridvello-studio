@@ -6,7 +6,7 @@ export type PolicyBlock =
 
 export type PolicySection = { id: string; heading: string; blocks: PolicyBlock[] };
 export type Policy = {
-  slug: 'license' | 'refund-policy' | 'support-policy' | 'privacy-policy';
+  slug: 'license' | 'refund-policy' | 'support-policy' | 'privacy-policy' | 'terms-of-service';
   title: string;
   footerLabel: string;
   description: string;
@@ -302,6 +302,126 @@ export const policies: Policy[] = [
       { id: 'contact', heading: '16. Contact', blocks: [
         { type: 'paragraph', text: 'Gridvello Studio' },
         { type: 'paragraph', text: 'For privacy-related questions, requests, or concerns:' },
+        { type: 'paragraph', text: 'gridvellostudio@gmail.com' },
+      ] },
+    ],
+  },
+  {
+    slug: 'terms-of-service',
+    title: 'Gridvello Studio — Terms of Service',
+    footerLabel: 'Terms of Service',
+    description: 'Terms of Service for the Gridvello Studio website and digital template products.',
+    status: 'draft',
+    sections: [
+      { id: 'introduction', heading: '1. Introduction', blocks: [
+        { type: 'paragraph', text: 'These Terms of Service describe the conditions applicable to the use of the Gridvello Studio website and its digital template products.' },
+        { type: 'paragraph', text: 'Gridvello Studio is a digital template business operating from Israel.' },
+        { type: 'paragraph', text: 'References to "Gridvello Studio", "we", "us", and "our" refer to the operator of this website.' },
+        { type: 'paragraph', text: '[OWNER CONFIRMATION REQUIRED: Full legal business identity and any mandatory business disclosures.]' },
+      ] },
+      { id: 'scope', heading: '2. Scope of These Terms', blocks: [
+        { type: 'paragraph', text: 'These Terms govern the use of our website and describe the conditions associated with our products and services.' },
+        { type: 'paragraph', text: 'Additional terms are provided in our:' },
+        { type: 'bullet-list', items: ['Standard Template License.', 'Refund Policy.', 'Support Policy.'] },
+        { type: 'paragraph', text: 'Our Privacy Policy separately explains how we process personal information.' },
+        { type: 'paragraph', text: 'Purchases made through Gumroad are also subject to the applicable Gumroad purchase terms.' },
+        { type: 'paragraph', text: 'Nothing in these Terms limits mandatory rights under applicable law.' },
+      ] },
+      { id: 'website-use', heading: '3. Website Use', blocks: [
+        { type: 'paragraph', text: 'You may browse our website, view product demonstrations, access available documentation, and use the website for lawful purposes.' },
+        { type: 'paragraph', text: 'You must not:' },
+        { type: 'bullet-list', items: [
+          'Attempt to gain unauthorized access to the website or its infrastructure.',
+          'Interfere with website operation or security.',
+          'Introduce malicious software.',
+          'Misrepresent your identity for fraudulent purposes.',
+          'Use the website or its content in a manner that infringes applicable law or the rights of others.',
+        ] },
+      ] },
+      { id: 'digital-products', heading: '4. Digital Products', blocks: [
+        { type: 'paragraph', text: 'Gridvello Studio creates digital website templates designed for use with supported third-party platforms.' },
+        { type: 'paragraph', text: 'Product descriptions identify the intended platform, included layouts, features, and other relevant product characteristics.' },
+        { type: 'paragraph', text: 'Templates are digital products and do not include physical goods.' },
+        { type: 'paragraph', text: 'Product demonstrations may contain illustrative content or presentation materials.' },
+        { type: 'paragraph', text: 'Any material differences between a demonstration and the delivered product must be clearly disclosed before purchase.' },
+      ] },
+      { id: 'purchases-and-payments', heading: '5. Purchases and Payments', blocks: [
+        { type: 'paragraph', text: 'Purchases are completed through Gumroad.' },
+        { type: 'paragraph', text: 'For transactions covered by its Merchant of Record services, Gumroad acts as the merchant responsible for the sale and related transaction processing.' },
+        { type: 'paragraph', text: 'Gridvello Studio provides the template product, applicable usage license, documentation, and standard product support.' },
+        { type: 'paragraph', text: 'The applicable checkout page displays the transaction price and any taxes or charges that apply to the purchase.' },
+        { type: 'paragraph', text: 'Prices are subject to change for future purchases. Price changes do not retroactively alter completed transactions.' },
+        { type: 'paragraph', text: 'Gridvello Studio does not operate its own payment card collection system.' },
+      ] },
+      { id: 'product-delivery', heading: '6. Product Delivery', blocks: [
+        { type: 'paragraph', text: 'Digital templates are made available electronically following successful purchase, through the applicable delivery process.' },
+        { type: 'paragraph', text: 'Framer templates require access to Framer and may be delivered through a Framer Remix link.' },
+        { type: 'paragraph', text: 'Customers are responsible for providing accurate information necessary to complete the transaction and access the purchased product.' },
+        { type: 'paragraph', text: 'If you experience difficulty accessing your purchase, please contact our support team.' },
+      ] },
+      { id: 'template-license', heading: '7. Template License', blocks: [
+        { type: 'paragraph', text: 'Purchasing a template grants the usage rights described in the Gridvello Studio Standard Template License.' },
+        { type: 'paragraph', text: 'Unless a different license is expressly provided for a particular product, each purchase covers one website project.' },
+        { type: 'paragraph', text: 'Purchasing a template does not transfer ownership of the original template or its underlying intellectual property.' },
+        { type: 'paragraph', text: 'Additional independent website projects require separate licenses.' },
+        { type: 'paragraph', text: 'The full Standard Template License is available on our website.' },
+      ] },
+      { id: 'refunds-and-consumer-rights', heading: '8. Refunds and Consumer Rights', blocks: [
+        { type: 'paragraph', text: 'Refunds and cancellations are governed by our Refund Policy, applicable Gumroad policies, and applicable law.' },
+        { type: 'paragraph', text: 'Digital product delivery does not automatically remove statutory cancellation or refund rights.' },
+        { type: 'paragraph', text: 'Where applicable law or mandatory platform policies provide a right to withdraw from a purchase, receive a refund, or obtain another remedy, those rights remain unaffected.' },
+      ] },
+      { id: 'support-and-updates', heading: '9. Support and Updates', blocks: [
+        { type: 'paragraph', text: 'Each template purchase includes six months of standard support, as described in our Support Policy.' },
+        { type: 'paragraph', text: 'Customers remain entitled to future updates made available for their purchased template at no additional cost, independently of the standard support period.' },
+        { type: 'paragraph', text: 'Updates are not guaranteed to be released on a particular schedule and may require manual implementation.' },
+        { type: 'paragraph', text: 'These provisions do not restrict mandatory rights relating to product conformity, required updates, or other statutory remedies.' },
+      ] },
+      { id: 'third-party-platforms', heading: '10. Third-Party Platforms and Services', blocks: [
+        { type: 'paragraph', text: 'Gridvello Studio is an independent template creator.' },
+        { type: 'paragraph', text: 'We are not affiliated with, endorsed by, or responsible for the operation of Framer or Gumroad.' },
+        { type: 'paragraph', text: 'Template purchases do not include:' },
+        { type: 'bullet-list', items: [
+          'Framer subscriptions.',
+          'Website hosting subscriptions.',
+          'Domain registration.',
+          'Third-party software subscriptions.',
+          'Additional services not expressly included in the product description.',
+        ] },
+        { type: 'paragraph', text: 'Third-party services are governed by their respective terms and may require separate payments.' },
+      ] },
+      { id: 'intellectual-property', heading: '11. Intellectual Property', blocks: [
+        { type: 'paragraph', text: 'Gridvello Studio retains the intellectual property rights it holds in its original website content, template designs, layouts, components, documentation, and branding.' },
+        { type: 'paragraph', text: 'Third-party assets and trademarks remain subject to their respective ownership rights and applicable licenses.' },
+        { type: 'paragraph', text: 'Customers may use purchased templates in accordance with the applicable Template License.' },
+        { type: 'paragraph', text: 'Nothing in these Terms grants rights to redistribute or resell our original templates except where expressly authorized.' },
+      ] },
+      { id: 'availability-and-compatibility', heading: '12. Product Availability and Compatibility', blocks: [
+        { type: 'paragraph', text: 'We aim to provide accurate product information and functional templates.' },
+        { type: 'paragraph', text: 'Third-party platforms may change their features, pricing, technical requirements, or availability.' },
+        { type: 'paragraph', text: 'We cannot guarantee compatibility with every future platform version, third-party integration, or customer-specific modification.' },
+        { type: 'paragraph', text: 'These limitations do not exclude any mandatory obligations relating to product conformity, advertised functionality, or statutory consumer remedies.' },
+      ] },
+      { id: 'responsibility-and-limitations', heading: '13. Responsibility and Limitations', blocks: [
+        { type: 'paragraph', text: 'To the extent permitted by applicable law, Gridvello Studio is not responsible for losses caused solely by unauthorized customer modifications, misuse of the template, or independent failures of third-party services outside our reasonable control.' },
+        { type: 'paragraph', text: 'Nothing in these Terms excludes or restricts liability that cannot lawfully be excluded or restricted.' },
+        { type: 'paragraph', text: 'Nothing in these Terms limits mandatory consumer guarantees or other statutory rights.' },
+      ] },
+      { id: 'changes', heading: '14. Changes to These Terms', blocks: [
+        { type: 'paragraph', text: 'We may update these Terms to reflect changes in our website, services, or applicable legal requirements.' },
+        { type: 'paragraph', text: 'Changes will apply prospectively unless otherwise permitted by law and agreed where required.' },
+        { type: 'paragraph', text: 'Changes will not retroactively remove rights granted under a completed purchase.' },
+        { type: 'paragraph', text: 'Where required, we will provide appropriate notice of material changes.' },
+      ] },
+      { id: 'applicable-law-and-disputes', heading: '15. Applicable Law and Disputes', blocks: [
+        { type: 'paragraph', text: 'These Terms are subject to applicable law.' },
+        { type: 'paragraph', text: 'We encourage customers to contact us first if they experience an issue with our products or services.' },
+        { type: 'paragraph', text: 'This does not prevent customers from exercising their legal rights, contacting relevant authorities, or pursuing available legal remedies.' },
+        { type: 'paragraph', text: 'Nothing in these Terms deprives consumers of mandatory protections available under applicable law.' },
+      ] },
+      { id: 'contact', heading: '16. Contact', blocks: [
+        { type: 'paragraph', text: 'For questions regarding our products, services, or these Terms, please contact:' },
+        { type: 'paragraph', text: 'Gridvello Studio' },
         { type: 'paragraph', text: 'gridvellostudio@gmail.com' },
       ] },
     ],
