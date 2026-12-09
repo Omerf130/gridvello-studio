@@ -449,6 +449,8 @@ export type RequiredLegalIdentity = { legalName?: string | null; businessAddress
 // These fields remain unset until the owner supplies verified business details.
 const policyOperatorIdentity: RequiredLegalIdentity = { legalName: null, businessAddress: null };
 const requiredPolicySlugs = ['license', 'refund-policy', 'support-policy', 'privacy-policy', 'terms-of-service'] as const;
+// Checkout remains independently disabled until a later, explicit commercial activation.
+export const CHECKOUT_ACTIVATED = false;
 const unresolvedLegalContentPatterns = [
   /\b(?:owner|technical)\s+confirmation\s+required\b/i,
   /\[[^\]]*(?:confirm|verify|insert|replace|complete|owner|technical|legal identity|business address)[^\]]*\]/i,
@@ -458,6 +460,63 @@ const unresolvedLegalContentPatterns = [
 ];
 
 export type PolicyPublicationReadiness = { ready: boolean; blockers: string[] };
+export type PolicyReadinessReport = {
+  readyPolicies: Policy['slug'][];
+  blockersByPolicy: Partial<Record<Policy['slug'], string[]>>;
+};
+
+function validatePolicyContent(policy: Policy, legalIdentity: RequiredLegalIdentity): string[] {
+  const blockers: string[] = [];
+  for (const field of ['legalName', 'businessAddress'] as const) {
+    const value = legalIdentity?.[field];
+    if (typeof value !== 'string' || !value.trim()) blockers.push(`Legal identity field ${field} is missing.`);
+    else if (unresolvedLegalContentPatterns.some((pattern) => pattern.test(value))) blockers.push(`Legal identity field ${field} contains unresolved placeholder content.`);
+  }
+
+  if (!policy || typeof policy !== 'object') return [...blockers, 'Policy has invalid data.'];
+  const hasRequiredMetadata = [policy.title, policy.footerLabel, policy.description]
+    .every((value) => typeof value === 'string' && Boolean(value.trim()));
+  if (!hasRequiredMetadata || !Array.isArray(policy.sections) || policy.sections.length === 0) {
+    return [...blockers, `Policy ${policy.slug} has missing required content.`];
+  }
+
+  const sectionIds = new Set<string>();
+  const content = [policy.title, policy.footerLabel, policy.description, typeof policy.closing === 'string' ? policy.closing : ''];
+  for (const section of policy.sections) {
+    if (!section || typeof section.id !== 'string' || !section.id.trim()
+      || sectionIds.has(section.id) || typeof section.heading !== 'string' || !section.heading.trim()
+      || !Array.isArray(section.blocks) || section.blocks.length === 0) {
+      blockers.push(`Policy ${policy.slug} has an incomplete or duplicate section.`);
+      continue;
+    }
+    sectionIds.add(section.id);
+    for (const block of section.blocks) {
+      if (block?.type === 'paragraph' && typeof block.text === 'string' && block.text.trim()) content.push(block.text);
+      else if (block?.type === 'bullet-list' && Array.isArray(block.items) && block.items.length > 0
+        && block.items.every((item: unknown) => typeof item === 'string' && Boolean(item.trim()))) content.push(...block.items);
+      else blockers.push(`Policy ${policy.slug} has an empty or invalid content block.`);
+    }
+  }
+  if (content.some((text) => unresolvedLegalContentPatterns.some((pattern) => pattern.test(text)))) {
+    blockers.push(`Policy ${policy.slug} contains unresolved confirmation or placeholder content.`);
+  }
+  return blockers;
+}
+
+export function getPolicyReadiness(
+  policy: Policy,
+  candidatePolicies: readonly Policy[],
+  publicationSwitch: string | undefined,
+  legalIdentity: RequiredLegalIdentity = policyOperatorIdentity,
+): PolicyPublicationReadiness {
+  const blockers: string[] = [];
+  if (publicationSwitch?.trim().toLowerCase() !== 'true') blockers.push('POLICIES_PUBLISHED must be true.');
+  const matches = Array.isArray(candidatePolicies) ? candidatePolicies.filter((item) => item?.slug === policy?.slug) : [];
+  if (matches.length !== 1 || matches[0] !== policy) blockers.push(`Policy ${policy?.slug ?? 'unknown'} must be registered exactly once.`);
+  if (!policy || policy.status !== 'published') blockers.push(`Policy ${policy?.slug ?? 'unknown'} must be explicitly published.`);
+  blockers.push(...validatePolicyContent(policy, legalIdentity));
+  return { ready: blockers.length === 0, blockers };
+}
 
 export function getPolicyPublicationReadiness(
   candidatePolicies: readonly Policy[],
@@ -472,53 +531,52 @@ export function getPolicyPublicationReadiness(
 
   for (const slug of requiredPolicySlugs) {
     const matches = Array.isArray(candidatePolicies) ? candidatePolicies.filter((policy) => policy?.slug === slug) : [];
-    if (matches.length !== 1) blockers.push(`Policy ${slug} must be registered exactly once.`);
-    else if (matches[0].status !== 'published') blockers.push(`Policy ${slug} must be explicitly published.`);
-  }
-
-  for (const field of ['legalName', 'businessAddress'] as const) {
-    const value = legalIdentity?.[field];
-    if (typeof value !== 'string' || !value.trim()) blockers.push(`Legal identity field ${field} is missing.`);
-    else if (unresolvedLegalContentPatterns.some((pattern) => pattern.test(value))) {
-      blockers.push(`Legal identity field ${field} contains unresolved placeholder content.`);
-    }
-  }
-
-  for (const policy of Array.isArray(candidatePolicies) ? candidatePolicies : []) {
-    if (!policy || typeof policy !== 'object') {
-      blockers.push('A registered policy has invalid data.');
+    if (matches.length !== 1) {
+      blockers.push(`Policy ${slug} must be registered exactly once.`);
       continue;
     }
-    const hasRequiredMetadata = [policy.title, policy.footerLabel, policy.description]
-      .every((value) => typeof value === 'string' && Boolean(value.trim()));
-    if (!hasRequiredMetadata || !Array.isArray(policy.sections) || policy.sections.length === 0) {
-      blockers.push(`Policy ${policy.slug} has missing required content.`);
-      continue;
-    }
-
-    const sectionIds = new Set<string>();
-    const content = [policy.title, policy.footerLabel, policy.description, typeof policy.closing === 'string' ? policy.closing : ''];
-    for (const section of policy.sections) {
-      if (!section || typeof section.id !== 'string' || !section.id.trim()
-        || sectionIds.has(section.id) || typeof section.heading !== 'string' || !section.heading.trim()
-        || !Array.isArray(section.blocks) || section.blocks.length === 0) {
-        blockers.push(`Policy ${policy.slug} has an incomplete or duplicate section.`);
-        continue;
-      }
-      sectionIds.add(section.id);
-      for (const block of section.blocks) {
-        if (block?.type === 'paragraph' && typeof block.text === 'string' && block.text.trim()) content.push(block.text);
-        else if (block?.type === 'bullet-list' && Array.isArray(block.items) && block.items.length > 0
-          && block.items.every((item: unknown) => typeof item === 'string' && Boolean(item.trim()))) content.push(...block.items);
-        else blockers.push(`Policy ${policy.slug} has an empty or invalid content block.`);
-      }
-    }
-    if (content.some((text) => unresolvedLegalContentPatterns.some((pattern) => pattern.test(text)))) {
-      blockers.push(`Policy ${policy.slug} contains unresolved confirmation or placeholder content.`);
-    }
+    const result = getPolicyReadiness(matches[0], candidatePolicies, publicationSwitch, legalIdentity);
+    blockers.push(...result.blockers);
   }
 
   return { ready: blockers.length === 0, blockers };
+}
+
+export function getSelectivePolicyReadiness(
+  candidatePolicies: readonly Policy[],
+  publicationSwitch: string | undefined,
+  legalIdentity: RequiredLegalIdentity = policyOperatorIdentity,
+): PolicyReadinessReport {
+  const readyPolicies: Policy['slug'][] = [];
+  const blockersByPolicy: Partial<Record<Policy['slug'], string[]>> = {};
+  for (const slug of requiredPolicySlugs) {
+    const matches = Array.isArray(candidatePolicies) ? candidatePolicies.filter((policy) => policy?.slug === slug) : [];
+    if (matches.length !== 1) {
+      blockersByPolicy[slug] = [`Policy ${slug} must be registered exactly once.`];
+      continue;
+    }
+    const result = getPolicyReadiness(matches[0], candidatePolicies, publicationSwitch, legalIdentity);
+    if (result.ready) readyPolicies.push(slug);
+    else blockersByPolicy[slug] = result.blockers;
+  }
+  return { readyPolicies, blockersByPolicy };
+}
+
+export function getPublicPolicies(
+  candidatePolicies: readonly Policy[],
+  publicationSwitch: string | undefined,
+  legalIdentity: RequiredLegalIdentity = policyOperatorIdentity,
+) {
+  return candidatePolicies.filter((policy) => getPolicyReadiness(policy, candidatePolicies, publicationSwitch, legalIdentity).ready);
+}
+
+export function getPublicPolicyLinks(
+  candidatePolicies: readonly Policy[],
+  publicationSwitch: string | undefined,
+  legalIdentity: RequiredLegalIdentity = policyOperatorIdentity,
+) {
+  return getPublicPolicies(candidatePolicies, publicationSwitch, legalIdentity)
+    .map(({ slug, footerLabel }) => ({ href: `/${slug}`, label: footerLabel }));
 }
 
 export function findPolicy(slug: string) {
@@ -529,10 +587,27 @@ export function arePoliciesPublished() {
   return getPolicyPublicationReadiness(policies, process.env.POLICIES_PUBLISHED).ready;
 }
 
+export function isCommerciallyReady() {
+  return CHECKOUT_ACTIVATED && arePoliciesPublished();
+}
+
+export function isPolicyPublished(policy: Policy) {
+  return getPolicyReadiness(policy, policies, process.env.POLICIES_PUBLISHED).ready;
+}
+
+export function visiblePolicyLinks() {
+  const publishedLinks = getPublicPolicyLinks(policies, process.env.POLICIES_PUBLISHED);
+  const links = policyLinks.filter((link) => {
+    const policy = findPolicy(link.href.slice(1));
+    return Boolean(policy && (isPolicyPublished(policy) || (canReviewPolicyDrafts() && policy.status === 'draft')));
+  });
+  return canReviewPolicyDrafts() ? links : publishedLinks;
+}
+
 export function canReviewPolicyDrafts() {
   return process.env.NODE_ENV === 'development';
 }
 
 export function canAccessPolicy(policy: Policy) {
-  return arePoliciesPublished() || (canReviewPolicyDrafts() && policy.status === 'draft');
+  return isPolicyPublished(policy) || (canReviewPolicyDrafts() && policy.status === 'draft');
 }

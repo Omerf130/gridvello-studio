@@ -1,4 +1,4 @@
-import { arePoliciesPublished } from '@/data/policies';
+import { isCommerciallyReady } from '@/data/policies';
 export type ProductPrice = { amount: number; currency: string };
 
 export type Template = {
@@ -57,7 +57,7 @@ export const templates: Template[] = [
     launchPrice: { amount: 49, currency: 'USD' },
     regularPrice: { amount: 69, currency: 'USD' },
     demoUrl: 'https://ofraim.framer.website/',
-    gumroadUrl: 'https://gridvellostudio.gumroad.com/l/ofraim?wanted=true',
+    gumroadUrl: 'https://gridvellostudio.gumroad.com/l/ofraim',
     previewAssets: [
       { src: '/images/templates/ofraim/ofraim-homepage.webp', alt: 'OFRAIM homepage layout with a bold studio headline and orange-accented editorial imagery.', caption: 'Home — an editorial introduction for a creative studio.', width: 1672, height: 941 },
       { src: '/images/templates/ofraim/ofraim-work.webp', alt: 'OFRAIM selected work page with an asymmetric grid of creative project imagery.', caption: 'Work — a visual index of selected projects.', width: 1536, height: 1024 },
@@ -102,7 +102,7 @@ export function getTemplatePricing(template: Template) {
 }
 
 export function templatePurchaseIsAvailable(template: Template) {
-  return arePoliciesPublished()
+  return isCommerciallyReady()
     && template.status === 'published'
     && Boolean(template.gumroadUrl && template.launchPrice && template.license?.trim() && template.refundPolicy?.trim() && template.salesTerms?.trim());
 }

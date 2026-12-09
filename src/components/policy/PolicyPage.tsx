@@ -1,15 +1,16 @@
 import Link from 'next/link';
 import styles from './PolicyPage.module.scss';
-import { policyLinks, type Policy } from '@/data/policies';
+import { visiblePolicyLinks, type Policy } from '@/data/policies';
 
 function renderPolicyText(text: string) {
-  const licenseHref = policyLinks.find(({ href }) => href === '/license')?.href ?? '/license';
+  const availablePolicyLinks = visiblePolicyLinks();
+  const licenseHref = availablePolicyLinks.find(({ href }) => href === '/license')?.href;
   const links = [
     { text: 'gridvellostudio@gmail.com', href: 'mailto:gridvellostudio@gmail.com' },
     { text: 'https://gumroad.com/privacy', href: 'https://gumroad.com/privacy', external: true },
     { text: 'https://gumroad.com/help/article/51-what-is-gumroads-refund-policy', href: 'https://gumroad.com/help/article/51-what-is-gumroads-refund-policy', external: true },
-    ...policyLinks.map(({ label, href }) => ({ text: label, href })),
-    { text: 'Standard Template License', href: licenseHref },
+    ...availablePolicyLinks.map(({ label, href }) => ({ text: label, href })),
+    ...(licenseHref ? [{ text: 'Standard Template License', href: licenseHref }] : []),
   ];
   const pattern = new RegExp(`(${links.map(({ text }) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'g');
   return text.split(pattern).map((part, index) => {
@@ -20,6 +21,7 @@ function renderPolicyText(text: string) {
 }
 
 export default function PolicyPage({ policy, draft = false }: { policy: Policy; draft?: boolean }) {
+  const relatedLinks = visiblePolicyLinks().filter((item) => item.href !== `/${policy.slug}`);
   return <main className={styles.page}>
     <header className={styles.header}>
       <p className={styles.eyebrow}>GRIDVELLO STUDIO / POLICY</p>
@@ -47,7 +49,7 @@ export default function PolicyPage({ policy, draft = false }: { policy: Policy; 
         {policy.closing && <p className={styles.closing}>{policy.closing}</p>}
         <nav className={styles.related} aria-label="Related policies">
           <p className={styles.eyebrow}>RELATED POLICIES</p>
-          <ul>{policyLinks.filter((item) => item.href !== `/${policy.slug}`).map((item) => <li key={item.href}><Link href={item.href}>{item.label} <span aria-hidden="true">↗</span></Link></li>)}</ul>
+          <ul>{relatedLinks.map((item) => <li key={item.href}><Link href={item.href}>{item.label} <span aria-hidden="true">↗</span></Link></li>)}</ul>
         </nav>
       </article>
     </div>

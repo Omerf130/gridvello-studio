@@ -1,13 +1,13 @@
 import Link from 'next/link';
-import { arePoliciesPublished, policyLinks } from '@/data/policies';
+import { arePoliciesPublished, visiblePolicyLinks } from '@/data/policies';
 
-const purchasePolicyLinks = policyLinks.filter(({ href }) =>
-  ['/license', '/refund-policy', '/support-policy', '/terms-of-service'].includes(href),
-);
 import styles from './PolicyPurchaseSummary.module.scss';
 
 export default function PolicyPurchaseSummary() {
-  if (!arePoliciesPublished()) return null;
+  const purchasePolicyLinks = visiblePolicyLinks().filter(({ href }) =>
+    ['/license', '/refund-policy', '/support-policy', '/terms-of-service'].includes(href),
+  );
+  if (!arePoliciesPublished() && purchasePolicyLinks.length === 0) return null;
   return <section className={styles.summary} aria-labelledby="purchase-includes">
     <h2 id="purchase-includes">Included with your purchase</h2>
     <ul>
@@ -17,6 +17,6 @@ export default function PolicyPurchaseSummary() {
       <li>Future template updates, when released</li>
       <li>Six months of standard support</li>
     </ul>
-    <nav aria-label="Purchase policies">{purchasePolicyLinks.map((policy) => <Link key={policy.href} href={policy.href}>{policy.label}</Link>)}</nav>
+    {purchasePolicyLinks.length > 0 && <nav aria-label="Purchase policies">{purchasePolicyLinks.map((policy) => <Link key={policy.href} href={policy.href}>{policy.label}</Link>)}</nav>}
   </section>;
 }

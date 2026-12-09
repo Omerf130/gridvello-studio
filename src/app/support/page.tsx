@@ -2,11 +2,9 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Footer from '@/components/layout/Footer';
 import { supportEmail } from '@/data/support';
-import { arePoliciesPublished, canReviewPolicyDrafts, policyLinks } from '@/data/policies';
+import { visiblePolicyLinks } from '@/data/policies';
 import styles from './page.module.scss';
 import { pageMetadata } from '@/data/seo';
-
-const supportLegalLinks = policyLinks.filter(({ href }) => ['/privacy-policy', '/support-policy'].includes(href));
 
 export const metadata: Metadata = pageMetadata({ title: 'Support | Gridvello Studio', description: 'Find answers, explore our guides, and get the most out of your Gridvello template.', path: '/support' });
 
@@ -34,6 +32,7 @@ const questions = [
 ];
 
 export default function SupportPage() {
+  const supportLegalLinks = visiblePolicyLinks().filter(({ href }) => ['/privacy-policy', '/support-policy'].includes(href));
   return <>
     <main className={styles.page}>
       <header className={styles.hero}>
@@ -59,7 +58,7 @@ export default function SupportPage() {
         </article>
       </section>
 
-      {(arePoliciesPublished() || canReviewPolicyDrafts()) && <section className={styles.policySupport} aria-labelledby="policy-support-title">
+      {supportLegalLinks.length > 0 && <section className={styles.policySupport} aria-labelledby="policy-support-title">
         <p className={styles.label}>TEMPLATE SUPPORT</p>
         <div>
           <h2 id="policy-support-title">Support, <em>included.</em></h2>

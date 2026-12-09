@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import styles from './Footer.module.scss';
-import { arePoliciesPublished, canReviewPolicyDrafts, policyLinks } from '@/data/policies';
+import { visiblePolicyLinks } from '@/data/policies';
 
 const links = [
   { href: '/templates', label: 'Templates' },
@@ -10,7 +10,7 @@ const links = [
 ];
 
 export default function Footer() {
-  const showLegal = arePoliciesPublished() || canReviewPolicyDrafts();
+  const legalLinks = visiblePolicyLinks();
   return (
     <footer className={styles.footer} data-header-theme="dark">
       <div className={styles.content}>
@@ -18,9 +18,9 @@ export default function Footer() {
         <nav aria-label="Footer navigation">
           {links.map((link) => <Link key={link.href} href={link.href}>{link.label}</Link>)}
         </nav>
-        {showLegal && <nav className={styles.legal} aria-label="Legal information">
+        {legalLinks.length > 0 && <nav className={styles.legal} aria-label="Legal information">
           <span>Legal</span>
-          {policyLinks.map((link) => <Link key={link.href} href={link.href}>{link.label}</Link>)}
+          {legalLinks.map((link) => <Link key={link.href} href={link.href}>{link.label}</Link>)}
         </nav>}
         <p>Designed with intention.</p>
       </div>

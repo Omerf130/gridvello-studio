@@ -1,14 +1,14 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Footer from '@/components/layout/Footer';
-import { canAccessPolicy, findPolicy, arePoliciesPublished } from '@/data/policies';
+import { canAccessPolicy, findPolicy, isPolicyPublished } from '@/data/policies';
 import { siteUrl } from '@/data/site';
 import PolicyPage from './PolicyPage';
 
 export async function generatePolicyMetadata(slug: string): Promise<Metadata> {
   const policy = findPolicy(slug);
   if (!policy || !canAccessPolicy(policy)) return { title: 'Policy | Gridvello Studio', robots: { index: false, follow: false } };
-  const published = arePoliciesPublished();
+  const published = isPolicyPublished(policy);
   const path = `/${policy.slug}`;
   const canonical = siteUrl ? new URL(path, siteUrl).toString() : undefined;
   return {
@@ -25,5 +25,5 @@ export async function generatePolicyMetadata(slug: string): Promise<Metadata> {
 export default function PolicyRoute({ slug }: { slug: string }) {
   const policy = findPolicy(slug);
   if (!policy || !canAccessPolicy(policy)) notFound();
-  return <><PolicyPage policy={policy} draft={!arePoliciesPublished()} /><Footer /></>;
+  return <><PolicyPage policy={policy} draft={!isPolicyPublished(policy)} /><Footer /></>;
 }
