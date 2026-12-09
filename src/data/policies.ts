@@ -265,7 +265,7 @@ export const policies: Policy[] = [
       ] },
       { id: 'who-we-are', heading: '2. Who We Are', blocks: [
         { type: 'paragraph', text: 'Gridvello Studio is a digital template business operating from Israel.' },
-        { type: 'paragraph', text: '[OWNER CONFIRMATION REQUIRED: Full legal identity of the data controller and required business or contact address.]' },
+        ...legalIdentityDisclosure,
         { type: 'paragraph', text: 'Privacy contact: gridvellostudio@gmail.com.' },
       ] },
       { id: 'information-we-collect', heading: '3. Information We Collect', blocks: [
@@ -298,10 +298,11 @@ export const policies: Policy[] = [
         { type: 'paragraph', text: 'Framer may process personal information when customers access demonstrations, duplicate templates, create accounts, or use its services.' },
         { type: 'paragraph', text: 'Our website is hosted on Vercel, which may process technical information necessary to deliver and secure the website.' },
         { type: 'paragraph', text: 'We use Gmail for customer support and business communications.' },
+        { type: 'paragraph', text: 'We use Google Search Console to monitor search performance.' },
         { type: 'paragraph', text: '[OWNER CONFIRMATION REQUIRED: Verify provider configurations, processing arrangements, and relevant agreements.]' },
       ] },
       { id: 'cookies', heading: '8. Cookies and Similar Technologies', blocks: [
-        { type: 'paragraph', text: 'Our website does not currently implement application-level advertising trackers, analytics scripts, or browser storage for tracking purposes.' },
+        { type: 'paragraph', text: 'Our website does not use Google Analytics, Vercel Analytics, Vercel Speed Insights, Meta Pixel, or advertising trackers. We do not use application-level browser storage for tracking purposes.' },
         { type: 'paragraph', text: 'Hosting and security infrastructure may process technical information or use technologies necessary to deliver and protect the website.' },
         { type: 'paragraph', text: 'External services, including Gumroad and Framer, may use their own cookies and similar technologies.' },
         { type: 'paragraph', text: 'Where consent is required for non-essential technologies, those technologies must not be activated before valid consent is obtained.' },
@@ -357,13 +358,13 @@ export const policies: Policy[] = [
     title: 'Gridvello Studio — Terms of Service',
     footerLabel: 'Terms of Service',
     description: 'Terms of Service for the Gridvello Studio website and digital template products.',
-    status: 'draft',
+    status: 'published',
     sections: [
       { id: 'introduction', heading: '1. Introduction', blocks: [
         { type: 'paragraph', text: 'These Terms of Service describe the conditions applicable to the use of the Gridvello Studio website and its digital template products.' },
         { type: 'paragraph', text: 'Gridvello Studio is a digital template business operating from Israel.' },
         { type: 'paragraph', text: 'References to "Gridvello Studio", "we", "us", and "our" refer to the operator of this website.' },
-        { type: 'paragraph', text: '[OWNER CONFIRMATION REQUIRED: Full legal business identity and any mandatory business disclosures.]' },
+        ...legalIdentityDisclosure,
       ] },
       { id: 'scope', heading: '2. Scope of These Terms', blocks: [
         { type: 'paragraph', text: 'These Terms govern the use of our website and describe the conditions associated with our products and services.' },

@@ -9,6 +9,7 @@ function renderPolicyText(text: string) {
     { text: 'gridvellostudio@gmail.com', href: 'mailto:gridvellostudio@gmail.com' },
     { text: 'https://gumroad.com/privacy', href: 'https://gumroad.com/privacy', external: true },
     { text: 'https://gumroad.com/help/article/51-what-is-gumroads-refund-policy', href: 'https://gumroad.com/help/article/51-what-is-gumroads-refund-policy', external: true },
+    { text: 'Google Search Console', href: 'https://search.google.com/search-console/', external: true },
     ...availablePolicyLinks.map(({ label, href }) => ({ text: label, href })),
     ...(licenseHref ? [{ text: 'Standard Template License', href: licenseHref }] : []),
   ];
