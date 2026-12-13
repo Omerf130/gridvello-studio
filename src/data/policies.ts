@@ -19,6 +19,7 @@ type InternalPolicyReviewRecord = {
   confirmedFacts: readonly string[];
   ownerApproval: string;
   reviewRecommendations: readonly string[];
+  unresolvedIssues?: readonly string[];
   publicationBlockers: readonly string[];
 };
 
@@ -263,7 +264,7 @@ export const policies: Policy[] = [
     title: 'Gridvello Studio — Privacy Policy',
     footerLabel: 'Privacy Policy',
     description: 'Privacy policy for Gridvello Studio website, digital products, and customer support.',
-    status: 'draft',
+    status: 'published',
     sections: [
       { id: 'introduction', heading: '1. Introduction', blocks: [
         { type: 'paragraph', text: 'This Privacy Policy explains how Gridvello Studio collects, uses, stores, and shares personal information in connection with its website, digital products, and customer support services.' },
@@ -490,15 +491,17 @@ const internalPolicyReviewRecords: Partial<Record<Policy['slug'], InternalPolicy
       'The owner approved the stated purchase and support retention practices. Google Analytics integration is present in the code, but analytics remains disabled pending Privacy Policy publication readiness and separate explicit production activation.',
       'The owner reports no cookies were observed during the live production browser check.',
       'The owner reports that the Vercel account has been upgraded to Pro.',
+      'The owner confirms Google’s Data Processing Terms were accepted on December 13, 2026. This record does not establish which specific Google services or accounts that acceptance covers.',
     ],
-    ownerApproval: 'The owner approves the current Privacy Policy wording for publication from a business perspective. This is not professional legal approval.',
+    ownerApproval: 'The owner explicitly approves publication of the Privacy Policy. This is business approval, not professional legal approval or a determination of legal compliance.',
     reviewRecommendations: [
-      'A qualified privacy professional may review the policy for additional assurance. This recommendation is separate from the unresolved mandatory-requirement determination below.',
+      'A qualified privacy professional may review the policy for additional assurance. No independent legal verification or compliance determination has been made.',
     ],
-    publicationBlockers: [
-      'Unresolved mandatory-requirement determination: confirm whether applicable law requires additional disclosures, provider terms, or international-transfer measures for the actual service and account configurations, including support correspondence in the owner’s standard free Gmail account. The owner knows of no special provider agreements or custom data residency settings. Provider-published privacy notices or data processing addenda do not establish which account-specific terms or safeguards apply. Keep this policy unpublished until any applicable mandatory requirements have been identified, satisfied, and accurately disclosed.',
-      'Verify the Google Analytics property retention setting, Enhanced Measurement and other automatic collection settings, and applicable account-level terms before enabling analytics. The code does not establish a retention period or account-specific international-transfer arrangement, and this policy does not claim either has been verified.',
+    unresolvedIssues: [
+      'No independent legal determination has been made about whether the actual provider and account arrangements require additional disclosures or international-transfer measures. The owner reports using standard free Gmail and knows of no special provider agreements or data residency settings; the scope of the reported Google Data Processing Terms acceptance for specific services and accounts has not been confirmed.',
+      'Before enabling GA4, verify the property retention period, Enhanced Measurement and other automatic collection settings, and applicable account terms. These settings and arrangements are not verified by the website code or this policy.',
     ],
+    publicationBlockers: [],
   },
 };
 
