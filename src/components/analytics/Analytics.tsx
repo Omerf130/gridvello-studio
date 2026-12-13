@@ -64,7 +64,12 @@ export function setAnalyticsConsent(granted: boolean) {
 
 function configureGtag(measurementId: string) {
   window.dataLayer ??= [];
-  window.gtag ??= (...args: unknown[]) => window.dataLayer?.push(args);
+  // Match Google's documented bootstrap queue shape; gtag.js consumes each
+  // command as an Arguments object from dataLayer.
+  window.gtag ??= function gtag() {
+    // eslint-disable-next-line prefer-rest-params -- Required by Google's gtag queue format.
+    window.dataLayer?.push(arguments);
+  };
 
   window.__gridvelloGaConfiguredIds ??= new Set<string>();
   if (!window.__gridvelloGaConfiguredIds.has(measurementId)) {
