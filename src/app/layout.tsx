@@ -10,7 +10,7 @@ import '@/styles/globals.scss';
 import { siteUrl } from '@/data/site';
 import { pageMetadata } from '@/data/seo';
 import { findPolicy, isPolicyPublished } from '@/data/policies';
-import { GA_PRODUCTION_ACTIVATED } from '@/data/analytics';
+import { GA_PRODUCTION_ACTIVATED, GA_PROPERTY_SETTINGS_VERIFIED } from '@/data/analytics';
 
 export const metadata: Metadata = {
   ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
@@ -33,7 +33,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
           measurementId={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ?? ''}
           deploymentEnvironment={process.env.VERCEL_ENV ?? ''}
           privacyPolicyReady={privacyPolicyReady}
-          productionActivated={GA_PRODUCTION_ACTIVATED}
+          productionActivated={GA_PRODUCTION_ACTIVATED && GA_PROPERTY_SETTINGS_VERIFIED}
         />
         <AnalyticsConsent privacyPolicyPublic={privacyPolicyReady} />
       </body>

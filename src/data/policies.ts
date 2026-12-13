@@ -488,10 +488,11 @@ const internalPolicyReviewRecords: Partial<Record<Policy['slug'], InternalPolicy
     confirmedFacts: [
       'The owner uses a standard free Gmail account, not Google Workspace.',
       'The owner knows of no special provider agreements or custom data residency settings.',
-      'The owner approved the stated purchase and support retention practices. Google Analytics integration is present in the code, but analytics remains disabled pending Privacy Policy publication readiness and separate explicit production activation.',
+      'The owner approved the stated purchase and support retention practices. The Privacy Policy is published; GA4 remains disabled pending verification of property retention and automatic collection settings and separate production activation.',
       'The owner reports no cookies were observed during the live production browser check.',
       'The owner reports that the Vercel account has been upgraded to Pro.',
       'The owner confirms Google’s Data Processing Terms were accepted on December 13, 2026. This record does not establish which specific Google services or accounts that acceptance covers.',
+      'The owner confirms advertising personalization is disabled in all regions and Google Signals is disabled.',
     ],
     ownerApproval: 'The owner explicitly approves publication of the Privacy Policy. This is business approval, not professional legal approval or a determination of legal compliance.',
     reviewRecommendations: [
