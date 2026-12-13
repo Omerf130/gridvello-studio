@@ -278,6 +278,7 @@ export const policies: Policy[] = [
       { id: 'information-we-collect', heading: '3. Information We Collect', blocks: [
         { type: 'paragraph', text: 'Website hosting and infrastructure services may process IP addresses, browser and device information, requested pages, timestamps, technical errors, and security information.' },
         { type: 'paragraph', text: 'Our website does not currently provide customer accounts, contact forms, or newsletter subscriptions.' },
+        { type: 'paragraph', text: 'If you accept optional analytics through Cookie preferences and analytics is enabled, Google Analytics 4 may receive page-view information for canonical page paths, traffic-source information such as the referring website origin, and engagement information, together with browser, device, and online identifier information that Google Analytics may process. Events configured by us use canonical route paths; page-location values omit query strings and fragments, and referrer values are reduced to the referring origin. We also send demo-click and purchase-click events with the relevant template slug and placement. A purchase click records an interaction only; it does not indicate that a transaction was completed. We do not intentionally include names, email addresses, payment details, free-text content, or full external destination URLs in these analytics events.' },
         { type: 'paragraph', text: 'Gumroad documentation describes seller-accessible purchase information that may include customer email addresses, names when provided, purchase identifiers, purchased products, purchase dates, prices, and refund-related information. These are potentially available data categories described by Gumroad and are not a representation that every field is available to Gridvello Studio or appears in any particular customer transaction.' },
         { type: 'paragraph', text: 'For more information, see Gumroad Analytics Dashboard and Customer Dashboard documentation.' },
         { type: 'paragraph', text: 'We do not operate our own payment card collection system.' },
@@ -291,6 +292,7 @@ export const policies: Policy[] = [
       ] },
       { id: 'uses', heading: '5. How We Use Personal Information', blocks: [
         { type: 'paragraph', text: 'We use personal information to operate and secure our website, verify purchases, provide product access and support, investigate technical issues, manage refund requests and disputes, maintain necessary business records, comply with legal obligations, and establish or defend legal claims where necessary.' },
+        { type: 'paragraph', text: 'If you separately accept optional analytics, we use Google Analytics 4 to understand page views, traffic sources, engagement, and interactions with product demo and purchase links, and to improve the website. Analytics purchase-click events do not represent completed purchases.' },
         { type: 'paragraph', text: 'Personal information must not be used for unrelated purposes without an appropriate legal basis and any required notice or consent.' },
       ] },
       { id: 'legal-bases', heading: '6. Legal Bases for Processing', blocks: [
@@ -301,10 +303,13 @@ export const policies: Policy[] = [
         { type: 'paragraph', text: 'Gumroad provides external checkout and product delivery. For transactions covered by its Merchant of Record services, Gumroad acts as Merchant of Record and handles related transaction processing. Depending on the transaction and services used, Gumroad may process purchaser, order, payment, and refund information. See Gumroad Privacy Policy, Analytics Dashboard documentation, and Customer Dashboard documentation.' },
         { type: 'paragraph', text: 'Vercel hosts and delivers this website and may process technical information needed to provide and protect its services. See Vercel Privacy Notice and Vercel Data Processing Addendum.' },
         { type: 'paragraph', text: 'We use a standard free Gmail account, not Google Workspace, for customer support. Google Search Console is used to monitor search performance. Google may process information when these services are used. See Google Privacy Policy.' },
+        { type: 'paragraph', text: 'If you accept optional analytics and analytics is enabled for the production website, Google provides Google Analytics 4 and may process analytics event, browser, device, and online identifier information under its applicable terms and privacy practices. See Google Privacy Policy.' },
         { type: 'paragraph', text: 'Framer provides the platform for external product demonstrations and may process information when visitors access those demonstrations or use Framer features. See Framer Data Processing Addendum.' },
       ] },
       { id: 'cookies', heading: '8. Cookies and Similar Technologies', blocks: [
-        { type: 'paragraph', text: 'We do not currently use website analytics, advertising trackers, or application-level browser storage for tracking purposes. Hosting and security infrastructure may process technical information necessary to deliver and protect the website. External services may use their own cookies and similar technologies.' },
+        { type: 'paragraph', text: 'Cookie preferences are stored in your browser’s local storage as an essential record of your explicit choice. This preference storage is used to remember whether you accepted or rejected optional analytics and is not itself an analytics cookie.' },
+        { type: 'paragraph', text: 'We only load Google Analytics 4 after you explicitly accept analytics and it has been enabled for the production website. If enabled, Google Analytics may use optional analytics cookies and similar technologies, such as Google Analytics cookies, to distinguish visits and understand website use. These optional technologies are not required to remember your consent choice.' },
+        { type: 'paragraph', text: 'When analytics is not enabled, or if you reject analytics, the website does not load the Google Analytics script or send Google Analytics events. Hosting and security infrastructure may process technical information necessary to deliver and protect the website. External services may use their own cookies and similar technologies.' },
       ] },
       { id: 'sharing', heading: '9. Sharing Personal Information', blocks: [
         { type: 'paragraph', text: 'We may share personal information where necessary with hosting and infrastructure providers, email service providers, Gumroad, professional advisers, and public authorities where disclosure is legally required.' },
@@ -312,13 +317,14 @@ export const policies: Policy[] = [
         { type: 'paragraph', text: 'Service providers may process information on our behalf or independently, depending on their role and applicable terms.' },
       ] },
       { id: 'international-transfers', heading: '10. International Data Transfers', blocks: [
-        { type: 'paragraph', text: 'Gridvello Studio operates from Israel and uses online services that may process personal information outside Israel. Gumroad, Vercel, and Framer publish information about international processing and transfer mechanisms. See Gumroad Privacy Policy, Vercel Privacy Notice, Vercel Data Processing Addendum, Google Privacy Policy, and Framer Data Processing Addendum.' },
+        { type: 'paragraph', text: 'Gridvello Studio operates from Israel and uses online services, including Google Analytics if enabled, that may process personal information outside Israel. Gumroad, Vercel, Google, and Framer publish information about their privacy practices and, where applicable, international processing or transfer mechanisms. See Gumroad Privacy Policy, Vercel Privacy Notice, Vercel Data Processing Addendum, Google Privacy Policy, and Framer Data Processing Addendum.' },
         { type: 'paragraph', text: 'These providers’ official materials describe their international processing practices and available transfer mechanisms. The mechanisms described by a provider may differ by service and applicable provider terms.' },
         { type: 'paragraph', text: 'Applicable international data transfer requirements and safeguards must be followed.' },
       ] },
       { id: 'retention', heading: '11. Data Retention', blocks: [
         { type: 'paragraph', text: 'Purchase records are primarily retained through Gumroad. Gridvello Studio does not routinely export or duplicate customer information unless reasonably necessary for customer support, accounting, legal obligations, or dispute resolution.' },
         { type: 'paragraph', text: 'Customer support correspondence is normally retained for up to 12 months after the support matter is resolved, unless longer retention is reasonably necessary for unresolved disputes, legal obligations, accounting requirements, or the establishment or defense of legal claims.' },
+        { type: 'paragraph', text: 'If Google Analytics is enabled, analytics data is retained according to the applicable property settings and Google’s practices. The selected property settings may affect how long analytics data is retained.' },
         { type: 'paragraph', text: 'Third-party providers may apply their own retention policies. Personal information held directly by Gridvello Studio is otherwise retained only as long as reasonably necessary for the purposes described in this policy and applicable legal obligations, then deleted or anonymized where appropriate and lawful.' },
       ] },
       { id: 'security', heading: '12. Data Security', blocks: [
@@ -330,6 +336,7 @@ export const policies: Policy[] = [
         { type: 'paragraph', text: 'Depending on applicable law, individuals may have rights to access, correct, delete, restrict, or object to the processing of personal information, request data portability, withdraw consent, and lodge complaints with competent authorities.' },
         { type: 'paragraph', text: 'Under applicable Israeli privacy law, individuals may have the right to inspect personal information held about them and request correction or deletion of inaccurate, incomplete, unclear, or outdated information.' },
         { type: 'paragraph', text: 'To exercise your rights, contact gridvellostudio@gmail.com.' },
+        { type: 'paragraph', text: 'You may withdraw your analytics consent at any time using Cookie preferences in the website footer. Withdrawal stops subsequent analytics collection by this website and removes accessible first-party Google Analytics cookies where technically possible. Withdrawing consent does not affect processing that occurred before withdrawal. You may also clear the consent preference from your browser storage.' },
         { type: 'paragraph', text: 'We may request reasonable information to verify your identity.' },
         { type: 'paragraph', text: 'Requests concerning information controlled independently by Gumroad, Framer, or other platforms may need to be directed to those platforms.' },
       ] },
@@ -480,7 +487,7 @@ const internalPolicyReviewRecords: Partial<Record<Policy['slug'], InternalPolicy
     confirmedFacts: [
       'The owner uses a standard free Gmail account, not Google Workspace.',
       'The owner knows of no special provider agreements or custom data residency settings.',
-      'The owner has approved the stated retention practices and launch decision not to use analytics or marketing tracking.',
+      'The owner approved the stated purchase and support retention practices. Google Analytics integration is present in the code, but analytics remains disabled pending Privacy Policy publication readiness and separate explicit production activation.',
       'The owner reports no cookies were observed during the live production browser check.',
       'The owner reports that the Vercel account has been upgraded to Pro.',
     ],
@@ -490,6 +497,7 @@ const internalPolicyReviewRecords: Partial<Record<Policy['slug'], InternalPolicy
     ],
     publicationBlockers: [
       'Unresolved mandatory-requirement determination: confirm whether applicable law requires additional disclosures, provider terms, or international-transfer measures for the actual service and account configurations, including support correspondence in the owner’s standard free Gmail account. The owner knows of no special provider agreements or custom data residency settings. Provider-published privacy notices or data processing addenda do not establish which account-specific terms or safeguards apply. Keep this policy unpublished until any applicable mandatory requirements have been identified, satisfied, and accurately disclosed.',
+      'Verify the Google Analytics property retention setting, Enhanced Measurement and other automatic collection settings, and applicable account-level terms before enabling analytics. The code does not establish a retention period or account-specific international-transfer arrangement, and this policy does not claim either has been verified.',
     ],
   },
 };

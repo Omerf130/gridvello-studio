@@ -6,19 +6,13 @@ import { usePathname } from 'next/navigation';
 const consentEventName = 'gridvello:analytics-consent';
 const productionOrigin = 'https://www.gridvello-studio.com';
 const allowedPlacements = new Set(['homepage_featured', 'templates_catalog', 'product_detail']);
-const deniedConsent = {
-  analytics_storage: 'denied',
-  ad_storage: 'denied',
-  ad_user_data: 'denied',
-  ad_personalization: 'denied',
-};
-
 declare global {
   interface Window {
     dataLayer?: unknown[];
     gtag?: (...args: unknown[]) => void;
     __gridvelloGaConfiguredIds?: Set<string>;
     __gridvelloAnalyticsConsent?: boolean;
+    __gridvelloGaScriptRequested?: boolean;
   }
 }
 
@@ -57,12 +51,14 @@ export function clearGoogleAnalyticsCookies() {
 // A consent UI can call this only after the visitor makes an explicit analytics choice.
 export function setAnalyticsConsent(granted: boolean) {
   if (typeof window !== 'undefined') {
+    const wasCollecting = Boolean(window.__gridvelloGaScriptRequested && window.__gridvelloAnalyticsConsent);
     window.__gridvelloAnalyticsConsent = granted;
     if (!granted) {
-      window.gtag?.('consent', 'update', deniedConsent);
       clearGoogleAnalyticsCookies();
     }
     window.dispatchEvent(new CustomEvent(consentEventName, { detail: granted }));
+    // A reload tears down a previously loaded Google runtime so it cannot issue later requests.
+    if (!granted && wasCollecting) window.location.reload();
   }
 }
 
@@ -93,6 +89,7 @@ function configureGtag(measurementId: string) {
     script.id = 'gridvello-ga-gtag';
     script.async = true;
     script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`;
+    window.__gridvelloGaScriptRequested = true;
     document.head.appendChild(script);
   }
 }
@@ -111,19 +108,33 @@ function getCanonicalPagePath(pathname: string) {
   }
 }
 
+function getSafeReferrerOrigin() {
+  try {
+    return document.referrer ? new URL(document.referrer).origin : '';
+  } catch {
+    return '';
+  }
+}
+
 export default function Analytics({
   measurementId,
   deploymentEnvironment,
+  privacyPolicyReady,
+  productionActivated,
 }: {
   measurementId: string;
   deploymentEnvironment: string;
+  privacyPolicyReady: boolean;
+  productionActivated: boolean;
 }) {
   const pathname = usePathname();
   const [consented, setConsented] = useState(false);
   const lastPagePath = useRef<string | null>(null);
   const validMeasurementId = /^G-[A-Z0-9]+$/.test(measurementId);
   const environmentAllowsAnalytics = process.env.NODE_ENV === 'production'
-    && deploymentEnvironment === 'production';
+    && deploymentEnvironment === 'production'
+    && privacyPolicyReady
+    && productionActivated;
 
   useEffect(() => {
     if (!environmentAllowsAnalytics || !validMeasurementId || window.location.origin !== productionOrigin) return;
@@ -138,25 +149,23 @@ export default function Analytics({
   useEffect(() => {
     if (!environmentAllowsAnalytics || !validMeasurementId || !consented || window.location.origin !== productionOrigin) {
       lastPagePath.current = null;
-      if (!consented) {
-        window.gtag?.('consent', 'update', {
-          analytics_storage: 'denied',
-          ad_storage: 'denied',
-          ad_user_data: 'denied',
-          ad_personalization: 'denied',
-        });
-      }
+      return;
+    }
+
+    const pagePath = getCanonicalPagePath(pathname);
+    if (!pagePath) {
+      lastPagePath.current = null;
       return;
     }
 
     configureGtag(measurementId);
     const timer = window.setTimeout(() => {
-      const pagePath = getCanonicalPagePath(pathname);
       if (!window.__gridvelloAnalyticsConsent || !pagePath || lastPagePath.current === pagePath) return;
       lastPagePath.current = pagePath;
       window.gtag?.('event', 'page_view', {
         page_path: pagePath,
         page_location: `${productionOrigin}${pagePath}`,
+        page_referrer: getSafeReferrerOrigin(),
       });
     }, 0);
     return () => window.clearTimeout(timer);
@@ -175,14 +184,22 @@ export default function Analytics({
         || (eventName !== 'demo_click' && eventName !== 'purchase_click')
         || !templateSlug || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(templateSlug)
         || !placement || !allowedPlacements.has(placement)) return;
+      const pagePath = getCanonicalPagePath(pathname);
+      if (!pagePath) return;
 
       // This records a button click only; it does not mean a purchase was completed.
-      window.gtag?.('event', eventName, { template_slug: templateSlug, placement });
+      window.gtag?.('event', eventName, {
+        template_slug: templateSlug,
+        placement,
+        page_path: pagePath,
+        page_location: `${productionOrigin}${pagePath}`,
+        page_referrer: getSafeReferrerOrigin(),
+      });
     };
 
     document.addEventListener('click', handleClick);
     return () => document.removeEventListener('click', handleClick);
-  }, [consented, deploymentEnvironment, environmentAllowsAnalytics, validMeasurementId]);
+  }, [consented, deploymentEnvironment, environmentAllowsAnalytics, pathname, validMeasurementId]);
 
   return null;
 }
