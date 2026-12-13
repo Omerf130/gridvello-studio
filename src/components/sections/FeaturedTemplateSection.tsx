@@ -44,9 +44,9 @@ export default function FeaturedTemplateSection() {
         <div className={styles.actions}>
           <Link href={featuredTemplate.slug ? `/templates/${featuredTemplate.slug}` : '/templates'}>View template <span aria-hidden="true">→</span></Link>
           {checkout && pricing.currentPrice
-            ? <a className={styles.purchase} href={checkout} target="_blank" rel="noopener noreferrer">Buy template — {pricing.currentPrice.replace(/\.00$/, '')}</a>
+            ? <a className={styles.purchase} href={checkout} target="_blank" rel="noopener noreferrer" data-analytics-event="purchase_click" data-template-slug={featuredTemplate.slug ?? ''} data-analytics-placement="homepage_featured">Buy template — {pricing.currentPrice.replace(/\.00$/, '')}</a>
             : null}
-          {demo && <a href={demo} target="_blank" rel="noopener noreferrer" aria-label="Live preview (opens in a new tab)">Live preview <ExternalArrow /></a>}
+          {demo && <a href={demo} target="_blank" rel="noopener noreferrer" aria-label="Live preview (opens in a new tab)" data-analytics-event="demo_click" data-template-slug={featuredTemplate.slug ?? ''} data-analytics-placement="homepage_featured">Live preview <ExternalArrow /></a>}
         </div>
       </div>
     </div>

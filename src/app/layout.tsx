@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import Header from '@/components/layout/Header';
+import Analytics from '@/components/analytics/Analytics';
 import '@fontsource-variable/space-grotesk/wght.css';
 import '@fontsource/instrument-serif/latin-400.css';
 import '@fontsource/ibm-plex-mono/latin-400.css';
@@ -20,7 +21,14 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <html lang="en" dir="ltr">
-      <body><Header />{children}</body>
+      <body>
+        <Header />
+        {children}
+        <Analytics
+          measurementId={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ?? ''}
+          deploymentEnvironment={process.env.VERCEL_ENV ?? ''}
+        />
+      </body>
     </html>
   );
 }

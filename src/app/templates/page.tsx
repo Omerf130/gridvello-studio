@@ -47,8 +47,8 @@ function Exhibit({ template }: { template: Template }) {
         </div>}
         <div className={styles.actions}>
           {template.slug && publishedTemplateBySlug(template.slug) === template && <Link href={`/templates/${template.slug}`}>View template <span aria-hidden="true">→</span></Link>}
-          {demo && <a href={demo} target="_blank" rel="noopener noreferrer" aria-label="Live preview (opens in a new tab)">Live preview <ExternalArrow /></a>}
-          {checkout && pricing.currentPrice && <a href={checkout} target="_blank" rel="noopener noreferrer">Buy template — {pricing.currentPrice.replace(/\.00$/, '')}</a>}
+          {demo && <a href={demo} target="_blank" rel="noopener noreferrer" aria-label="Live preview (opens in a new tab)" data-analytics-event="demo_click" data-template-slug={template.slug ?? ''} data-analytics-placement="templates_catalog">Live preview <ExternalArrow /></a>}
+          {checkout && pricing.currentPrice && <a href={checkout} target="_blank" rel="noopener noreferrer" data-analytics-event="purchase_click" data-template-slug={template.slug ?? ''} data-analytics-placement="templates_catalog">Buy template — {pricing.currentPrice.replace(/\.00$/, '')}</a>}
         </div>
       </div>
     </article>
