@@ -488,11 +488,13 @@ const internalPolicyReviewRecords: Partial<Record<Policy['slug'], InternalPolicy
     confirmedFacts: [
       'The owner uses a standard free Gmail account, not Google Workspace.',
       'The owner knows of no special provider agreements or custom data residency settings.',
-      'The owner approved the stated purchase and support retention practices. The Privacy Policy is published; GA4 remains disabled pending verification of property retention and automatic collection settings and separate production activation.',
+      'The owner approved the stated purchase and support retention practices. The Privacy Policy is published; the owner authorized consent-gated GA4 production activation.',
       'The owner reports no cookies were observed during the live production browser check.',
       'The owner reports that the Vercel account has been upgraded to Pro.',
       'The owner confirms Google’s Data Processing Terms were accepted on December 13, 2026. This record does not establish which specific Google services or accounts that acceptance covers.',
-      'The owner confirms advertising personalization is disabled in all regions and Google Signals is disabled.',
+      'The owner confirms advertising personalization is disabled in all 307 regions and Google Signals is disabled.',
+      'The owner confirms GA4 event-data retention is two months, user-data retention is 14 months, and reset on new activity is disabled.',
+      'The owner confirms Enhanced Measurement was manually restricted, including browser-history-based automatic page views.',
     ],
     ownerApproval: 'The owner explicitly approves publication of the Privacy Policy. This is business approval, not professional legal approval or a determination of legal compliance.',
     reviewRecommendations: [
@@ -500,7 +502,6 @@ const internalPolicyReviewRecords: Partial<Record<Policy['slug'], InternalPolicy
     ],
     unresolvedIssues: [
       'No independent legal determination has been made about whether the actual provider and account arrangements require additional disclosures or international-transfer measures. The owner reports using standard free Gmail and knows of no special provider agreements or data residency settings; the scope of the reported Google Data Processing Terms acceptance for specific services and accounts has not been confirmed.',
-      'Before enabling GA4, verify the property retention period, Enhanced Measurement and other automatic collection settings, and applicable account terms. These settings and arrangements are not verified by the website code or this policy.',
     ],
     publicationBlockers: [],
   },

@@ -1,7 +1,7 @@
 import 'server-only';
 
-// These remain false until GA4 property retention and automatic collection settings are verified.
-export const GA_PROPERTY_SETTINGS_VERIFIED = false;
+// Owner-confirmed GA4 property configuration for CP16.2C.
+export const GA_PROPERTY_SETTINGS_VERIFIED = true;
 
-// Separate owner authorization switch; keep off until all activation requirements are satisfied.
-export const GA_PRODUCTION_ACTIVATED = false;
+// Production activation was explicitly authorized by the owner for consent-gated collection.
+export const GA_PRODUCTION_ACTIVATED = true;
