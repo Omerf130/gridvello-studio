@@ -6,18 +6,62 @@ import { usePathname } from 'next/navigation';
 const consentEventName = 'gridvello:analytics-consent';
 const productionOrigin = 'https://www.gridvello-studio.com';
 const allowedPlacements = new Set(['homepage_featured', 'templates_catalog', 'product_detail']);
+const deniedConsent = {
+  analytics_storage: 'denied',
+  ad_storage: 'denied',
+  ad_user_data: 'denied',
+  ad_personalization: 'denied',
+};
 
 declare global {
   interface Window {
     dataLayer?: unknown[];
     gtag?: (...args: unknown[]) => void;
     __gridvelloGaConfiguredIds?: Set<string>;
+    __gridvelloAnalyticsConsent?: boolean;
+  }
+}
+
+export function clearGoogleAnalyticsCookies() {
+  const cookieNames = document.cookie
+    .split(';')
+    .map((part) => part.trim().split('=', 1)[0])
+    .filter((name): name is string => Boolean(name) && /^_(?:ga(?:_.+)?|gid|gat(?:_.+)?|gac(?:_.+)?|gcl_au)$/.test(name));
+  const paths = new Set(['/']);
+  const segments = window.location.pathname.split('/').filter(Boolean);
+  let path = '';
+  for (const segment of segments) {
+    path += `/${segment}`;
+    paths.add(path);
+    paths.add(`${path}/`);
+  }
+
+  const host = window.location.hostname;
+  const domains = new Set<string | undefined>([undefined, host, `.${host}`]);
+  if (host === 'www.gridvello-studio.com') {
+    domains.add('gridvello-studio.com');
+    domains.add('.gridvello-studio.com');
+  }
+
+  for (const name of cookieNames) {
+    for (const cookiePath of paths) {
+      for (const domain of domains) {
+        const domainAttribute = domain ? `; Domain=${domain}` : '';
+        const secureAttribute = window.location.protocol === 'https:' ? '; Secure' : '';
+        document.cookie = `${name}=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Path=${cookiePath}; SameSite=Lax${domainAttribute}${secureAttribute}`;
+      }
+    }
   }
 }
 
 // A consent UI can call this only after the visitor makes an explicit analytics choice.
 export function setAnalyticsConsent(granted: boolean) {
   if (typeof window !== 'undefined') {
+    window.__gridvelloAnalyticsConsent = granted;
+    if (!granted) {
+      window.gtag?.('consent', 'update', deniedConsent);
+      clearGoogleAnalyticsCookies();
+    }
     window.dispatchEvent(new CustomEvent(consentEventName, { detail: granted }));
   }
 }
@@ -108,7 +152,7 @@ export default function Analytics({
     configureGtag(measurementId);
     const timer = window.setTimeout(() => {
       const pagePath = getCanonicalPagePath(pathname);
-      if (!pagePath || lastPagePath.current === pagePath) return;
+      if (!window.__gridvelloAnalyticsConsent || !pagePath || lastPagePath.current === pagePath) return;
       lastPagePath.current = pagePath;
       window.gtag?.('event', 'page_view', {
         page_path: pagePath,
@@ -127,7 +171,8 @@ export default function Analytics({
       const eventName = element?.dataset.analyticsEvent;
       const templateSlug = element?.dataset.templateSlug;
       const placement = element?.dataset.analyticsPlacement;
-      if ((eventName !== 'demo_click' && eventName !== 'purchase_click')
+      if (!window.__gridvelloAnalyticsConsent
+        || (eventName !== 'demo_click' && eventName !== 'purchase_click')
         || !templateSlug || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(templateSlug)
         || !placement || !allowedPlacements.has(placement)) return;
 

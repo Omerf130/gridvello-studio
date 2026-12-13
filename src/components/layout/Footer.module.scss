@@ -40,7 +40,8 @@
     text-transform: uppercase;
   }
 
-  a {
+  a,
+  button {
     display: flex;
     align-items: center;
     width: fit-content;
@@ -48,9 +49,14 @@
     min-height: 2.75rem;
     padding: .25rem .25rem;
     margin-inline: -.25rem;
+    border: 0;
+    background: transparent;
     color: inherit;
     overflow-wrap: anywhere;
+    font: inherit;
+    text-align: start;
     text-decoration: none;
+    cursor: pointer;
 
     &:hover {
       text-decoration: underline;

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import styles from './Footer.module.scss';
 import { visiblePolicyLinks } from '@/data/policies';
 import { supportEmail } from '@/data/support';
+import { CookiePreferencesControl } from '@/components/analytics/AnalyticsConsent';
 
 const exploreLinks = [
   { href: '/templates', label: 'Templates' },
@@ -30,6 +31,7 @@ export default function Footer() {
           <span>Studio</span>
           {studioLinks.map((link) => <Link key={link.href} href={link.href}>{link.label}</Link>)}
           <a href={`mailto:${supportEmail}`}>{supportEmail}</a>
+          <CookiePreferencesControl className={styles.preferenceControl} />
         </nav>
         {legalLinks.length > 0 && <nav className={`${styles.group} ${styles.legal}`} aria-label="Legal information">
           <span>Legal</span>
