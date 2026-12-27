@@ -1,21 +1,30 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import CollectionMotion from '@/components/motion/CollectionMotion';
-import { templates, type Template } from '@/data/templates';
+import { getTemplatePricing, templates, type Template } from '@/data/templates';
 import styles from './Collection.module.scss';
 
 function Exhibit({ template }: { template: Template }) {
+  const preview = template.previewAssets?.[0];
+  const pricing = getTemplatePricing(template);
+  if (!template.slug) return null;
   return (
     <article className={styles.exhibit}>
-      <p className={styles.meta}>{template.exhibit} <span>{template.platform}</span></p>
-      <h3>{template.name ?? template.category}</h3>
-      <p>{template.description}</p>
-      <Link href="/templates">Explore templates <span aria-hidden="true">→</span></Link>
+      <Link className={styles.cardLink} href={`/templates/${template.slug}`} aria-label={`View ${template.name ?? template.category} template`}>
+        {preview && <div className={styles.preview}><Image src={preview.src} alt={preview.alt} width={preview.width} height={preview.height} sizes="(max-width: 40rem) calc(100vw - 2rem), (max-width: 64rem) 45vw, 42vw" quality={90} /></div>}
+        <p className={styles.meta}>{template.exhibit} <span>{template.platform}</span></p>
+        <h3>{template.name ?? template.category}</h3>
+        <p className={styles.category}>{template.byline ?? template.category}</p>
+        {pricing.currentPrice && <p className={styles.price}>{pricing.priceLabel && <span>{pricing.priceLabel} · </span>}{pricing.currentPrice}</p>}
+        <span className={styles.view}>View template <span aria-hidden="true">→</span></span>
+      </Link>
     </article>
   );
 }
 
 export default function Collection() {
-  const additional = templates.filter((template) => template.status === 'published' && !template.featured);
+  const published = [...templates.filter((template) => template.status === 'published')]
+    .sort((a, b) => Number(b.featured) - Number(a.featured));
   return (
     <section className={styles.collection} aria-labelledby="collection-heading">
       <div className={styles.heading}>
@@ -33,9 +42,9 @@ export default function Collection() {
           </div>
         </div></CollectionMotion>
       </div>
-      {additional.length > 0 && (
+      {published.length > 0 && (
         <div className={styles.exhibits}>
-          {additional.map((template) => <Exhibit key={template.id} template={template} />)}
+          {published.map((template) => <Exhibit key={template.id} template={template} />)}
         </div>
       )}
     </section>

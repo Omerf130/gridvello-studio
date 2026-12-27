@@ -30,23 +30,48 @@
 }
 .exhibits {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: var(--space-section) var(--grid-gap);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2rem, 5vw, 5rem) var(--grid-gap);
   margin-top: var(--space-section);
 }
 .exhibit {
-  grid-column: 1 / 8;
-  padding-top: var(--space-4);
-  border-top: 1px solid var(--color-ink);
-  h3 { margin: var(--space-5) 0 var(--space-3); font-size: var(--type-title); line-height: 1; letter-spacing: -.04em; }
-  > p:not(.meta) { max-width: 32rem; }
-  a { margin-top: var(--space-5); }
-  &:nth-child(even) { grid-column: 6 / -1; }
+  min-width: 0;
+  h3 { margin: var(--space-3) 0 .25rem; font-size: clamp(2rem, 4vw, 4rem); line-height: .95; letter-spacing: -.05em; }
+}
+.cardLink {
+  display: block !important;
+  min-height: 0 !important;
+  border: 0 !important;
+  text-decoration: none;
+  &:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 5px; }
+  &:hover .preview img, &:focus-visible .preview img { transform: scale(1.025); }
+}
+.preview {
+  width: 100%;
+  background: var(--color-surface);
+  img { display: block; width: 100%; height: auto; transition: transform var(--motion-normal) var(--ease-out); }
+}
+.exhibit .meta { margin: var(--space-4) 0 0; }
+.category { margin: 0; color: var(--color-text-secondary); }
+.price { margin: var(--space-3) 0 0; font: var(--type-caption)/1.4 var(--font-mono); }
+.price span { color: var(--color-text-secondary); }
+.view {
+  display: inline-flex;
+  justify-content: space-between;
+  gap: 2rem;
+  min-height: 2.75rem;
+  align-items: center;
+  margin-top: var(--space-3);
+  border-bottom: 1px solid currentColor;
+}
+@media (prefers-reduced-motion: reduce) {
+  .preview img { transition: none; }
 }
 @media (max-width: 39.999rem) {
   .heading h2 { font-size: clamp(3.2rem, 13vw, 5rem); }
   .link { display: flex; width: 100%; }
-  .exhibit, .exhibit:nth-child(even) { grid-column: 1 / -1; }
+  .exhibits { grid-template-columns: 1fr; }
+  .exhibit h3 { font-size: clamp(2.5rem, 11vw, 4rem); }
 }
 
 .composition {

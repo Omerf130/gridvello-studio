@@ -23,8 +23,8 @@ export default function FeaturedTemplateSection() {
 
   return <section className={styles.section} aria-labelledby="featured-template-title">
     <header className={styles.header}>
-      <p>FEATURED TEMPLATE <span>GRIDVELLO / 001</span></p>
-      <span>FRAMER / {featuredTemplate.exhibit}</span>
+      <p>FEATURED TEMPLATE <span>{featuredTemplate.exhibit}</span></p>
+      <span>{featuredTemplate.platform}</span>
     </header>
     <div className={styles.layout}>
       {preview && <figure className={styles.preview}>
@@ -32,8 +32,9 @@ export default function FeaturedTemplateSection() {
         <figcaption>{preview.caption}</figcaption>
       </figure>}
       <div className={styles.info}>
-        <p className={styles.category}>{featuredTemplate.category}</p>
+        <p className={styles.category}>{featuredTemplate.byline ?? featuredTemplate.category}</p>
         <h2 id="featured-template-title">{featuredTemplate.name ?? featuredTemplate.category}</h2>
+        {featuredTemplate.marketingMessage && <p className={styles.description}>{featuredTemplate.marketingMessage}</p>}
         <p className={styles.description}>{featuredTemplate.description}</p>
         {pricing.currentPrice && <div className={styles.pricing}>
           {pricing.priceLabel && <p className={styles.offer}>{pricing.priceLabel}</p>}
