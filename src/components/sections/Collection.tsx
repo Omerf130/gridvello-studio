@@ -11,11 +11,11 @@ function Exhibit({ template }: { template: Template }) {
   return (
     <article className={styles.exhibit}>
       <Link className={styles.cardLink} href={`/templates/${template.slug}`} aria-label={`View ${template.name ?? template.category} template`}>
-        {preview && <div className={styles.preview}><Image src={preview.src} alt={preview.alt} width={preview.width} height={preview.height} sizes="(max-width: 40rem) calc(100vw - 2rem), (max-width: 64rem) 45vw, 42vw" quality={90} /></div>}
+        <div className={styles.preview}>{preview && <Image src={preview.src} alt={preview.alt} width={preview.width} height={preview.height} sizes="(max-width: 40rem) calc(100vw - 2rem), (max-width: 64rem) 45vw, 42vw" quality={90} />}</div>
         <p className={styles.meta}>{template.exhibit} <span>{template.platform}</span></p>
         <h3>{template.name ?? template.category}</h3>
         <p className={styles.category}>{template.byline ?? template.category}</p>
-        {pricing.currentPrice && <p className={styles.price}>{pricing.priceLabel && <span>{pricing.priceLabel} · </span>}{pricing.currentPrice}</p>}
+        <p className={styles.price}>{pricing.currentPrice && <>{pricing.priceLabel && <span>{pricing.priceLabel} · </span>}{pricing.currentPrice}</>}</p>
         <span className={styles.view}>View template <span aria-hidden="true">→</span></span>
       </Link>
     </article>
