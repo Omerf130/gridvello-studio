@@ -25,9 +25,55 @@ export type Template = {
   gumroadUrl?: string;
   previewAssets?: { src: string; alt: string; caption: string; width: number; height: number }[];
   accentColor?: string;
+  byline?: string;
+  marketingMessage?: string;
+  marketplaceUrl?: string;
 };
 
 export const templates: Template[] = [
+  {
+    id: 'istelra',
+    slug: 'istelra',
+    exhibit: 'EXHIBIT 002',
+    name: 'ISTELRA',
+    byline: 'Architecture & Interiors Template',
+    marketingMessage: 'Designed for spaces worth showcasing.',
+    category: 'Architecture',
+    platform: 'Framer',
+    description: 'A refined Framer template for architecture and interior design studios, combining editorial design, immersive project galleries, and flexible CMS-powered content.',
+    extendedDescription: 'ISTELRA is designed for architecture studios, interior designers, independent architects, and creative design practices seeking a refined digital presence. Its editorial layouts, immersive imagery, flexible content management, and reusable design system provide a customizable foundation for presenting projects and services.',
+    includedPages: ['Homepage', 'Projects', 'Project Detail', 'Service Detail', 'Contact', 'Custom 404'],
+    features: [
+      '13 public content routes', '2 CMS collections', '6 project examples and 4 service examples',
+      '9 reusable core components', '22 color styles and 36 text styles',
+      '17 AI-generated architectural images, presented as illustrative design imagery',
+      'Responsive desktop, tablet, and mobile layouts', 'Native Framer animations with reduced-motion support',
+      'Native contact form', 'CMS-powered project and service pages', 'Project category filtering',
+      'Reusable header and footer', 'Customizable branding, typography, and colors',
+      'Getting Started documentation', 'Design System documentation',
+      'Direct template-related support, subject to the existing support policy',
+    ],
+    documentation: [
+      { title: 'Getting Started documentation', href: 'https://www.framer.com/marketplace/templates/istelra/' },
+      { title: 'Design System documentation', href: 'https://www.framer.com/marketplace/templates/istelra/' },
+      { title: 'Contact Gridvello support', href: '/support' },
+    ],
+    status: 'published',
+    featured: false,
+    launchPrice: { amount: 59, currency: 'USD' },
+    regularPrice: { amount: 69, currency: 'USD' },
+    demoUrl: 'https://appreciative-delivers-808301.framer.app/',
+    marketplaceUrl: 'https://www.framer.com/marketplace/templates/istelra/',
+    gumroadUrl: 'https://gridvellostudio.gumroad.com/l/istelra?wanted=true',
+    accentColor: '#35423E',
+    previewAssets: [
+      { src: '/images/templates/istelra/istelra-cover.webp', alt: 'ISTELRA architecture and interiors Framer template cover, with an editorial project showcase and deep olive interface.', caption: 'Main Cover — a preview of the ISTELRA architecture and interiors template.', width: 1600, height: 1200 },
+      { src: '/images/templates/istelra/istelra-overview.webp', alt: 'ISTELRA website overview preview showing project, service, and homepage layouts.', caption: 'Website Overview — selected layouts for presenting a design practice.', width: 1600, height: 1200 },
+      { src: '/images/templates/istelra/istelra-responsive.webp', alt: 'ISTELRA responsive layout preview across desktop, tablet, and mobile screens.', caption: 'Fully Responsive — preview of layouts across device sizes.', width: 1600, height: 1200 },
+      { src: '/images/templates/istelra/istelra-cms.webp', alt: 'ISTELRA CMS preview showing project and service content management screens.', caption: 'CMS & Content Management — a preview of project and service content.', width: 1600, height: 1200 },
+      { src: '/images/templates/istelra/istelra-design-system.webp', alt: 'ISTELRA design system preview showing color styles, typography, and reusable components.', caption: 'Design System — a preview of the visual styles and components.', width: 1600, height: 1200 },
+    ],
+  },
   {
     id: 'ofraim',
     slug: 'ofraim',

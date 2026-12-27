@@ -40,6 +40,8 @@ export default function ProductPresentation({ template, preview = false }: { tem
           <Gallery assets={template.previewAssets ?? []} />
           <div className={styles.info}>
             <p className={styles.label}>ABOUT {template.name}</p>
+            {template.byline && <p className={styles.byline}>{template.byline}</p>}
+            {template.marketingMessage && <p className={styles.message}>{template.marketingMessage}</p>}
             <p className={styles.description}>{template.description}</p>
             {pricing.currentPrice && <div className={styles.priceBlock}>
               {pricing.priceLabel && <p className={styles.offer}>{pricing.priceLabel}</p>}
@@ -49,7 +51,9 @@ export default function ProductPresentation({ template, preview = false }: { tem
             </div>}
             <div className={styles.actions}>
               {purchaseEnabled && checkout && pricing.currentPrice && <a className={styles.purchase} href={checkout} target="_blank" rel="noopener noreferrer" data-analytics-event="purchase_click" data-template-slug={template.slug ?? ''} data-analytics-placement="product_detail">Buy template — {pricing.currentPrice.replace(/\.00$/, '')}</a>}
+              {!purchaseEnabled && pricing.currentPrice && <p className={styles.checkoutNotice}>Purchase link available at launch.</p>}
               {demo && <a href={demo} target="_blank" rel="noopener noreferrer" aria-label="Live preview (opens in a new tab)" data-analytics-event="demo_click" data-template-slug={template.slug ?? ''} data-analytics-placement="product_detail">Live preview <ExternalArrow /></a>}
+              {externalUrl(template.marketplaceUrl) && <a href={externalUrl(template.marketplaceUrl)} target="_blank" rel="noopener noreferrer">Framer Marketplace <ExternalArrow /></a>}
             </div>
             <PolicyPurchaseSummary />
           </div>
